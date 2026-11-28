@@ -56,3 +56,12 @@
 .paper-analytics summary { cursor: pointer; }
 .paper-analytics button { margin: .2rem; padding: .55rem .85rem; border: 1px solid #777; border-radius: .45rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .paper-analytics a { color: inherit; text-decoration: underline; }
+
+.new-year-intro { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin: 36px 0; }
+.new-year-intro .guide-hero { padding: 0; }
+.new-year-intro h1 { font-size: clamp(2.3rem, 4.5vw, 4rem); }
+.new-year-intro img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.new-year-body { margin: 36px auto; }
+@media (max-width: 760px) {
+  .new-year-intro { grid-template-columns: 1fr; }
+}

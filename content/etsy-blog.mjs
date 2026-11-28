@@ -1,6 +1,8 @@
 import { apps, site, escape as e } from './apps.mjs';
 import { footer, head } from './components.mjs';
 
+import { newYearPost, renderNewYearPost } from './new-year-goals.mjs';
+
 export const etsyShop = 'https://www.etsy.com/shop/MoocsoftPaper';
 
 const products = {
@@ -506,10 +508,11 @@ const analyticsPreferences = `<details class="paper-analytics" data-paper-analyt
 
 export function writeEtsyBlog(write) {
   const blogTitle = 'Moocsoft Paper Blog';
-  const blogDescription = 'Make a family recipe book, keep a travel journal or plan a holiday gathering with practical guides and printable examples from Moocsoft Paper.';
+  const blogDescription = 'Plan your 2027 goals, keep a travel journal or make a family recipe book with practical stories, apps and printables from Moocsoft.';
+  const archive = [newYearPost, ...newestFirst].sort((a, b) => b.published.localeCompare(a.published));
   const collection = {
     '@type': 'CollectionPage', name: blogTitle, description: blogDescription, url: site + blogPath,
-    mainEntity: { '@type': 'ItemList', itemListElement: newestFirst.map((post, index) => ({
+    mainEntity: { '@type': 'ItemList', itemListElement: archive.map((post, index) => ({
       '@type': 'ListItem', position: index + 1, name: post.title, url: site + postPath(post),
     })) },
   };
@@ -519,8 +522,8 @@ export function writeEtsyBlog(write) {
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
   <div class="guide-hero"><h1>${blogTitle}</h1><p>${blogDescription}</p><div class="guide-hero-actions"><a href="${etsyShop}">Visit the Etsy shop ↗</a></div></div>
   <div class="guide-card-grid">
-    ${newestFirst.map(post => `<a class="guide-card paper-post-card" href="${postPath(post)}">
-      ${picture(products[post.products[0]])}
+    ${archive.map(post => `<a class="guide-card paper-post-card" href="${postPath(post)}">
+      ${post.visual ? `<img src="/assets/blog/bike-commute-fund-600.webp" width="600" height="400" alt="${e(post.visual.alt)}" decoding="async">` : picture(products[post.products[0]])}
       <time datetime="${post.published}">${dateLabel(post.published)}</time>
       <h2>${e(post.title)}</h2><p>${e(post.description)}</p><span>Read the post <span aria-hidden="true">→</span></span>
     </a>`).join('')}
@@ -529,7 +532,10 @@ export function writeEtsyBlog(write) {
 ${analyticsPreferences}
 ${footer()}
 </body>
-</html>`, latestEtsyPostDate);
+</html>`, archive[0].published);
+
+  const newYearPath = postPath(newYearPost);
+  write(newYearPath, renderNewYearPost(newYearPath, dateLabel(newYearPost.published)), newYearPost.published, [site + newYearPost.visual.src]);
 
   for (const post of newestFirst) {
     const path = postPath(post);
