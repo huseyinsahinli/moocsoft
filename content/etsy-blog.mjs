@@ -1,7 +1,9 @@
 import { apps, site, escape as e } from './apps.mjs';
 import { footer, head } from './components.mjs';
 
-import { newYearPost, renderNewYearPost } from './new-year-goals.mjs';
+import { newYearPost } from './new-year-goals.mjs';
+import { holidayFrugalPosts } from './holiday-frugal-posts.mjs';
+import { renderFrugalPost } from './frugal-blog-template.mjs';
 
 export const etsyShop = 'https://www.etsy.com/shop/MoocsoftPaper';
 
@@ -509,7 +511,8 @@ const analyticsPreferences = `<details class="paper-analytics" data-paper-analyt
 export function writeEtsyBlog(write) {
   const blogTitle = 'Moocsoft Paper Blog';
   const blogDescription = 'Plan your 2027 goals, keep a travel journal or make a family recipe book with practical stories, apps and printables from Moocsoft.';
-  const archive = [newYearPost, ...newestFirst].sort((a, b) => b.published.localeCompare(a.published));
+  const frugalPosts = [...holidayFrugalPosts, newYearPost];
+  const archive = [...frugalPosts, ...newestFirst].sort((a, b) => b.published.localeCompare(a.published));
   const collection = {
     '@type': 'CollectionPage', name: blogTitle, description: blogDescription, url: site + blogPath,
     mainEntity: { '@type': 'ItemList', itemListElement: archive.map((post, index) => ({
@@ -523,7 +526,7 @@ export function writeEtsyBlog(write) {
   <div class="guide-hero"><h1>${blogTitle}</h1><p>${blogDescription}</p><div class="guide-hero-actions"><a href="${etsyShop}">Visit the Etsy shop ↗</a></div></div>
   <div class="guide-card-grid">
     ${archive.map(post => `<a class="guide-card paper-post-card" href="${postPath(post)}">
-      ${post.visual ? `<img src="/assets/blog/bike-commute-fund-600.webp" width="600" height="400" alt="${e(post.visual.alt)}" decoding="async">` : picture(products[post.products[0]])}
+      ${post.visual ? `<img src="${e(post.visual.thumbnail)}" width="600" height="400" alt="${e(post.visual.alt)}" decoding="async">` : picture(products[post.products[0]])}
       <time datetime="${post.published}">${dateLabel(post.published)}</time>
       <h2>${e(post.title)}</h2><p>${e(post.description)}</p><span>Read the post <span aria-hidden="true">→</span></span>
     </a>`).join('')}
@@ -534,8 +537,10 @@ ${footer()}
 </body>
 </html>`, archive[0].published);
 
-  const newYearPath = postPath(newYearPost);
-  write(newYearPath, renderNewYearPost(newYearPath, dateLabel(newYearPost.published)), newYearPost.published, [site + newYearPost.visual.src]);
+  for (const post of frugalPosts) {
+    const path = postPath(post);
+    write(path, renderFrugalPost(post, path, dateLabel(post.published)), post.published, [site + post.visual.src]);
+  }
 
   for (const post of newestFirst) {
     const path = postPath(post);

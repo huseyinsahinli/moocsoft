@@ -784,7 +784,27 @@
   </url>
   <url>
     <loc>https://moocsoft.net/blog/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://moocsoft.net/blog/christmas-photo-gifts/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://moocsoft.net/assets/blog/christmas-photo-gifts.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://moocsoft.net/blog/christmas-train-home/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://moocsoft.net/assets/blog/christmas-train-home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://moocsoft.net/blog/new-years-eve-supper/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://moocsoft.net/assets/blog/new-years-eve-supper.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://moocsoft.net/blog/new-year-swim-lessons/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://moocsoft.net/assets/blog/new-year-swim-lessons.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://moocsoft.net/blog/new-year-goals-2027/</loc>
