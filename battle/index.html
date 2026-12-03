@@ -260,6 +260,28 @@
       var raw = (params.get('code') || '').trim().toUpperCase();
       var code = /^[A-Z0-9]{4,12}$/.test(raw) ? raw : '';
 
+      // A shared mini game: `?game=<catalogue id>`. Ids are lower-case letters,
+      // digits and underscores; anything else is ignored.
+      var rawGame = (params.get('game') || '').trim();
+      var game = !code && /^[a-z0-9_]{2,40}$/.test(rawGame) ? rawGame : '';
+      var GAME_NAMES = {
+        timer_game: 'Riddles 1–100', speed_timer_game: 'Timer Game',
+        plus_game: 'Addition Game', minus_game: 'Subtraction Game',
+        divide_game: 'Division Game', multiply_game: 'Multiplication Game',
+        equation_game: 'Equation Game', greater_than_equal_game: 'Big, Equal, Small',
+        true_false_game: 'True or False', found_x_game: 'Find X',
+        found_operator_game: 'Operation Finding', select_number_game: 'Select Number',
+        number_flash_game: 'Number Flash', game_of_fifteen: 'Fifteen Game',
+        memory_game: 'Memory Game', sequence_game: 'Number Sequence',
+        prime_game: 'Prime Hunter', fraction_game: 'Fraction Compare',
+        square_game: 'Quick Squares', target_sum_game: 'Target Sum',
+        average_game: 'Find the Average', operations_game: 'Order of Operations',
+        percent_game: 'Percent Sprint', negative_game: 'Below Zero',
+        make24_game: 'Make 24', equation_grid_game: 'Equation Grid',
+        pair_ten_game: 'Pair Ten'
+      };
+      var gameName = game ? (GAME_NAMES[game] || 'a math game') : '';
+
       var ua = navigator.userAgent || '';
       var isIOS = /iPad|iPhone|iPod/.test(ua) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -268,12 +290,22 @@
       var store = isIOS ? APP_STORE : PLAY_STORE;
 
       var el = function (id) { return document.getElementById(id); };
-      var deepLink = code ? 'mathriddles://battle?code=' + encodeURIComponent(code) : 'mathriddles://';
+      // The scheme carries the game too, so the app opens straight on it even
+      // where the https link was not handed over (in-app browsers).
+      var deepLink = code
+        ? 'mathriddles://battle?code=' + encodeURIComponent(code)
+        : game
+          ? 'mathriddles://battle?game=' + encodeURIComponent(game)
+          : 'mathriddles://';
 
       // Show the code only after validating it.
       if (code) {
         el('code').textContent = code;
         el('codeCard').hidden = false;
+      } else if (game) {
+        el('title').textContent = 'You\u2019ve been challenged!';
+        el('lede').textContent = 'Play ' + gameName + ' in Math Riddles and beat your friend\u2019s score.';
+        el('hint').hidden = true;
       } else {
         el('title').textContent = 'Math Riddles';
         el('lede').textContent = 'Brain games and live 1v1 battles.';
@@ -291,7 +323,9 @@
       if (!isMobile) {
         el('lede').textContent = code
           ? 'Open this link on your phone to join the room.'
-          : 'Brain games and live 1v1 battles.';
+          : game
+            ? 'Open this link on your phone to play ' + gameName + '.'
+            : 'Brain games and live 1v1 battles.';
         el('openApp').hidden = true;
         el('status').textContent = '';
         return;
