@@ -65,3 +65,14 @@
   .math-question p, .math-question .math-question-display, .math-hints summary { color: #000; background: #fff; }
   .math-hints details { background: #fff; }
 }
+
+/* Opening puzzle card in the hero. */
+.math-opening { max-width: 760px; margin-top: 26px; padding: clamp(22px, 4vw, 32px); }
+.math-opening > p:first-child { margin: 0 0 4px; color: #e5a181; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+.math-opening > p:first-child strong { color: inherit; font-weight: 600; }
+.math-opening .math-question-display { margin: 14px 0 18px; padding: 18px 20px; border: 1px solid #48413b; border-radius: 12px; background: #1c1a19; color: #f4efe6; font-size: clamp(1.25rem, 4vw, 1.8rem); font-weight: 500; overflow-wrap: anywhere; }
+.math-opening details { padding: 14px 18px; border: 1px solid #45413d; border-radius: 12px; background: #151516; }
+.math-opening summary { min-height: 28px; color: #eee8df; font-weight: 500; cursor: pointer; }
+.math-opening details p { margin: 12px 0 0; color: #d2ccc3; line-height: 1.65; }
+.math-opening > p:last-child { margin: 16px 0 0; }
+.math-opening > p:last-child a { display: inline-flex; align-items: center; min-height: 44px; color: #e5a181; }

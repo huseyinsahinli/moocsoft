@@ -349,12 +349,14 @@ function syncMarketing(directory) {
         `<!-- Etsy storefront -->
     ${etsyHomeSection()}
     <!-- End Etsy storefront -->`);
-      const topicLinks = `<div class="guide-topic-links"><a href="/gta-6-controls/">GTA 6 player guides →</a>${Object.entries(guideTopics).map(([topic, config]) => `<a href="/guides/${topic}/">${e(config.category)} →</a>`).join('')}</div>`;
+      // Math puzzles and savings lead the homepage; the other topics keep their catalogue order.
+      const homeTopicOrder = Object.entries(guideTopics).sort(([a], [b]) => ['math', 'savings'].includes(b) - ['math', 'savings'].includes(a) || (a === 'math' ? -1 : b === 'math' ? 1 : 0));
+      const topicLinks = `<div class="guide-topic-links">${homeTopicOrder.map(([topic, config]) => `<a href="/guides/${topic}/">${e(config.category)} →</a>`).join('')}<a href="/gta-6-controls/">GTA 6 player guides →</a></div>`;
       // Scope discovery links to the guides section; other home sections may
       // sit between it and About (for example the freelance-service section).
       html = html.replace(/(<section\b(?=[^>]*\bid="guides")[^>]*>)([\s\S]*?)(<\/section>)/, (_, open, body, close) => open + body
-        .replace(/<h2 class="section-title">[^<]+<\/h2>/, '<h2 class="section-title">A different kind of useful read</h2>')
-        .replace(/<p class="guide-topic-intro">[\s\S]*?<\/p>/, '<p class="guide-topic-intro">A fictional phone-change story, a café mystery and a business decision. Choose the format that fits your question.</p>')
+        .replace(/<h2 class="section-title">[^<]+<\/h2>/, '<h2 class="section-title">Start with a puzzle or a plan</h2>')
+        .replace(/<p class="guide-topic-intro">[\s\S]*?<\/p>/, '<p class="guide-topic-intro">Crack a café logic mystery, start the 52-week savings challenge or make 24 from four 4s. Each guide works through a real example.</p>')
         .replace(/<div class="guide-card-grid">[\s\S]*?<\/div>/, `<div class="guide-card-grid">${selectHomePicks(guides).map(card).join('')}</div>`)
         .replace(/<div class="guide-topic-links">[\s\S]*?<\/div>/, topicLinks) + close);
     }

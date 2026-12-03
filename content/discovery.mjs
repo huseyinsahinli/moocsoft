@@ -15,10 +15,11 @@ export function formatFor(guide) {
   return editorialFormats[key];
 }
 
+// Homepage picks lead with the two flagship topics: Math Riddles and Frugal.
 export const homePicks = Object.freeze([
-  'backup-habit-tracker-before-changing-phones',
   'cafe-logic-grid-puzzle-with-answers',
-  'website-vs-mobile-app-small-business',
+  '52-week-savings-challenge',
+  'four-fours-make-24-puzzle',
 ]);
 
 export const productPicks = Object.freeze({

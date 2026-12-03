@@ -1,5 +1,5 @@
 import { apps, site, escape as e } from './apps.mjs';
-import { footer, head } from './components.mjs';
+import { download, footer, head } from './components.mjs';
 
 import { newYearPost } from './new-year-goals.mjs';
 import { holidayFrugalPosts } from './holiday-frugal-posts.mjs';
@@ -310,6 +310,7 @@ const posts = [
   closing: 'All five sets are paid digital downloads in English. Each includes an A4 PDF and a US Letter PDF with the same pages. Etsy shows the current prices and previews.',
 }, {
   slug: 'moocsoft-paper-on-etsy',
+  thumb: { image: '/assets/etsy/paper-shop', alt: 'The 2027 New Year Printable Kit cover beside pages from Perfect February 2027.' },
   title: "2027 Printable Planners and New Year Cards",
   description: "Compare 2027 printable planners and New Year cards in A4 and US Letter. Find the right pages for a greeting, a yearly goal or four weeks of February plans.",
   published: '2026-11-22',
@@ -461,6 +462,48 @@ const blogPath = '/blog/';
 const postPath = post => blogPath + post.slug + '/';
 const dateLabel = value => new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(value + 'T00:00:00Z'));
 const cover = product => ({ src: product.image + '-1200.jpg', alt: product.alt, width: 1200, height: 900 });
+const frugalPosts = [...holidayFrugalPosts, newYearPost];
+const frugalSlugs = new Set(frugalPosts.map(post => post.slug));
+// One newest-first archive for the blog index, homepage and next-read cards.
+const archive = [...frugalPosts, ...newestFirst].sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+const isFrugalPost = post => frugalSlugs.has(post.slug);
+const postKind = post => isFrugalPost(post) ? 'Savings story · Frugal' : 'Printables · Moocsoft Paper';
+
+// A multi-product post skips covers that a single-product post already uses, so no two cards share an image.
+const soleCovers = new Set(posts.filter(post => post.products.length === 1).map(post => post.products[0]));
+const coverFor = post => post.thumb ?? products[post.products.find(key => !soleCovers.has(key)) ?? post.products[0]];
+
+// Small thumbnail shared by blog cards; Frugal stories have editorial photos, printables use a product cover.
+function postThumb(post, sizes = '(max-width: 680px) calc(100vw - 32px), 360px', eager = false) {
+  const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  if (post.visual) return `<img src="${e(post.visual.thumbnail)}" srcset="${e(post.visual.thumbnail)} 600w, ${e(post.visual.src)} 1200w" sizes="${sizes}" width="600" height="400" alt="${e(post.visual.alt)}" decoding="async" ${loading}>`;
+  const product = coverFor(post);
+  return `<picture>
+    <source type="image/webp" srcset="${product.image}-640.webp 640w, ${product.image}-1200.webp 1200w" sizes="${sizes}">
+    <img src="${product.image}-1200.jpg" width="1200" height="900" alt="${e(product.alt)}" decoding="async" ${loading}>
+  </picture>`;
+}
+
+function postCard(post, heading = 'h3') {
+  return `<a class="paper-story" href="${postPath(post)}">
+      <span class="paper-story-media">${postThumb(post)}</span>
+      <span class="paper-story-copy"><span class="paper-story-kind${isFrugalPost(post) ? ' is-frugal' : ''}">${postKind(post)}</span>
+      <${heading}>${e(post.title)}</${heading}>
+      <span class="paper-story-desc">${e(post.description)}</span>
+      <span class="paper-story-more">Read the post <span aria-hidden="true">→</span></span></span>
+    </a>`;
+}
+
+// Three next reads: same kind of post first (newest first), then the other kind.
+export function keepReading(current) {
+  const others = archive.filter(post => post.slug !== current.slug);
+  const sameKind = others.filter(post => isFrugalPost(post) === isFrugalPost(current));
+  const picks = [...sameKind, ...others.filter(post => !sameKind.includes(post))].slice(0, 3);
+  return `<section class="paper-keep-reading" aria-labelledby="keep-reading-title">
+    <div class="paper-keep-head"><h2 id="keep-reading-title">Keep reading</h2><a href="${blogPath}">All blog posts <span aria-hidden="true">→</span></a></div>
+    <div class="paper-story-grid">${picks.map(post => postCard(post)).join('')}</div>
+  </section>`;
+}
 
 function comparisonTable({ caption, headers, rows }) {
   return `<div class="paper-table"><table>
@@ -490,15 +533,19 @@ ${detail ? `      <p>${e(detail)}</p>\n` : ''}      <a class="paper-link" href="
 }
 
 export function etsyHomeSection() {
-  const featured = ['sunday-archive', 'postcards-from-elsewhere'];
-  return `<section class="block" id="etsy" aria-labelledby="etsy-title">
-    <div class="section-head">
-      <h2 class="section-title" id="etsy-title">Moocsoft Paper on Etsy</h2>
-      <a class="section-meta" href="${etsyShop}">Shop on Etsy <span aria-hidden="true">↗</span></a>
+  const featured = ['sunday-archive', 'postcards-from-elsewhere', 'cookie-exchange'];
+  return `<section class="home-section" id="etsy" aria-labelledby="etsy-title">
+    <div class="home-head" data-reveal>
+      <span class="home-kicker">From the blog</span>
+      <h2 class="home-title" id="etsy-title">Stories worth saving for.</h2>
+      <p class="home-lede">Holiday savings stories with worked numbers, printable planners and party ideas. Each post ends with something you can actually do this week.</p>
     </div>
-    <p class="guide-topic-intro">Printable family recipe books, travel journals, party games and planners in A4 and US Letter.</p>
-    <div class="paper-grid">${featured.map(key => productCard(products[key], 'h3')).join('')}</div>
-    <p class="paper-more"><a href="${blogPath}">Read the Moocsoft Paper blog <span aria-hidden="true">→</span></a></p>
+    <div class="paper-story-grid" data-reveal>${archive.slice(0, 3).map(post => postCard(post)).join('')}</div>
+    <div class="home-paper-shop" data-reveal>
+      <div class="home-paper-thumbs" aria-hidden="true">${featured.map(key => `<img src="${products[key].image}-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async">`).join('')}</div>
+      <div class="home-paper-copy"><strong>Moocsoft Paper on Etsy</strong><span>Printable recipe books, travel journals, party games and planners in A4 and US Letter.</span></div>
+      <div class="home-paper-actions"><a class="home-btn home-btn-ghost" href="${blogPath}">Read the blog <span aria-hidden="true">→</span></a><a class="home-btn home-btn-light" href="${etsyShop}">Shop on Etsy <span aria-hidden="true">↗</span></a></div>
+    </div>
   </section>`;
 }
 
@@ -509,10 +556,8 @@ const analyticsPreferences = `<details class="paper-analytics" data-paper-analyt
 </details><script defer src="/assets/paper-analytics.js"></script>`;
 
 export function writeEtsyBlog(write) {
-  const blogTitle = 'Moocsoft Paper Blog';
-  const blogDescription = 'Plan your 2027 goals, keep a travel journal or make a family recipe book with practical stories, apps and printables from Moocsoft.';
-  const frugalPosts = [...holidayFrugalPosts, newYearPost];
-  const archive = [...frugalPosts, ...newestFirst].sort((a, b) => b.published.localeCompare(a.published));
+  const blogTitle = 'Moocsoft Blog: Holiday Savings Stories & Printable Planners';
+  const blogDescription = 'Christmas and New Year savings stories with worked budgets, plus printable party games and 2027 planners from the makers of Frugal and Moocsoft Paper.';
   const collection = {
     '@type': 'CollectionPage', name: blogTitle, description: blogDescription, url: site + blogPath,
     mainEntity: { '@type': 'ItemList', itemListElement: archive.map((post, index) => ({
@@ -520,17 +565,21 @@ export function writeEtsyBlog(write) {
     })) },
   };
   const options = { stylesheets: ['etsy-blog'] };
+  const [lead, ...rest] = archive;
   write(blogPath, `${head(blogTitle, blogDescription, blogPath, [collection], undefined, [], undefined, options)}
 <main id="main-content" class="guide-shell paper-blog">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
-  <div class="guide-hero"><h1>${blogTitle}</h1><p>${blogDescription}</p><div class="guide-hero-actions"><a href="${etsyShop}">Visit the Etsy shop ↗</a></div></div>
-  <div class="guide-card-grid">
-    ${archive.map(post => `<a class="guide-card paper-post-card" href="${postPath(post)}">
-      ${post.visual ? `<img src="${e(post.visual.thumbnail)}" width="600" height="400" alt="${e(post.visual.alt)}" decoding="async">` : picture(products[post.products[0]])}
-      <time datetime="${post.published}">${dateLabel(post.published)}</time>
-      <h2>${e(post.title)}</h2><p>${e(post.description)}</p><span>Read the post <span aria-hidden="true">→</span></span>
-    </a>`).join('')}
+  <div class="guide-hero paper-blog-hero"><span class="guide-kicker">The Moocsoft blog</span><h1>Stories, printables and plans that add up.</h1><p>${blogDescription}</p><div class="guide-hero-actions"><a href="${etsyShop}">Shop printables on Etsy ↗</a><a href="/savings-goal-tracker/">Track a savings goal with Frugal →</a></div></div>
+  <a class="paper-featured" href="${postPath(lead)}">
+    <span class="paper-featured-media">${postThumb(lead, '(max-width: 760px) calc(100vw - 32px), 640px', true)}</span>
+    <span class="paper-featured-copy"><span class="paper-story-kind${isFrugalPost(lead) ? ' is-frugal' : ''}">Latest · ${postKind(lead)}</span><time datetime="${lead.published}">${dateLabel(lead.published)}</time>
+      <h2>${e(lead.title)}</h2><span class="paper-story-desc">${e(lead.description)}</span><span class="paper-story-more">Read the post <span aria-hidden="true">→</span></span></span>
+  </a>
+  <h2 class="paper-archive-title">More from the blog</h2>
+  <div class="paper-story-grid">
+    ${rest.map(post => postCard(post, 'h3')).join('\n    ')}
   </div>
+  ${download(apps.savings, 'topic-end')}
 </main>
 ${analyticsPreferences}
 ${footer()}
@@ -539,7 +588,7 @@ ${footer()}
 
   for (const post of frugalPosts) {
     const path = postPath(post);
-    write(path, renderFrugalPost(post, path, dateLabel(post.published)), post.published, [site + post.visual.src]);
+    write(path, renderFrugalPost(post, path, dateLabel(post.published), keepReading(post)), post.published, [site + post.visual.src]);
   }
 
   for (const post of newestFirst) {
@@ -551,18 +600,23 @@ ${footer()}
       url: site + path, mainEntityOfPage: site + path, inLanguage: 'en', image: images,
       author: { '@type': 'Organization', name: 'Moocsoft', url: site },
     };
-    write(path, `${head(post.title, post.description, path, [article], undefined, [], cover(selected.at(-1)), options)}
+    const lead = selected.at(-1);
+    write(path, `${head(post.title, post.description, path, [article], undefined, [], cover(lead), options)}
 <main id="main-content" class="guide-shell paper-blog">
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${blogPath}">Blog</a><span aria-hidden="true">/</span><span aria-current="page">${e(post.title)}</span></nav>
   <article>
-    <header class="guide-hero">By Moocsoft Paper · Updated <time datetime="${post.modified || post.published}">${dateLabel(post.modified || post.published)}</time><h1>${e(post.title)}</h1><p>${e(post.intro)}</p><div class="guide-hero-actions">${selected.length === 1 ? `<a href="${e(selected[0].url)}">${e(post.previewLink || ('Preview ' + selected[0].name + ' on Etsy'))} ↗</a>` : '<a href="#printable-sets">Compare the printable sets ↓</a>'}</div></header>
+    <header class="new-year-intro paper-intro">
+      <div class="guide-hero"><div class="guide-byline"><span class="paper-story-kind">Printables · Moocsoft Paper</span><span>Updated <time datetime="${post.modified || post.published}">${dateLabel(post.modified || post.published)}</time></span></div><h1>${e(post.title)}</h1><p>${e(post.intro)}</p><div class="guide-hero-actions">${selected.length === 1 ? `<a href="${e(selected[0].url)}">${e(post.previewLink || ('Preview ' + selected[0].name + ' on Etsy'))} ↗</a>` : '<a href="#printable-sets">Compare the printable sets ↓</a>'}</div></div>
+      <picture><source type="image/webp" srcset="${lead.image}-640.webp 640w, ${lead.image}-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 32px), 46vw"><img src="${lead.image}-1200.jpg" width="1200" height="900" alt="${e(lead.alt)}" decoding="async" fetchpriority="high"></picture>
+    </header>
     ${post.sections ? `<div class="guide-article paper-post-body">
       ${comparisonTable(post.table)}
       ${post.sections.map(([heading, paragraph]) => `<section><h2>${e(heading)}</h2><p>${e(paragraph)}</p></section>`).join('\n      ')}
       ${post.habitApp ? `<section><h2>How can I keep up a February routine?</h2><p>Pick one action for each project day, such as labeling five photos after dinner. Mark it on the printed tracker, or use our Habit Tracker Daily app to check it off on your phone and see your week on a calendar. Get it on the <a href="${e(apps.habits.apple)}">App Store</a> or <a href="${e(apps.habits.google)}">Google Play</a>.</p></section>` : ''}
-    </div>\n    ` : ''}<div class="paper-grid" id="printable-sets">${post.products.map(key => productCard(products[key], 'h2', post.details?.[key])).join('')}</div>
+    </div>\n    ` : ''}<div class="paper-grid${selected.length === 1 ? ' is-single' : ''}" id="printable-sets">${post.products.map(key => productCard(products[key], 'h2', post.details?.[key])).join('')}</div>
     <div class="guide-related"><p>${e(post.closing)}</p><div class="guide-hero-actions"><a href="${etsyShop}">Browse Moocsoft Paper on Etsy ↗</a>${post.related.map(([label, href]) => `<a href="${e(href)}">${e(label)} →</a>`).join('')}</div></div>
   </article>
+  ${keepReading(post)}
 </main>
 ${analyticsPreferences}
 ${footer()}

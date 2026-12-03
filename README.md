@@ -22,6 +22,12 @@ Static HTML deployed from this repository to GitHub Pages. Existing legal-policy
 
 `content/editorial-policy.mjs` generates `/editorial-policy/` with publisher identity, AI assistance, example/source boundaries and a correction route. English and German articles link to it. Preserve the original publication dates; update only substantially revised guides. Keep app download links in the header, and keep section navigation free of duplicate store buttons. An editorial policy is reader information, not a ranking or penalty-removal claim.
 
+## Homepage and blog
+
+The homepage (`index.html`) leads with the two flagship apps, Math Riddles and Frugal. Its styles live in `assets/home.css` and its enhancements in `assets/home.js`: scroll reveals, a five-riddle timed round and a Frugal goal planner. The script uses no storage, cookies or network requests, and the static riddle list (with answers) and the planner's example sentence remain the no-JavaScript version. Keep the build markers for the guides section, Etsy storefront, app directory and stats intact, because `scripts/build-guides.mjs` rewrites them. Homepage Google Play links use the `spotlight`, `puzzle-cta` and `puzzle-result` placements. Real app screens live in `assets/apps/math-riddles/` and `assets/apps/frugal/`, with sources in each folder's README. The social preview image is `assets/social/moocsoft-home-og.png` (1200×630).
+
+`content/etsy-blog.mjs` builds `/blog/` as one newest-first archive of printable posts and Frugal savings stories. Every blog card gets its own image: a post with several products skips covers that a single-product post already uses, and `thumb` sets a custom cover.
+
 ## Reader discovery and editorial formats
 
 `content/discovery.mjs` keeps explicit homepage picks, three same-topic product/tool starting reads and three task-based reading journeys. These are editorial choices, not popularity or conversion claims. `editorialFormat` may be `story`, `decision` or `puzzle`; the default remains `guide`. Labels describe the actual content. Fictional people and situations must be disclosed as fictional, never presented as customer testimonials or personal experience.

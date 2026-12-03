@@ -5,1125 +5,386 @@
   <meta charset="UTF-8">
   <meta name="google-adsense-account" content="ca-pub-1257535779017345">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moocsoft Apps: Food, Savings, Fitness, Habits &amp; Math</title>
-  <meta name="description" content="Discover Moocsoft apps for food scanning, savings goals, workouts, habits, quitting smoking and math puzzles on iOS and Android.">
+  <title>Moocsoft: Math Riddles, Frugal Savings Tracker &amp; Free Tools</title>
+  <meta name="description" content="Solve handcrafted math riddles and live 1v1 battles in Math Riddles, and track every savings goal with Frugal. Free on iPhone and Android, plus free puzzles.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#090a0c">
   <link rel="canonical" href="https://moocsoft.net/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Moocsoft">
-  <meta property="og:title" content="Moocsoft Apps: Food, Savings, Fitness, Habits &amp; Math">
-  <meta property="og:description" content="Discover Moocsoft apps for food scanning, savings goals, workouts, habits, quitting smoking and math puzzles on iOS and Android.">
+  <meta property="og:title" content="Moocsoft: Sharpen your mind. Grow your savings.">
+  <meta property="og:description" content="Math Riddles for handcrafted puzzles and live 1v1 battles. Frugal for savings goals you can see. Free on iPhone and Android.">
   <meta property="og:url" content="https://moocsoft.net/">
-  <meta property="og:image" content="https://moocsoft.net/assets/social/moocsoft-og.png">
+  <meta property="og:image" content="https://moocsoft.net/assets/social/moocsoft-home-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moocsoft: Math Riddles and Frugal app screens beside the headline Sharpen your mind. Grow your savings.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Moocsoft Apps: Food, Savings, Fitness, Habits &amp; Math">
-  <meta name="twitter:description" content="Discover Moocsoft apps for food scanning, savings goals, workouts, habits, quitting smoking and math puzzles on iOS and Android.">
-  <meta name="twitter:image" content="https://moocsoft.net/assets/social/moocsoft-og.png">
+  <meta name="twitter:title" content="Moocsoft: Sharpen your mind. Grow your savings.">
+  <meta name="twitter:description" content="Math Riddles for handcrafted puzzles and live 1v1 battles. Frugal for savings goals you can see. Free on iPhone and Android.">
+  <meta name="twitter:image" content="https://moocsoft.net/assets/social/moocsoft-home-og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Outfit:wght@300;400;500;600&amp;display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://moocsoft.net/#website","name":"Moocsoft","url":"https://moocsoft.net/","inLanguage":"en","publisher":{"@id":"https://moocsoft.net/#organization"}},{"@type":"Organization","@id":"https://moocsoft.net/#organization","name":"Moocsoft","url":"https://moocsoft.net/","logo":{"@type":"ImageObject","url":"https://moocsoft.net/apple-touch-icon.png","width":180,"height":180},"founder":{"@id":"https://moocsoft.net/#founder"},"sameAs":["https://apps.apple.com/us/developer/huseyin-sahinli/id1690196717","https://play.google.com/store/apps/dev?id=6360936621716247418"]},{"@type":"Person","@id":"https://moocsoft.net/#founder","name":"Huseyin Sahinli","url":"https://moocsoft.net/#about","jobTitle":"Independent Mobile Developer","knowsAbout":["Swift","SwiftUI","Flutter","Dart","iOS development","Android development","Product design"]},{"@type":"Service","@id":"https://moocsoft.net/hire-flutter-developer/#service","name":"Flutter Mobile App Development","serviceType":"Cross-platform mobile application development","provider":{"@id":"https://moocsoft.net/#founder"},"areaServed":"Worldwide","url":"https://moocsoft.net/hire-flutter-developer/"}]}
   </script>
-  <style>
-    :root {
-      --bg: #090a0c;
-      --surface: #111214;
-      --surface-2: #16171a;
-      --text: #f2ede4;
-      --muted: #8a857c;
-      --muted-2: #5a564f;
-      --accent: #c96a43;
-      --accent-soft: rgba(201, 106, 67, 0.10);
-      --border: rgba(242, 237, 228, 0.06);
-      --border-strong: rgba(242, 237, 228, 0.14);
-      --max: 760px;
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-      font-weight: 300;
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Subtle fixed grain / vignette feel — single soft amber wash, top right */
-    body::before {
-      content: '';
-      position: fixed;
-      top: -30vh;
-      right: -20vw;
-      width: 70vw;
-      height: 70vw;
-      background: radial-gradient(circle, rgba(201, 106, 67, 0.06) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(9, 10, 12, 0.72);
-      backdrop-filter: saturate(140%) blur(16px);
-      -webkit-backdrop-filter: saturate(140%) blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-
-    .wordmark-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-    }
-
-    .nav-badge {
-      font-size: 0.68rem;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    /* SHARED */
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .eyebrow {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .eyebrow::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--accent);
-      display: inline-block;
-    }
-
-    /* HERO */
-    .hero {
-      padding: 140px 0 8px;
-    }
-
-    .hero .guide-store-directory {
-      padding-bottom: 0;
-    }
-
-    .hero .guide-store-directory summary {
-      gap: 12px;
-      list-style: none;
-    }
-
-    .hero .guide-store-directory summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .hero .guide-store-directory summary::after {
-      content: '';
-      width: 7px;
-      height: 7px;
-      flex-shrink: 0;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: translateY(-2px) rotate(45deg);
-    }
-
-    .hero .guide-store-directory[open] summary::after {
-      transform: translateY(2px) rotate(225deg);
-    }
-
-    .hero h1 {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: clamp(2.4rem, 8.4vw, 4.2rem);
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      margin: 22px 0 24px;
-      color: var(--text);
-      max-width: 14ch;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      font-size: 1.02rem;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 44ch;
-      margin: 0 0 36px;
-      font-weight: 300;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 500;
-      font-size: 0.85rem;
-      letter-spacing: 0.01em;
-      padding: 12px 20px;
-      border-radius: 999px;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-      border: 1px solid transparent;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: transparent;
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--text);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* SOCIAL ACCOUNTS */
-    .hero-socials {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 520px;
-      margin: 16px 0 8px;
-    }
-
-    .hero-socials a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      color: var(--muted);
-    }
-
-    .hero-socials a:hover {
-      color: var(--text);
-      background: var(--surface-2);
-    }
-
-    .hero-socials a:focus-visible {
-      color: var(--text);
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .hero-socials svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      fill: currentColor;
-    }
-
-    @media (max-width: 420px) {
-      .hero-socials a {
-        width: 32px;
-      }
-
-      .hero-socials svg {
-        width: 18px;
-        height: 18px;
-      }
-    }
-
-    /* STATS */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin: 24px 0 80px;
-    }
-
-    .stat {
-      padding: 22px 8px;
-      text-align: left;
-      border-right: 1px solid var(--border);
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat-num {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .stat-num em {
-      color: var(--accent);
-      font-style: normal;
-    }
-
-    .stat-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted-2);
-      font-weight: 500;
-    }
-
-    /* SECTIONS */
-    section.block {
-      padding: 0 0 80px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 32px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1.5rem;
-      letter-spacing: -0.015em;
-      color: var(--text);
-    }
-
-    .section-meta {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted-2);
-    }
-
-    /* APP CARDS */
-    .apps {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app {
-      position: relative;
-      display: grid;
-      grid-template-columns: 56px 1fr;
-      gap: 20px;
-      padding: 24px 16px 24px 18px;
-      border-bottom: 1px solid var(--border);
-      transition: background 0.25s ease, padding-left 0.25s ease;
-    }
-
-    .app::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: var(--accent);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 0.25s ease;
-    }
-
-    .app:hover {
-      background: var(--surface);
-      padding-left: 22px;
-    }
-
-    .app:hover::before {
-      transform: scaleY(1);
-    }
-
-    .app-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: var(--text);
-    }
-
-    .app-icon svg {
-      width: 28px;
-      height: 28px;
-      display: block;
-    }
-
-    .app-icon img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border-radius: 13px;
-      object-fit: cover;
-    }
-
-    .app-icon .accent {
-      color: var(--accent);
-    }
-
-    .app-body {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-name {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .app-tag {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 14px;
-      font-weight: 300;
-    }
-
-    .app-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      transition: color 0.18s, border-color 0.18s, background 0.18s;
-    }
-
-    .pill:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--surface-2);
-    }
-
-    .pill svg {
-      width: 11px;
-      height: 11px;
-    }
-
-    .rating {
-      margin-left: auto;
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .rating svg {
-      width: 11px;
-      height: 11px;
-    }
-
-    /* ABOUT */
-    .about {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    .about-name {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1.6rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .about-role {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 22px;
-      font-weight: 500;
-    }
-
-    .about-bio {
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-weight: 300;
-      max-width: 60ch;
-    }
-
-    .about-bio strong {
-      color: var(--text);
-      font-weight: 400;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    /* CONTACT */
-    .contact-card {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px;
-      background:
-        radial-gradient(circle at top right, var(--accent-soft), transparent 60%),
-        var(--surface);
-    }
-
-    .contact-lead {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 22px;
-      max-width: 50ch;
-      font-weight: 300;
-    }
-
-    .contact-email {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      border-radius: 999px;
-      background: var(--text);
-      color: var(--bg);
-      font-family: 'Outfit', sans-serif;
-      font-weight: 500;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .contact-email:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .contact-email:active {
-      transform: translateY(1px);
-    }
-
-    .contact-email svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .contact-email .arrow {
-      width: 13px;
-      height: 13px;
-      opacity: 0.7;
-      transition: transform 0.2s ease;
-    }
-
-    .contact-email:hover .arrow {
-      transform: translate(2px, -2px);
-    }
-
-    .contact-hint {
-      margin-top: 16px;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      color: var(--muted-2);
-    }
-
-    /* LEGAL */
-    .legal {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .legal-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 400;
-      transition: color 0.18s, border-color 0.18s, background 0.18s;
-    }
-
-    .legal-link:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--surface);
-    }
-
-    .legal-link svg {
-      width: 14px;
-      height: 14px;
-      opacity: 0.6;
-    }
-
-    /* FOOTER */
-    footer {
-      position: relative;
-      z-index: 1;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 60px 24px 56px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .foot-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .foot-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-    }
-
-    .foot-mark .wordmark-dot {
-      width: 6px;
-      height: 6px;
-    }
-
-    .foot-email {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 400;
-    }
-
-    .foot-email:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .foot-copy {
-      font-size: 0.72rem;
-      color: var(--muted-2);
-      letter-spacing: 0.04em;
-    }
-
-    /* ANIMATIONS — staggered fade up */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    }
-
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 520px) {
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .stat:nth-child(2) {
-        border-right: none;
-      }
-
-      .stat:nth-child(1),
-      .stat:nth-child(2) {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .section-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .legal {
-        grid-template-columns: 1fr;
-      }
-
-      .foot-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        animation: none;
-        opacity: 1;
-        transform: none;
-      }
-
-      html {
-        scroll-behavior: auto;
-      }
-    }
-  </style>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" as="image" href="/assets/apps/math-riddles/level-34.webp" type="image/webp">
   <link rel="stylesheet" href="/assets/content.css">
   <link rel="stylesheet" href="/assets/etsy-blog.css">
+  <link rel="stylesheet" href="/assets/home.css">
+  <script src="/assets/home.js" defer></script>
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" href="/assets/brand/favicon-96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 </head>
 
-<body class="marketing-page">
+<body class="marketing-page home">
 
   <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header">
-    <div class="site-header-top"><a class="site-wordmark" href="/">moocsoft</a><div class="site-menu" role="navigation" aria-label="Main navigation"><a href="/#work">Apps</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/#etsy">Etsy</a><a href="/hire-flutter-developer/">Hire me</a></div></div>
-
+    <div class="site-header-top"><a class="site-wordmark" href="/">moocsoft</a><div class="site-menu" role="navigation" aria-label="Main navigation"><a href="/#work">Apps</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/hire-flutter-developer/">Hire me</a></div></div>
   </header>
 
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero">
-      <span class="eyebrow reveal" style="animation-delay:80ms">Independent apps for everyday progress</span>
-      <h1 class="reveal" style="animation-delay:160ms">Everyday goals.<br><em>Apps to keep going.</em></h1>
-      <p class="hero-sub reveal" style="animation-delay:240ms">Track meals, save toward a goal, build a routine or plan your next workout. Explore focused apps for iOS and Android, with free calculators and practical guides to help you get started.</p>
-      <div class="hero-buttons reveal" style="animation-delay:320ms">
-        <a class="btn btn-primary" href="https://apps.apple.com/us/developer/huseyin-sahinli/id1690196717"
-          target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-          </svg>
-          App Store
-        </a>
-        <a class="btn btn-secondary" href="https://play.google.com/store/apps/dev?id=6360936621716247418"
-          target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 1.33a1 1 0 0 1 0 1.724l-2.302 1.33-2.535-2.535 2.535-2.849zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-          </svg>
-          Google Play
-        </a>
-        <a class="btn btn-secondary" href="/tools/math-puzzle-challenge/">Play free math puzzles with answers</a>
-        <a class="btn btn-secondary" href="/blog/">Explore printable journals and guides</a>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="home-hero-bg" aria-hidden="true">
+        <span class="home-orb is-coral"></span>
+        <span class="home-orb is-mint"></span>
+        <svg class="home-monogram-bg" viewBox="0 0 96 96" fill="none"><path d="M20 71 25 26 47 57 69 26 76 71" pathLength="1" stroke="#E9E8DF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="77" r="5" fill="#FF9878"/></svg>
       </div>
+      <div class="home-hero-grid">
+        <div class="home-hero-copy">
+          <span class="home-badge" style="--i:0"><svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect width="96" height="96" rx="24" fill="#252623"/><path d="M20 71 25 26 47 57 69 26 76 71" stroke="#E9E8DF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="77" r="5" fill="#FF9878"/></svg>Independent app studio · iOS &amp; Android</span>
+          <h1 id="hero-title" style="--i:1">Sharpen your mind.<br><em>Grow your savings.</em></h1>
+          <p class="home-hero-sub" style="--i:2">Moocsoft makes <a href="/math-riddles/">Math Riddles</a>, with 100 handcrafted puzzles and live 1v1 math battles, and <a href="/savings-goal-tracker/">Frugal</a>, the savings tracker that gives every goal a destination. Both are free on iPhone and Android.</p>
+          <div class="home-app-ctas" style="--i:3">
+            <a class="home-app-cta is-math" href="/math-riddles/"><img src="/assets/apps/math-riddles/icon.png" width="46" height="46" alt=""><span><strong>Math Riddles</strong><small>Puzzles &amp; live 1v1 battles</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+            <a class="home-app-cta is-frugal" href="/savings-goal-tracker/"><img src="/assets/apps/frugal/icon.jpg" width="46" height="46" alt=""><span><strong>Frugal</strong><small>Savings goal tracker</small></span><span class="cta-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="home-hero-try" style="--i:4" href="#riddle"><span aria-hidden="true">↓</span>Or solve a riddle right here, no download</a>
+          <ul class="home-hero-facts" style="--i:5" aria-label="At a glance">
+            <li>Free to download</li>
+            <li>iPhone, iPad &amp; Android</li>
+            <li>Made by one independent developer</li>
+          </ul>
+        </div>
 
-      <!-- Brand icons: Simple Icons v13.0.0 (CC0), https://simpleicons.org/ -->
-      <div class="hero-socials" role="navigation" aria-label="Moocsoft social accounts">
-        <a href="https://pin.it/5tDXO2ilu" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Pinterest" title="Pinterest">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>
-        </a>
-        <a href="https://x.com/moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on X" title="X">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-        </a>
-        <a href="https://bsky.app/profile/moocsoft.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Bluesky" title="Bluesky">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
-        </a>
-        <a href="https://www.threads.com/@moocsoft?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Threads" title="Threads">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
-        </a>
-        <a href="https://www.facebook.com/moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Facebook" title="Facebook">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
-        </a>
-        <a href="https://www.reddit.com/user/moocsoft/" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Reddit" title="Reddit">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@Moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on YouTube" title="YouTube">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on TikTok" title="TikTok">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-        </a>
+        <div class="home-stage" data-stage>
+          <div class="home-stage-inner">
+            <a class="device" href="/math-riddles/" aria-label="Math Riddles: see the app">
+              <picture><source type="image/webp" srcset="/assets/apps/math-riddles/level-34.webp"><img src="/assets/apps/math-riddles/level-34.png" width="600" height="1067" alt="Math Riddles level 34: 21,28 = 8221 and 42,45 = 5442, so what is 64,68?" fetchpriority="high"></picture>
+            </a>
+            <a class="shot" href="/savings-goal-tracker/" aria-label="Frugal: see the app">
+              <picture><source type="image/webp" srcset="/assets/apps/frugal/goals-600.webp"><img src="/assets/apps/frugal/goals.png" width="1000" height="2173" alt="Frugal goals screen with example emergency fund, summer vacation and laptop goals" fetchpriority="high"></picture>
+            </a>
+            <span class="home-chip is-count" aria-hidden="true"><i>✦</i><span>100 handcrafted riddles</span></span>
+            <span class="home-chip is-battle" aria-hidden="true"><i>⚡</i><span>Live 1v1 battles<small>10 seconds a round</small></span></span>
+            <span class="home-chip is-bank" aria-hidden="true"><i>✓</i><span>No bank connection<small>Goals stay on your device</small></span></span>
+          </div>
+        </div>
       </div>
-
-      <div class="guide-app-choices" aria-label="Choose a Moocsoft app"><a class="guide-app-choice" href="/nutrilens/"><img src="/assets/apps/nutrilens/icon.jpg" width="27" height="27" alt="">NutriLens <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/savings-goal-tracker/"><img src="/assets/apps/frugal/icon.jpg" width="27" height="27" alt="">Frugal <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/quitbit/"><img src="/assets/apps/quitbit/icon.jpg" width="27" height="27" alt="">QuitBit <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/did-you-lift/"><img src="/assets/apps/did-you-lift/icon.png" width="27" height="27" alt="">Did You Lift <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/habit-tracker/"><img src="/assets/apps/habit-tracker/icon.jpg" width="27" height="27" alt="">Habit Tracker Daily <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/math-riddles/"><img src="/assets/apps/math-riddles/icon.png" width="27" height="27" alt="">Math Riddles <span aria-hidden="true">→</span></a></div>
-      <details class="guide-store-directory"><summary>Download an app · App Store &amp; Google Play</summary><section class="guide-download" data-nosnippet style="--guide-accent:#ff9878" aria-label="Get NutriLens"><div><span class="guide-kicker">Take the next step</span><h2>Get NutriLens.</h2><p>Scan a meal. Explore estimated calories and macros.</p><small>Free to download · iPhone, iPad &amp; Android · Optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="nutrilens" data-placement="directory" href="https://apps.apple.com/us/app/nutrilens-food-ai-scanner/id6755138291" target="_blank" rel="noopener" aria-label="Download NutriLens on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="nutrilens" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.food_scan_ai&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download NutriLens on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#76dfb4" aria-label="Get Frugal"><div><span class="guide-kicker">Take the next step</span><h2>Get Frugal.</h2><p>Give your savings a purpose. Record the money you actually set aside.</p><small>Free to download · iPhone, iPad &amp; Android · Ads and optional Premium</small></div><div class="install-actions"><a class="install-link" data-app="savings-goal-tracker" data-placement="directory" href="https://apps.apple.com/us/app/frugal-savings-tracker/id6450431254" target="_blank" rel="noopener" aria-label="Download Frugal on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="savings-goal-tracker" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.goal_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Frugal on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#84c5ff" aria-label="Get QuitBit"><div><span class="guide-kicker">Take the next step</span><h2>Get QuitBit.</h2><p>Track your smoke-free time, savings and personal milestones.</p><small>Free to download · iPhone &amp; iPad · Optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="quitbit" data-placement="directory" href="https://apps.apple.com/us/app/quitbit-break-bad-habits/id6747658536" target="_blank" rel="noopener" aria-label="Download QuitBit on the App Store">App Store <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#d8ff3e" aria-label="Get Did You Lift"><div><span class="guide-kicker">Take the next step</span><h2>Get Did You Lift.</h2><p>Plan your gym week, follow set targets and time your rests.</p><small>Free to download · iPhone, iPad &amp; Android · Optional lifetime Premium</small></div><div class="install-actions"><a class="install-link" data-app="did-you-lift" data-placement="directory" href="https://apps.apple.com/app/did-you-lift-workout-log/id6808200259" target="_blank" rel="noopener" aria-label="Download Did You Lift on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="did-you-lift" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.didyoulift&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Did You Lift on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#d4acff" aria-label="Get Habit Tracker Daily"><div><span class="guide-kicker">Take the next step</span><h2>Get Habit Tracker Daily.</h2><p>Build flexible routines and see your progress on a calendar.</p><small>Free to download · iPhone, iPad &amp; Android · Optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="habit-tracker" data-placement="directory" href="https://apps.apple.com/us/app/habit-tracker-daily/id6572323963" target="_blank" rel="noopener" aria-label="Download Habit Tracker Daily on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="habit-tracker" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.habit_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Habit Tracker Daily on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#c96a43" aria-label="Get Math Riddles"><div><span class="guide-kicker">Take the next step</span><h2>Get Math Riddles.</h2><p>Solve handcrafted math riddles, play quick brain games and challenge friends in live 1v1.</p><small>Free to download · iPhone, iPad &amp; Android · Ads and optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="math-riddles" data-placement="directory" href="https://apps.apple.com/app/math-riddles-brain-games/id6449851642" target="_blank" rel="noopener" aria-label="Download Math Riddles on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="math-riddles" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.math_puzzle&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Math Riddles on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section></details>
     </section>
 
-    <!-- STATS -->
-    <div class="stats reveal" style="animation-delay:400ms">
-      <div class="stat">
-        <div class="stat-num">6<em>+</em></div>
-        <div class="stat-label">Apps</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">10</div>
-        <div class="stat-label">Free tools</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">96</div>
-        <div class="stat-label">Practical guides</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">2</div>
-        <div class="stat-label">Platforms</div>
+    <div class="home-marquee" aria-hidden="true">
+      <div class="home-marquee-track">
+        <ul><li>100 handcrafted riddles</li><li>Savings goals with a purpose</li><li>Live 1v1 math battles</li><li>Deposits &amp; withdrawals in one history</li><li>20+ quick brain games</li><li>No bank connection needed</li><li>13 languages</li><li>Free on iPhone, iPad &amp; Android</li></ul>
+        <ul><li>100 handcrafted riddles</li><li>Savings goals with a purpose</li><li>Live 1v1 math battles</li><li>Deposits &amp; withdrawals in one history</li><li>20+ quick brain games</li><li>No bank connection needed</li><li>13 languages</li><li>Free on iPhone, iPad &amp; Android</li></ul>
       </div>
     </div>
 
-    <!-- APPS -->
-    <section class="block" id="work">
-      <div class="section-head">
-        <h2 class="section-title">Find your next app</h2>
-        <span class="section-meta">Six Apps</span>
+    <!-- RIDDLE -->
+    <section class="home-section" id="riddle" aria-labelledby="riddle-title">
+      <div class="home-riddle-grid">
+        <div class="home-riddle-intro" data-reveal>
+          <span class="home-kicker">Try Math Riddles in your browser</span>
+          <h2 class="home-title" id="riddle-title">Can you beat <em>the clock?</em></h2>
+          <p class="home-lede">Five original warm-up riddles, written for this page. Each one gets ten seconds, the same pace as a live 1v1 battle in Math Riddles. No sign-up, and nothing you type is saved or sent.</p>
+          <ol class="riddle-steps">
+            <li>Spot the rule hiding in the numbers.</li>
+            <li>Type the missing number before time runs out.</li>
+            <li>Stuck? Take a hint, or switch the clock off.</li>
+          </ol>
+          <div class="install-actions"><a class="install-link" data-app="math-riddles" data-placement="puzzle-cta" href="https://apps.apple.com/app/math-riddles-brain-games/id6449851642" target="_blank" rel="noopener" aria-label="Download Math Riddles on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="math-riddles" data-placement="puzzle-cta" href="https://play.google.com/store/apps/details?id=com.moocsoft.math_puzzle&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=puzzle-cta" target="_blank" rel="noopener" aria-label="Download Math Riddles on Google Play">Google Play <span aria-hidden="true">↗</span></a></div>
+          <p class="riddle-app-note">These five website riddles are separate from the app’s 100 levels. Math Riddles is free to download, with ads and optional in-app purchases.</p>
+        </div>
+
+        <div data-reveal>
+          <div class="riddle-card is-idle" data-riddle hidden>
+            <div class="riddle-top">
+              <div>
+                <div class="riddle-progress" aria-hidden="true" data-riddle-progress><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="riddle-label" data-riddle-label>5 riddles · 10 seconds each</p>
+              </div>
+              <div class="riddle-tools">
+                <button type="button" class="riddle-clock-toggle" aria-pressed="true" data-riddle-clock>Clock on</button>
+                <div class="riddle-timer" aria-hidden="true" data-riddle-timer><svg viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="bar" cx="24" cy="24" r="20"/></svg><span data-riddle-seconds>10</span></div>
+              </div>
+            </div>
+            <div class="riddle-board" id="riddle-board" data-riddle-board>
+              <div class="riddle-ready"><strong>Five riddles. Ten seconds each.</strong><span>Find the rule, type the number, beat the clock.</span><button type="button" class="riddle-start" data-riddle-start>Start the clock</button></div>
+            </div>
+            <form class="riddle-form" data-riddle-form autocomplete="off" novalidate>
+              <label class="sr-only" for="riddle-answer">Your answer</label>
+              <input class="riddle-input" id="riddle-answer" name="answer" inputmode="numeric" maxlength="6" placeholder="Answer" aria-describedby="riddle-board" disabled>
+              <button type="button" class="riddle-btn" data-riddle-hint aria-label="Show a hint" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></button>
+              <button type="submit" class="riddle-btn is-primary" disabled>Reply</button>
+            </form>
+            <div class="riddle-keypad" data-riddle-keypad role="group" aria-label="Number keypad">
+              <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="back" aria-label="Delete last digit">⌫</button>
+              <button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="0">0</button><button type="button" data-key="clear" aria-label="Clear answer">C</button>
+            </div>
+            <p class="riddle-feedback" data-riddle-feedback role="status" aria-live="polite"></p>
+            <button type="button" class="riddle-btn is-primary riddle-next" data-riddle-next>Next riddle →</button>
+            <div class="riddle-end" data-riddle-end hidden>
+              <p class="riddle-feedback">Math Riddles has 100 handcrafted levels, 20+ brain games and live 1v1 battles with friends.</p>
+              <div class="install-actions"><a class="install-link" data-app="math-riddles" data-placement="puzzle-result" href="https://apps.apple.com/app/math-riddles-brain-games/id6449851642" target="_blank" rel="noopener" aria-label="Download Math Riddles on the App Store">Get it on the App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="math-riddles" data-placement="puzzle-result" href="https://play.google.com/store/apps/details?id=com.moocsoft.math_puzzle&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=puzzle-result" target="_blank" rel="noopener" aria-label="Download Math Riddles on Google Play">Google Play <span aria-hidden="true">↗</span></a><button type="button" class="riddle-btn" data-riddle-again>Play again</button></div>
+            </div>
+            <div class="riddle-confetti" aria-hidden="true" data-riddle-confetti></div>
+          </div>
+
+          <ol class="riddle-static" data-riddle-list aria-label="Five warm-up riddles with answers">
+            <li data-answer="42"><p class="riddle-q"><span>2, 6, 12, 20, 30, ?</span></p><details><summary>Hint and answer</summary><p class="riddle-hint">Hint: look at the gap between each pair of neighboring numbers.</p><p class="riddle-why"><strong>42.</strong> The gaps grow by two each time: +4, +6, +8, +10. The next gap is 12, so 30 + 12 = 42.</p></details></li>
+            <li data-answer="63"><p class="riddle-q"><span>1, 3, 7, 15, 31, ?</span></p><details><summary>Hint and answer</summary><p class="riddle-hint">Hint: compare each number with double the one before it.</p><p class="riddle-why"><strong>63.</strong> Each number is double the previous one plus 1: 31 × 2 + 1 = 63.</p></details></li>
+            <li data-answer="82"><p class="riddle-q"><span>7 → 50</span><span>5 → 26</span><span>9 → ?</span></p><details><summary>Hint and answer</summary><p class="riddle-hint">Hint: try squaring the number on the left.</p><p class="riddle-why"><strong>82.</strong> Square the number and add 1: 7 × 7 + 1 = 50 and 5 × 5 + 1 = 26, so 9 × 9 + 1 = 82.</p></details></li>
+            <li data-answer="27"><p class="riddle-q"><span>3 ★ 4 = 19</span><span>5 ★ 2 = 17</span><span>6 ★ 3 = ?</span></p><details><summary>Hint and answer</summary><p class="riddle-hint">Hint: multiply the two numbers first, then look at what is left over.</p><p class="riddle-why"><strong>27.</strong> a ★ b means a × b + a + b. Check: 3 × 4 + 3 + 4 = 19 and 5 × 2 + 5 + 2 = 17. So 6 × 3 + 6 + 3 = 27.</p></details></li>
+            <li data-answer="78"><p class="riddle-q"><span>2 + 3 = 10</span><span>4 + 5 = 36</span><span>6 + 7 = ?</span></p><details><summary>Hint and answer</summary><p class="riddle-hint">Hint: the real sum is still there, multiplied by one of the numbers.</p><p class="riddle-why"><strong>78.</strong> Multiply the sum by the first number: (2 + 3) × 2 = 10 and (4 + 5) × 4 = 36, so (6 + 7) × 6 = 78.</p></details></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP APPS -->
+    <section class="home-section" id="flagship" aria-labelledby="flagship-title">
+      <div class="home-head" data-reveal>
+        <span class="home-kicker">The two flagship apps</span>
+        <h2 class="home-title" id="flagship-title">Built to be <em>kept,</em> not just downloaded.</h2>
       </div>
 
-      <div class="apps">
-
-        <!-- Did You Lift -->
-        <article class="app reveal" style="animation-delay:80ms">
-          <div class="app-icon"><img src="/assets/apps/did-you-lift/icon.png" width="112" height="112" alt="Did You Lift app icon"></div>
-          <div class="app-body">
-            <div class="app-name"><a href="/did-you-lift/">Did You Lift</a></div>
-            <div class="app-tag">A simple set-by-set workout planner with automatic rest.</div>
-            <div class="app-meta">
-              <a class="pill" href="https://apps.apple.com/app/did-you-lift-workout-log/id6808200259" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                App Store
-              </a>
-              <a class="pill" href="https://play.google.com/store/apps/details?id=com.moocsoft.didyoulift&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 1.33a1 1 0 0 1 0 1.724l-2.302 1.33-2.535-2.535 2.535-2.849zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                </svg>
-                Google Play
-              </a>
-            </div>
+      <!-- Math Riddles -->
+      <article class="spotlight is-math" aria-labelledby="math-title" data-reveal>
+        <div class="spotlight-copy">
+          <div class="spotlight-app"><img src="/assets/apps/math-riddles/icon.png" width="60" height="60" alt="Math Riddles app icon"><div><b>Math Riddles</b><span>Brain games · iPhone, iPad &amp; Android</span></div></div>
+          <h3 id="math-title">Puzzles that end in an <em>aha.</em></h3>
+          <p>Work out the hidden rule behind 100 handcrafted riddles, warm up with quick brain games, then send a friend a link and race the same question in a live 1v1 battle.</p>
+          <ul class="spotlight-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/><circle cx="12" cy="12" r="9"/></svg><div><b>100 handcrafted riddles</b><span>From simple patterns to tricky combinations, with hints and solutions.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><div><b>Live 1v1 battles</b><span>Ten seconds a round, 100 HP each. The time you have left becomes your damage.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><div><b>20+ brain games</b><span>Quick rounds of mental math, sequences, fractions and memory.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b>Offline and in 13 languages</b><span>Solo puzzles and mini-games need no account and no connection.</span></div></li>
+          </ul>
+          <div class="install-actions"><a class="install-link" data-app="math-riddles" data-placement="spotlight" href="https://apps.apple.com/app/math-riddles-brain-games/id6449851642" target="_blank" rel="noopener" aria-label="Download Math Riddles on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="math-riddles" data-placement="spotlight" href="https://play.google.com/store/apps/details?id=com.moocsoft.math_puzzle&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=spotlight" target="_blank" rel="noopener" aria-label="Download Math Riddles on Google Play">Google Play <span aria-hidden="true">↗</span></a></div>
+          <p class="spotlight-note">Free to download · Ads and optional in-app purchases</p>
+          <div class="spotlight-links"><a href="/math-riddles/">See everything in Math Riddles</a><a href="/tools/math-puzzle-challenge/">Play 15 free puzzles</a></div>
+        </div>
+        <figure class="spotlight-media">
+          <div class="fan">
+            <span class="device"><picture><source type="image/webp" srcset="/assets/apps/math-riddles/level-7.webp"><img src="/assets/apps/math-riddles/level-7.png" width="600" height="1067" alt="Math Riddles level 7: the sequence 1, 1, 2, 3, 5, 8, 13 and a question mark" loading="lazy" decoding="async"></picture></span>
+            <span class="device"><picture><source type="image/webp" srcset="/assets/apps/math-riddles/level-17.webp"><img src="/assets/apps/math-riddles/level-17.png" width="600" height="1067" alt="Math Riddles level 17: a wheel of numbers with one missing value" loading="lazy" decoding="async"></picture></span>
+            <span class="device"><picture><source type="image/webp" srcset="/assets/apps/math-riddles/level-34.webp"><img src="/assets/apps/math-riddles/level-34.png" width="600" height="1067" alt="Math Riddles level 34: a digit rule puzzle" loading="lazy" decoding="async"></picture></span>
           </div>
-        </article>
+          <figcaption>Real levels from the App Store listing.</figcaption>
+        </figure>
+      </article>
 
-        <!-- NutriLens -->
-        <article class="app reveal" style="animation-delay:120ms">
-          <div class="app-icon"><img src="/assets/apps/nutrilens/icon.jpg" width="112" height="112" alt="NutriLens app icon"></div>
-          <div class="app-body">
-            <div class="app-name"><a href="/nutrilens/">NutriLens</a></div>
-            <div class="app-tag">Food AI Scanner — smart scan, healthier eating.</div>
-            <div class="app-meta">
-              <a class="pill" href="https://apps.apple.com/us/app/nutrilens-food-ai-scanner/id6755138291"
-                target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                App Store
-              </a>
-              <a class="pill" href="https://play.google.com/store/apps/details?id=com.moocsoft.food_scan_ai&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page" target="_blank" rel="noopener">Google Play</a>
+      <!-- Frugal -->
+      <article class="spotlight is-frugal" aria-labelledby="frugal-title" data-reveal>
+        <div class="spotlight-copy">
+          <div class="spotlight-app"><img src="/assets/apps/frugal/icon.jpg" width="60" height="60" alt="Frugal app icon"><div><b>Frugal</b><span>Savings tracker · iPhone, iPad &amp; Android</span></div></div>
+          <h3 id="frugal-title">Give every dollar a <em>destination.</em></h3>
+          <p>Name the goal, set the target and record the money you actually put aside. Frugal shows what is saved, what is left and how you got there. No bank login required.</p>
+          <div class="planner" data-planner>
+            <div class="planner-head"><b>Plan a goal in seconds</b><span>Example only · nothing is saved</span></div>
+            <div class="planner-body">
+              <div>
+                <div class="planner-fields">
+                  <label>Goal <output data-out="goal">$1,200</output><input type="range" name="goal" min="100" max="5000" step="50" value="1200"></label>
+                  <label>Already saved <output data-out="saved">$300</output><input type="range" name="saved" min="0" max="1200" step="25" value="300"></label>
+                  <label>Weeks to go <output data-out="weeks">18</output><input type="range" name="weeks" min="1" max="104" step="1" value="18"></label>
+                </div>
+                <p class="planner-static">Example: a $1,200 goal with $300 already saved leaves $900. Over 18 weeks, that is $50 a week.</p>
+              </div>
+              <div class="planner-ring" aria-hidden="true"><svg viewBox="0 0 138 138"><circle class="track" cx="69" cy="69" r="52"/><circle class="bar" cx="69" cy="69" r="52" style="stroke-dashoffset:245.05" data-ring/></svg><div><strong data-out="weekly">$50</strong><small>per week</small></div></div>
             </div>
+            <p class="planner-sentence" data-out="sentence" aria-live="polite">Set aside $50.00 a week for 18 weeks to close the $900 gap.<small>You are 25% of the way there.</small></p>
           </div>
-        </article>
-
-        <!-- QuitBit -->
-        <article class="app reveal" style="animation-delay:200ms">
-          <div class="app-icon"><img src="/assets/apps/quitbit/icon.jpg" width="112" height="112" alt="QuitBit app icon"></div>
-          <div class="app-body">
-            <div class="app-name"><a href="/quitbit/">QuitBit</a></div>
-            <div class="app-tag">Break bad habits — habit tracker &amp; goal setter.</div>
-            <div class="app-meta">
-              <a class="pill" href="https://apps.apple.com/us/app/quitbit-break-bad-habits/id6747658536" target="_blank"
-                rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                App Store
-              </a>
-            </div>
+          <div class="install-actions"><a class="install-link" data-app="savings-goal-tracker" data-placement="spotlight" href="https://apps.apple.com/us/app/frugal-savings-tracker/id6450431254" target="_blank" rel="noopener" aria-label="Download Frugal on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="savings-goal-tracker" data-placement="spotlight" href="https://play.google.com/store/apps/details?id=com.moocsoft.goal_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=spotlight" target="_blank" rel="noopener" aria-label="Download Frugal on Google Play">Google Play <span aria-hidden="true">↗</span></a></div>
+          <p class="spotlight-note">Free to download · Ads and optional Premium · Frugal records the amounts you enter; it does not hold or move money.</p>
+          <div class="spotlight-links"><a href="/savings-goal-tracker/">See everything in Frugal</a><a href="/tools/52-week-savings-calculator/">Try the 52-week challenge</a></div>
+        </div>
+        <figure class="spotlight-media">
+          <div class="fan">
+            <span class="shot"><picture><source type="image/webp" srcset="/assets/apps/frugal/progress-600.webp"><img src="/assets/apps/frugal/progress.png" width="1000" height="2173" alt="Frugal progress screen for an example emergency fund" loading="lazy" decoding="async"></picture></span>
+            <span class="shot"><picture><source type="image/webp" srcset="/assets/apps/frugal/goals-600.webp"><img src="/assets/apps/frugal/goals.png" width="1000" height="2173" alt="Frugal goals screen with example emergency fund, summer vacation and laptop goals" loading="lazy" decoding="async"></picture></span>
+            <span class="shot"><picture><source type="image/webp" srcset="/assets/apps/frugal/history-600.webp"><img src="/assets/apps/frugal/history.png" width="1000" height="2173" alt="Frugal history screen with example contributions and withdrawals" loading="lazy" decoding="async"></picture></span>
           </div>
-        </article>
+          <figcaption>Official App Store screenshots with example goals. Some features shown require Premium.</figcaption>
+        </figure>
+      </article>
+    </section>
 
-        <!-- Habit Tracker -->
-        <article class="app reveal" style="animation-delay:280ms">
-          <div class="app-icon"><img src="/assets/apps/habit-tracker/icon.jpg" width="112" height="112" alt="Habit Tracker app icon"></div>
-          <div class="app-body">
-            <div class="app-name"><a href="/habit-tracker/">Habit Tracker</a></div>
-            <div class="app-tag">Daily routine manager &amp; goal planner.</div>
-            <div class="app-meta">
-              <a class="pill" href="https://apps.apple.com/us/app/habit-tracker-daily/id6572323963" target="_blank"
-                rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                App Store
-              </a>
-              <a class="pill" href="https://play.google.com/store/apps/details?id=com.moocsoft.habit_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 1.33a1 1 0 0 1 0 1.724l-2.302 1.33-2.535-2.535 2.535-2.849zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                </svg>
-                Google Play
-              </a>
-            </div>
-          </div>
-        </article>
+    <!-- STATS -->
+    <div class="home-section" data-reveal>
+      <div class="stats" style="margin-top:0">
+        <div class="stat">
+          <div class="stat-num">6<em>+</em></div>
+          <div class="stat-label">Apps</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10</div>
+          <div class="stat-label">Free tools</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">96</div>
+          <div class="stat-label">Practical guides</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Platforms</div>
+        </div>
+      </div>
+    </div>
 
-        <!-- Frugal -->
-        <article class="app reveal" style="animation-delay:360ms">
-          <div class="app-icon"><img src="/assets/apps/frugal/icon.jpg" width="112" height="112" alt="Frugal app icon"></div>
-          <div class="app-body">
-            <div class="app-name"><a href="/savings-goal-tracker/">Frugal</a></div>
-            <div class="app-tag">Money goals, real contributions and clear progress. No bank connection needed.</div>
-            <div class="app-meta">
-              <a class="pill" href="https://apps.apple.com/us/app/frugal-savings-tracker/id6450431254" target="_blank"
-                rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                App Store
-              </a>
-              <a class="pill" href="https://play.google.com/store/apps/details?id=com.moocsoft.goal_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page"
-                target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 1.33a1 1 0 0 1 0 1.724l-2.302 1.33-2.535-2.535 2.535-2.849zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                </svg>
-                Google Play
-              </a>
-            </div>
-          </div>
+    <!-- MORE APPS -->
+    <section class="home-section" id="work" aria-labelledby="work-title">
+      <div class="home-head is-split" data-reveal>
+        <div>
+          <span class="home-kicker">Also from the studio</span>
+          <h2 class="home-title" id="work-title">Four more focused apps.</h2>
+        </div>
+        <p class="home-lede">Small tools for meals, workouts, habits and quitting smoking. Each one does a single job well.</p>
+      </div>
+      <div class="studio-apps" data-reveal>
+        <article class="studio-app" style="--tint:rgba(255,152,120,.5)">
+          <img src="/assets/apps/nutrilens/icon.jpg" width="56" height="56" alt="NutriLens app icon">
+          <h3><a href="/nutrilens/">NutriLens</a></h3>
+          <p>Scan a meal and explore estimated calories and macros.</p>
+          <div class="studio-app-meta"><a href="https://apps.apple.com/us/app/nutrilens-food-ai-scanner/id6755138291" target="_blank" rel="noopener" aria-label="NutriLens on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.moocsoft.food_scan_ai&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page" target="_blank" rel="noopener" aria-label="NutriLens on Google Play">Google Play</a></div>
         </article>
-
-        <!-- Math Riddles -->
-        <article class="app reveal" style="animation-delay:440ms">
-          <div class="app-icon"><img src="/assets/apps/math-riddles/icon.png" width="112" height="112" alt="Math Riddles app icon"></div>
-          <div class="app-body">
-            <div class="app-name"><a href="/math-riddles/" style="color:inherit;text-decoration:none">Math Riddles</a></div>
-            <div class="app-tag">Brain games — train your mind, daily.</div>
-            <div class="app-meta">
-              <a class="pill" href="https://apps.apple.com/us/app/math-riddles-brain-games/id6449851642" target="_blank"
-                rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" />
-                </svg>
-                App Store
-              </a>
-              <a class="pill" href="https://play.google.com/store/apps/details?id=com.moocsoft.math_puzzle&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page"
-                target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 1.33a1 1 0 0 1 0 1.724l-2.302 1.33-2.535-2.535 2.535-2.849zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-                </svg>
-                Google Play
-              </a>
-            </div>
-          </div>
+        <article class="studio-app" style="--tint:rgba(216,255,62,.35)">
+          <img src="/assets/apps/did-you-lift/icon.png" width="56" height="56" alt="Did You Lift app icon">
+          <h3><a href="/did-you-lift/">Did You Lift</a></h3>
+          <p>Plan your gym week, follow set targets and time your rests.</p>
+          <div class="studio-app-meta"><a href="https://apps.apple.com/app/did-you-lift-workout-log/id6808200259" target="_blank" rel="noopener" aria-label="Did You Lift on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.moocsoft.didyoulift&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page" target="_blank" rel="noopener" aria-label="Did You Lift on Google Play">Google Play</a></div>
         </article>
-
+        <article class="studio-app" style="--tint:rgba(212,172,255,.45)">
+          <img src="/assets/apps/habit-tracker/icon.jpg" width="56" height="56" alt="Habit Tracker app icon">
+          <h3><a href="/habit-tracker/">Habit Tracker Daily</a></h3>
+          <p>Build flexible routines and see your progress on a calendar.</p>
+          <div class="studio-app-meta"><a href="https://apps.apple.com/us/app/habit-tracker-daily/id6572323963" target="_blank" rel="noopener" aria-label="Habit Tracker Daily on the App Store">App Store</a><a href="https://play.google.com/store/apps/details?id=com.moocsoft.habit_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=page" target="_blank" rel="noopener" aria-label="Habit Tracker Daily on Google Play">Google Play</a></div>
+        </article>
+        <article class="studio-app" style="--tint:rgba(132,197,255,.45)">
+          <img src="/assets/apps/quitbit/icon.jpg" width="56" height="56" alt="QuitBit app icon">
+          <h3><a href="/quitbit/">QuitBit</a></h3>
+          <p>Track your smoke-free time, savings and personal milestones.</p>
+          <div class="studio-app-meta"><a href="https://apps.apple.com/us/app/quitbit-break-bad-habits/id6747658536" target="_blank" rel="noopener" aria-label="QuitBit on the App Store">App Store</a></div>
+        </article>
+      </div>
+      <div class="home-all-apps" data-reveal>
+        <p>Jump to any app page, or open every store link at once.</p>
+        <div class="guide-app-choices" aria-label="Choose a Moocsoft app"><a class="guide-app-choice" href="/nutrilens/"><img src="/assets/apps/nutrilens/icon.jpg" width="27" height="27" alt="">NutriLens <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/savings-goal-tracker/"><img src="/assets/apps/frugal/icon.jpg" width="27" height="27" alt="">Frugal <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/quitbit/"><img src="/assets/apps/quitbit/icon.jpg" width="27" height="27" alt="">QuitBit <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/did-you-lift/"><img src="/assets/apps/did-you-lift/icon.png" width="27" height="27" alt="">Did You Lift <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/habit-tracker/"><img src="/assets/apps/habit-tracker/icon.jpg" width="27" height="27" alt="">Habit Tracker Daily <span aria-hidden="true">→</span></a><a class="guide-app-choice" href="/math-riddles/"><img src="/assets/apps/math-riddles/icon.png" width="27" height="27" alt="">Math Riddles <span aria-hidden="true">→</span></a></div>
+        <details class="guide-store-directory"><summary>Download an app · App Store &amp; Google Play</summary><section class="guide-download" data-nosnippet style="--guide-accent:#ff9878" aria-label="Get NutriLens"><div><span class="guide-kicker">Take the next step</span><h2>Get NutriLens.</h2><p>Scan a meal. Explore estimated calories and macros.</p><small>Free to download · iPhone, iPad &amp; Android · Optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="nutrilens" data-placement="directory" href="https://apps.apple.com/us/app/nutrilens-food-ai-scanner/id6755138291" target="_blank" rel="noopener" aria-label="Download NutriLens on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="nutrilens" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.food_scan_ai&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download NutriLens on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#76dfb4" aria-label="Get Frugal"><div><span class="guide-kicker">Take the next step</span><h2>Get Frugal.</h2><p>Give your savings a purpose. Record the money you actually set aside.</p><small>Free to download · iPhone, iPad &amp; Android · Ads and optional Premium</small></div><div class="install-actions"><a class="install-link" data-app="savings-goal-tracker" data-placement="directory" href="https://apps.apple.com/us/app/frugal-savings-tracker/id6450431254" target="_blank" rel="noopener" aria-label="Download Frugal on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="savings-goal-tracker" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.goal_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Frugal on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#84c5ff" aria-label="Get QuitBit"><div><span class="guide-kicker">Take the next step</span><h2>Get QuitBit.</h2><p>Track your smoke-free time, savings and personal milestones.</p><small>Free to download · iPhone &amp; iPad · Optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="quitbit" data-placement="directory" href="https://apps.apple.com/us/app/quitbit-break-bad-habits/id6747658536" target="_blank" rel="noopener" aria-label="Download QuitBit on the App Store">App Store <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#d8ff3e" aria-label="Get Did You Lift"><div><span class="guide-kicker">Take the next step</span><h2>Get Did You Lift.</h2><p>Plan your gym week, follow set targets and time your rests.</p><small>Free to download · iPhone, iPad &amp; Android · Optional lifetime Premium</small></div><div class="install-actions"><a class="install-link" data-app="did-you-lift" data-placement="directory" href="https://apps.apple.com/app/did-you-lift-workout-log/id6808200259" target="_blank" rel="noopener" aria-label="Download Did You Lift on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="did-you-lift" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.didyoulift&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Did You Lift on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#d4acff" aria-label="Get Habit Tracker Daily"><div><span class="guide-kicker">Take the next step</span><h2>Get Habit Tracker Daily.</h2><p>Build flexible routines and see your progress on a calendar.</p><small>Free to download · iPhone, iPad &amp; Android · Optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="habit-tracker" data-placement="directory" href="https://apps.apple.com/us/app/habit-tracker-daily/id6572323963" target="_blank" rel="noopener" aria-label="Download Habit Tracker Daily on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="habit-tracker" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.habit_tracker&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Habit Tracker Daily on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section><section class="guide-download" data-nosnippet style="--guide-accent:#c96a43" aria-label="Get Math Riddles"><div><span class="guide-kicker">Take the next step</span><h2>Get Math Riddles.</h2><p>Solve handcrafted math riddles, play quick brain games and challenge friends in live 1v1.</p><small>Free to download · iPhone, iPad &amp; Android · Ads and optional in-app purchases</small></div><div class="install-actions"><a class="install-link" data-app="math-riddles" data-placement="directory" href="https://apps.apple.com/app/math-riddles-brain-games/id6449851642" target="_blank" rel="noopener" aria-label="Download Math Riddles on the App Store">App Store <span aria-hidden="true">↗</span></a><a class="install-link secondary" data-app="math-riddles" data-placement="directory" href="https://play.google.com/store/apps/details?id=com.moocsoft.math_puzzle&amp;utm_source=moocsoft&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=directory" target="_blank" rel="noopener" aria-label="Download Math Riddles on Google Play">Google Play <span aria-hidden="true">↗</span></a></div></section></details>
       </div>
     </section>
 
     <!-- FREE TOOLS -->
-    <section class="block" id="tools">
-      <div class="section-head">
-        <h2 class="section-title">Free Tools</h2>
-        <span class="section-meta">No Account Required</span>
+    <section class="home-section" id="tools" aria-labelledby="tools-title">
+      <div class="home-head is-split" data-reveal>
+        <div>
+          <span class="home-kicker is-mint">Free, no account needed</span>
+          <h2 class="home-title" id="tools-title">Free tools that work right in your browser.</h2>
+        </div>
+        <p class="home-lede">Puzzle rounds with worked answers and savings planners you can print or export. Nothing you enter is stored or sent.</p>
       </div>
-      <div class="legal">
-        <a class="legal-link" href="/tools/calorie-macro-calculator/"><span>Calorie &amp; Macro Calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/52-week-savings-calculator/"><span>52-Week Savings Calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/quit-smoking-savings-calculator/"><span>Quit Smoking Savings Calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/workout-volume-rest-timer/"><span>Workout Volume &amp; Rest Timer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/habit-streak-calendar/"><span>Habit Streak Calendar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/math-puzzle-challenge/"><span>Free Math Puzzle Challenge</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/savings-goal-calculator/"><span>Savings Goal Calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/app-brief-builder/"><span>Mobile App Brief Builder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/guides/calories-per-serving-vs-per-container/#serving-calculator"><span>Food Label Portion Calculator</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/guides/count-rectangles-in-a-grid/#rectangle-counter"><span>Grid Rectangle Counter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
-        <a class="legal-link" href="/tools/"><span>Browse All Free Tools</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+      <div class="tools-feature" data-reveal>
+        <a class="tool-feature is-math" href="/tools/math-puzzle-challenge/">
+          <span class="tool-visual" aria-hidden="true"><span class="tool-eq">9 + 4 × (8 − 5) = ?</span></span>
+          <h3>Math Puzzle Challenge</h3>
+          <p>15 free puzzles in three rounds, with hints, worked answers and a link to challenge a friend.</p>
+          <span>Play now <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-feature is-save" href="/tools/52-week-savings-calculator/">
+          <span class="tool-visual tool-bars" aria-hidden="true"><i style="--n:1;height:14%"></i><i style="--n:2;height:20%"></i><i style="--n:3;height:26%"></i><i style="--n:4;height:32%"></i><i style="--n:5;height:38%"></i><i style="--n:6;height:44%"></i><i style="--n:7;height:50%"></i><i style="--n:8;height:56%"></i><i style="--n:9;height:62%"></i><i style="--n:10;height:68%"></i><i style="--n:11;height:74%"></i><i style="--n:12;height:80%"></i><i style="--n:13;height:86%"></i><i style="--n:14;height:93%"></i><i style="--n:15;height:100%"></i></span>
+          <h3>52-Week Savings Calculator</h3>
+          <p>Build a standard or reverse challenge chart, then print it or download a CSV. The classic plan totals $1,378.</p>
+          <span>Make your chart <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="tool-feature is-save" href="/tools/savings-goal-calculator/">
+          <span class="tool-visual" aria-hidden="true"><span class="tool-goal"><span class="tool-goal-bar"><i></i></span><b>68%</b></span></span>
+          <h3>Savings Goal Calculator</h3>
+          <p>Find the weekly, biweekly or monthly deposit for any target, then download the schedule.</p>
+          <span>Plan a goal <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <div class="tools-list" data-reveal>
+        <a href="/tools/savings-pace-tracker/">Weekly Savings Tracker</a>
+        <a href="/tools/repeating-pattern-calculator/">Repeating Pattern Calculator</a>
+        <a href="/guides/count-rectangles-in-a-grid/#rectangle-counter">Grid Rectangle Counter</a>
+        <a href="/tools/calorie-macro-calculator/">Calorie &amp; Macro Calculator</a>
+        <a href="/guides/calories-per-serving-vs-per-container/#serving-calculator">Food Label Portion Calculator</a>
+        <a href="/tools/quit-smoking-savings-calculator/">Quit Smoking Savings Calculator</a>
+        <a href="/tools/workout-volume-rest-timer/">Workout Volume &amp; Rest Timer</a>
+        <a href="/tools/habit-streak-calendar/">Habit Streak Calendar</a>
+        <a href="/tools/app-brief-builder/">Mobile App Brief Builder</a>
+        <a class="is-all" href="/tools/">Browse all free tools</a>
       </div>
     </section>
 
-    <section class="block" id="guides"><div class="section-head"><h2 class="section-title">A different kind of useful read</h2><a class="section-meta" href="/guides/">Browse all 96 →</a></div><p class="guide-topic-intro">A fictional phone-change story, a café mystery and a business decision. Choose the format that fits your question.</p><div class="guide-card-grid"><a class="guide-card" style="--guide-accent:#d4acff" href="/guides/backup-habit-tracker-before-changing-phones/"><span class="guide-kicker">Daily habits · Fictional story</span><h3>Back Up a Habit Tracker Before Changing Phones</h3><p>A fictional phone-change story with a practical backup card: export your habit records, check the destination and verify an import before erasing the old phone.</p><span>Read the story <span aria-hidden="true">→</span></span></a><a class="guide-card" style="--guide-accent:#c96a43" href="/guides/cafe-logic-grid-puzzle-with-answers/"><span class="guide-kicker">Math puzzles · Puzzle practice</span><h3>Café Logic Grid Puzzle With Answers: Match the Three Orders</h3><p>Solve an original café logic-grid mystery with four clues, a blank worksheet, optional hints and a fully explained answer. No guessing or sign-up needed.</p><span>Solve the puzzle <span aria-hidden="true">→</span></span></a><a class="guide-card" style="--guide-accent:#91c9f4" href="/guides/website-vs-mobile-app-small-business/"><span class="guide-kicker">Mobile app development · Decision guide</span><h3>Does My Small Business Need a Website or a Mobile App?</h3><p>Choose a website, web app or mobile app around the customer task. Compare discovery, repeat visits, offline work and maintenance with three fictional business examples.</p><span>Compare the options <span aria-hidden="true">→</span></span></a></div><div class="guide-topic-links"><a href="/gta-6-controls/">GTA 6 player guides →</a><a href="/guides/nutrition/">Nutrition →</a><a href="/guides/savings/">Saving money →</a><a href="/guides/quitting/">Quitting smoking →</a><a href="/guides/training/">Workout planning →</a><a href="/guides/habits/">Daily habits →</a><a href="/guides/math/">Math puzzles →</a><a href="/guides/development/">Mobile app development →</a></div></section>
+    <section class="block" id="guides"><div class="section-head" data-reveal><div><span class="home-kicker">Guides</span><h2 class="section-title">Start with a puzzle or a plan</h2></div><a class="section-meta" href="/guides/">Browse all 96 →</a></div><p class="guide-topic-intro">Crack a café logic mystery, start the 52-week savings challenge or make 24 from four 4s. Each guide works through a real example.</p><div class="guide-card-grid"><a class="guide-card" style="--guide-accent:#c96a43" href="/guides/cafe-logic-grid-puzzle-with-answers/"><span class="guide-kicker">Math puzzles · Puzzle practice</span><h3>Café Logic Grid Puzzle With Answers: Match the Three Orders</h3><p>Solve an original café logic-grid mystery with four clues, a blank worksheet, optional hints and a fully explained answer. No guessing or sign-up needed.</p><span>Solve the puzzle <span aria-hidden="true">→</span></span></a><a class="guide-card" style="--guide-accent:#76dfb4" href="/guides/52-week-savings-challenge/"><span class="guide-kicker">Saving money</span><h3>52-Week Savings Challenge: Free Printable PDF &amp; CSV</h3><p>Download a free 52-week savings challenge PDF in A4 or US Letter. Mark off standard or reverse weekly deposits totaling $1,378, or use the spreadsheet CSV.</p><span>Read the guide <span aria-hidden="true">→</span></span></a><a class="guide-card" style="--guide-accent:#c96a43" href="/guides/four-fours-make-24-puzzle/"><span class="guide-kicker">Math puzzles · Puzzle practice</span><h3>Four 4s Puzzle: Make 24 and Solve 11 More Targets</h3><p>Use exactly four 4s to make 24, then try 11 more target numbers. See checked answers, parentheses and order-of-operations rules.</p><span>Solve the puzzle <span aria-hidden="true">→</span></span></a></div><div class="guide-topic-links"><a href="/guides/math/">Math puzzles →</a><a href="/guides/savings/">Saving money →</a><a href="/guides/nutrition/">Nutrition →</a><a href="/guides/quitting/">Quitting smoking →</a><a href="/guides/training/">Workout planning →</a><a href="/guides/habits/">Daily habits →</a><a href="/guides/development/">Mobile app development →</a><a href="/gta-6-controls/">GTA 6 player guides →</a></div></section>
 
-    <!-- FREELANCE -->
     <!-- Etsy storefront -->
-    <section class="block" id="etsy" aria-labelledby="etsy-title">
-    <div class="section-head">
-      <h2 class="section-title" id="etsy-title">Moocsoft Paper on Etsy</h2>
-      <a class="section-meta" href="https://www.etsy.com/shop/MoocsoftPaper">Shop on Etsy <span aria-hidden="true">↗</span></a>
+    <section class="home-section" id="etsy" aria-labelledby="etsy-title">
+    <div class="home-head" data-reveal>
+      <span class="home-kicker">From the blog</span>
+      <h2 class="home-title" id="etsy-title">Stories worth saving for.</h2>
+      <p class="home-lede">Holiday savings stories with worked numbers, printable planners and party ideas. Each post ends with something you can actually do this week.</p>
     </div>
-    <p class="guide-topic-intro">Printable family recipe books, travel journals, party games and planners in A4 and US Letter.</p>
-    <div class="paper-grid"><article class="paper-product">
-    <picture>
-    <source type="image/webp" srcset="/assets/etsy/sunday-archive-640.webp 640w, /assets/etsy/sunday-archive-1200.webp 1200w" sizes="(max-width: 680px) calc(100vw - 32px), 540px">
-    <img src="/assets/etsy/sunday-archive-1200.jpg" width="1200" height="900" alt="Family recipe book cover and eight cut-apart family interview cards" decoding="async" loading="lazy">
-  </picture>
-    <div class="paper-product-copy">
-      <h3>Sunday Archive</h3>
-      <p>A 10-page recipe journal with space for a cook’s handwriting, eight interview cards and a dedication about the first day you cooked together.</p>
-      <a class="paper-link" href="https://www.etsy.com/listing/4626108861/family-recipe-keepsake-book-printable" aria-label="View Sunday Archive on Etsy">View on Etsy <span aria-hidden="true">↗</span></a>
+    <div class="paper-story-grid" data-reveal><a class="paper-story" href="/blog/christmas-photo-gifts/">
+      <span class="paper-story-media"><img src="/assets/blog/christmas-photo-gifts-600.webp" srcset="/assets/blog/christmas-photo-gifts-600.webp 600w, /assets/blog/christmas-photo-gifts.webp 1200w" sizes="(max-width: 680px) calc(100vw - 32px), 360px" width="600" height="400" alt="Hands sorting seaside photo prints beside a cream envelope, ribbon and a sprig of evergreen" decoding="async" loading="lazy"></span>
+      <span class="paper-story-copy"><span class="paper-story-kind is-frugal">Savings story · Frugal</span>
+      <h3>A Christmas Gift Budget for Six Envelopes of Family Photos</h3>
+      <span class="paper-story-desc">Turn a camera roll into six personal Christmas gifts. Work out printing and postage, choose a mailing day and track the gift money in Frugal.</span>
+      <span class="paper-story-more">Read the post <span aria-hidden="true">→</span></span></span>
+    </a><a class="paper-story" href="/blog/christmas-train-home/">
+      <span class="paper-story-media"><img src="/assets/blog/christmas-train-home-600.webp" srcset="/assets/blog/christmas-train-home-600.webp 600w, /assets/blog/christmas-train-home.webp 1200w" sizes="(max-width: 680px) calc(100vw - 32px), 360px" width="600" height="400" alt="A red scarf and navy travel bag on a station bench beside a passenger train in winter" decoding="async" loading="lazy"></span>
+      <span class="paper-story-copy"><span class="paper-story-kind is-frugal">Savings story · Frugal</span>
+      <h3>Saving for the Christmas Train Home, Door to Door</h3>
+      <span class="paper-story-desc">Price the whole Christmas journey, compare two departures and save toward the booking date. Follow a worked return-trip example in Frugal.</span>
+      <span class="paper-story-more">Read the post <span aria-hidden="true">→</span></span></span>
+    </a><a class="paper-story" href="/blog/new-year-swim-lessons/">
+      <span class="paper-story-media"><img src="/assets/blog/new-year-swim-lessons-600.webp" srcset="/assets/blog/new-year-swim-lessons-600.webp 600w, /assets/blog/new-year-swim-lessons.webp 1200w" sizes="(max-width: 680px) calc(100vw - 32px), 360px" width="600" height="400" alt="Blue swimming goggles and a folded yellow towel on a bench overlooking indoor pool lanes" decoding="async" loading="lazy"></span>
+      <span class="paper-story-copy"><span class="paper-story-kind is-frugal">Savings story · Frugal</span>
+      <h3>A New Year Goal for Adult Swim Lessons, One Class at a Time</h3>
+      <span class="paper-story-desc">Budget for adult beginner swim lessons in January 2027. Compare a trial and a class block, include transport and keep the lesson fund in Frugal.</span>
+      <span class="paper-story-more">Read the post <span aria-hidden="true">→</span></span></span>
+    </a></div>
+    <div class="home-paper-shop" data-reveal>
+      <div class="home-paper-thumbs" aria-hidden="true"><img src="/assets/etsy/sunday-archive-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/etsy/postcards-from-elsewhere-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async"><img src="/assets/etsy/cookie-exchange-640.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-paper-copy"><strong>Moocsoft Paper on Etsy</strong><span>Printable recipe books, travel journals, party games and planners in A4 and US Letter.</span></div>
+      <div class="home-paper-actions"><a class="home-btn home-btn-ghost" href="/blog/">Read the blog <span aria-hidden="true">→</span></a><a class="home-btn home-btn-light" href="https://www.etsy.com/shop/MoocsoftPaper">Shop on Etsy <span aria-hidden="true">↗</span></a></div>
     </div>
-  </article><article class="paper-product">
-    <picture>
-    <source type="image/webp" srcset="/assets/etsy/postcards-from-elsewhere-640.webp 640w, /assets/etsy/postcards-from-elsewhere-1200.webp 1200w" sizes="(max-width: 680px) calc(100vw - 32px), 540px">
-    <img src="/assets/etsy/postcards-from-elsewhere-1200.jpg" width="1200" height="900" alt="Travel journal cover beside two cut-apart travel memory postcards" decoding="async" loading="lazy">
-  </picture>
-    <div class="paper-product-copy">
-      <h3>Postcards from Elsewhere</h3>
-      <p>Six keepsake postcards, a walking map, ticket pages, a trip fund log and a homecoming letter in a 10-page travel journal.</p>
-      <a class="paper-link" href="https://www.etsy.com/listing/4626111487/printable-travel-journal-with-six" aria-label="View Postcards from Elsewhere on Etsy">View on Etsy <span aria-hidden="true">↗</span></a>
-    </div>
-  </article></div>
-    <p class="paper-more"><a href="/blog/">Read the Moocsoft Paper blog <span aria-hidden="true">→</span></a></p>
   </section>
     <!-- End Etsy storefront -->
 
-    <section class="block" id="hire">
-      <div class="section-head">
-        <h2 class="section-title">Build your mobile app</h2>
-        <a class="section-meta" href="/hire-flutter-developer/">Available for freelance →</a>
+    <!-- HIRE -->
+    <section class="home-section" id="hire" aria-labelledby="hire-title">
+      <div class="home-head" data-reveal>
+        <span class="home-kicker">Work with Moocsoft</span>
+        <h2 class="home-title" id="hire-title">Have an app in mind?</h2>
       </div>
-      <p class="guide-topic-intro">I take on selected Flutter projects for iOS and Android—from a focused MVP to an existing app that needs improvement, integration or store-release support.</p>
-      <div class="guide-card-grid">
-        <a class="guide-card" href="/hire-flutter-developer/">
-          <span class="guide-kicker">Flutter development</span>
+      <div class="home-offers" data-reveal>
+        <a class="home-offer" href="/hire-flutter-developer/">
+          <span class="home-kicker">Flutter development</span>
           <h3>Hire me to build your app</h3>
-          <p>Tell me what you want to make, who it is for and where the project stands. I can help turn a clear idea into a practical cross-platform product.</p>
+          <p>I take on selected Flutter projects for iOS and Android, from a focused MVP to an existing app that needs improvement, integration or store-release support.</p>
           <span>See services and get in touch <span aria-hidden="true">→</span></span>
         </a>
-        <a class="guide-card" href="mailto:moocsoft@gmail.com?subject=Moocsoft%20App%20Acquisition%20Inquiry">
-          <span class="guide-kicker">Acquisition · Licensing · Partnership</span>
+        <a class="home-offer" href="mailto:moocsoft@gmail.com?subject=Moocsoft%20App%20Acquisition%20Inquiry">
+          <span class="home-kicker is-mint">Acquisition · Licensing · Partnership</span>
           <h3>Interested in a Moocsoft app?</h3>
           <p>Ask about acquiring, licensing or partnering on a published Moocsoft app. Include the app name and what you have in mind; availability varies.</p>
           <span>Start a private conversation <span aria-hidden="true">→</span></span>
@@ -1131,95 +392,72 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="block" id="about">
-      <div class="section-head">
-        <h2 class="section-title">About</h2>
-        <span class="section-meta">A Studio of One</span>
-      </div>
-      <div class="about">
+    <!-- ABOUT + CONTACT -->
+    <section class="home-section" id="about" aria-labelledby="about-title">
+      <div class="home-studio" data-reveal>
+        <svg class="home-studio-mark" viewBox="0 0 96 96" fill="none" role="img" aria-label="Moocsoft monogram"><rect width="96" height="96" rx="24" fill="#252623"/><path d="M20 71 25 26 47 57 69 26 76 71" stroke="#E9E8DF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="77" r="5" fill="#FF9878"/></svg>
         <div>
-          <div class="about-name">Huseyin Sahinli</div>
-          <div class="about-role">Independent Mobile Developer</div>
-          <p class="about-bio">I build small, focused apps for <strong>iOS and Android</strong> — the kind I'd actually
-            keep on my own phone. Every app is designed, coded, and shipped by me, in <strong>Swift, SwiftUI, and
-              Flutter</strong>. No bloat, no ads-first product decisions, no dark patterns. Just useful tools, made with
-            attention.</p>
-          <div class="tags">
-            <span class="tag">Swift</span>
-            <span class="tag">SwiftUI</span>
-            <span class="tag">Flutter</span>
-            <span class="tag">Dart</span>
-            <span class="tag">iOS</span>
-            <span class="tag">Android</span>
-            <span class="tag">Product Design</span>
-            <span class="tag">AI</span>
+          <h2 class="about-name" id="about-title">Huseyin Sahinli</h2>
+          <div class="about-role">Independent mobile developer · A studio of one</div>
+          <p class="about-bio">I build small, focused apps for <strong>iOS and Android</strong>, the kind I’d actually keep on my own phone. Every app is designed, coded and shipped by me, in <strong>Swift, SwiftUI and Flutter</strong>. No bloat, no ads-first product decisions, no dark patterns. Just useful tools, made with attention.</p>
+          <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Product Design</span><span class="tag">AI</span></div>
+          <div class="home-contact" id="contact">
+            <a class="contact-email" href="mailto:moocsoft@gmail.com?subject=Hello%20from%20moocsoft.net"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>moocsoft@gmail.com</a>
+            <p>Questions, app feedback, a Flutter project or an acquisition idea: I read every message and usually reply within 1–2 business days.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="block" id="contact">
-      <div class="section-head">
-        <h2 class="section-title">Get in Touch</h2>
-        <span class="section-meta">Open for Conversation</span>
-      </div>
-      <div class="contact-card">
-        <p class="contact-lead">Have a question, feedback on an app, a Flutter project, or an app acquisition or licensing idea?
-          I read every message.</p>
-        <a class="contact-email" href="mailto:moocsoft@gmail.com?subject=Hello%20from%20moocsoft.net">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="M3 7l9 6 9-6" />
-          </svg>
-          <span>moocsoft@gmail.com</span>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7" />
-            <path d="M9 7h8v8" />
-          </svg>
-        </a>
-        <div class="contact-hint">Typical reply within 1–2 business days.</div>
-      </div>
-    </section>
-
-    <!-- LEGAL -->
-    <section class="block">
-      <div class="section-head">
-        <h2 class="section-title">Legal</h2>
-        <span class="section-meta">Policies</span>
-      </div>
-      <div class="legal">
-        <a class="legal-link" href="privacy-policy/">
-          <span>Privacy Policy</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7" />
-            <path d="M9 7h8v8" />
-          </svg>
-        </a>
-        <a class="legal-link" href="terms-of-use/">
-          <span>Terms of Use</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17L17 7" />
-            <path d="M9 7h8v8" />
-          </svg>
-        </a>
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer>
-    <div class="foot-top">
-      <a href="#top" class="foot-mark"><span class="wordmark-dot"></span>moocsoft</a>
-      <a class="foot-email" href="mailto:moocsoft@gmail.com">moocsoft@gmail.com</a>
+  <footer class="home-footer">
+    <div class="home-footer-top">
+      <nav class="home-footer-links" aria-label="Footer">
+        <a href="/math-riddles/">Math Riddles</a>
+        <a href="/savings-goal-tracker/">Frugal</a>
+        <a href="/tools/">Free tools</a>
+        <a href="/guides/">Guides</a>
+        <a href="/blog/">Blog</a>
+        <a href="/hire-flutter-developer/">Hire me</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-of-use/">Terms of Use</a>
+        <a href="/editorial-policy/">Editorial policy</a>
+      </nav>
+      <div class="home-socials" role="navigation" aria-label="Moocsoft social accounts">
+        <!-- Brand icons: Simple Icons v13.0.0 (CC0), https://simpleicons.org/ -->
+        <a href="https://pin.it/5tDXO2ilu" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Pinterest" title="Pinterest">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>
+                </a>
+                <a href="https://x.com/moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on X" title="X">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                </a>
+                <a href="https://bsky.app/profile/moocsoft.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Bluesky" title="Bluesky">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
+                </a>
+                <a href="https://www.threads.com/@moocsoft?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Threads" title="Threads">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Instagram" title="Instagram">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+                </a>
+                <a href="https://www.facebook.com/moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Facebook" title="Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+                </a>
+                <a href="https://www.reddit.com/user/moocsoft/" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on Reddit" title="Reddit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@Moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on YouTube" title="YouTube">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@moocsoft" target="_blank" rel="noopener noreferrer" aria-label="Moocsoft on TikTok" title="TikTok">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+      </div>
     </div>
-    <div class="foot-copy"><a href="/editorial-policy/#website-advertising">Website advertising and privacy</a> · © 2026 Huseyin Sahinli — All rights reserved.</div>
+    <span class="home-wordmark-xl" aria-hidden="true">moocsoft<span>.</span></span>
+    <div class="home-footer-bottom"><span>© 2026 Huseyin Sahinli. All rights reserved.</span><span><a href="/editorial-policy/#website-advertising">Website advertising and privacy</a> · <a href="mailto:moocsoft@gmail.com">moocsoft@gmail.com</a></span></div>
   </footer>
 
 </body>

@@ -1,7 +1,7 @@
 import { apps, site, escape as e } from './apps.mjs';
 import { appPreview, footer, head } from './components.mjs';
 
-export function renderFrugalPost(post, path, publishedLabel) {
+export function renderFrugalPost(post, path, publishedLabel, nextReads = '') {
   const { title, description, published, visual } = post;
   const article = {
     '@type': 'Article', headline: title, description, datePublished: published, dateModified: published,
@@ -13,7 +13,7 @@ export function renderFrugalPost(post, path, publishedLabel) {
   <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">${e(post.breadcrumb)}</span></nav>
   <article>
     <header class="new-year-intro">
-      <div class="guide-hero"><div class="guide-byline">By Moocsoft · <time datetime="${published}">${publishedLabel}</time></div>
+      <div class="guide-hero"><div class="guide-byline"><span class="paper-story-kind is-frugal">Savings story · Frugal</span><span>By Moocsoft · <time datetime="${published}">${publishedLabel}</time></span></div>
         <h1>${e(title)}</h1>
         <p>${e(post.intro)}</p>
       </div>
@@ -27,6 +27,7 @@ export function renderFrugalPost(post, path, publishedLabel) {
       <p class="guide-editor-note">Published by Moocsoft, the studio behind Frugal, with AI assistance. <a href="/editorial-policy/">Read our editorial policy</a>.</p>
     </section>
   </article>
+  ${nextReads}
 </main>
 ${footer()}
 </body>

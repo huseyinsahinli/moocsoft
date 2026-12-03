@@ -80,7 +80,8 @@ const qaDir = process.env.MOOCSOFT_QA_DIR;
         if (await toc.getAttribute('open') === null) await toc.locator('summary').click();
         await toc.locator('a[href="#step-1"]').click();
         assert.equal(new URL(page.url()).hash, '#step-1');
-        if (guide.topic === 'math') {
+        // Homepage picks now hold two math guides; only the café mystery has this answer panel.
+        if (slug === 'cafe-logic-grid-puzzle-with-answers') {
           await page.getByText('Show the complete café answer and explanation', { exact: true }).click();
           assert(await page.locator('details[open]').filter({ hasText: 'Maya' }).count() > 0);
         }
@@ -90,7 +91,7 @@ const qaDir = process.env.MOOCSOFT_QA_DIR;
           await image.evaluate(img => img.decode());
           assert(await image.evaluate(img => img.naturalWidth > 0));
         }
-        if (qaDir && javaScriptEnabled && guide.topic === 'math') {
+        if (qaDir && javaScriptEnabled && slug === 'cafe-logic-grid-puzzle-with-answers') {
           await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
           await page.screenshot({ path: resolve(qaDir, `mystery-${width}.png`) });
         }

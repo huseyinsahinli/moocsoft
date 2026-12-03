@@ -15,7 +15,7 @@ const canonicalStore = value => {
   for (const name of [...url.searchParams.keys()]) if (name.startsWith('utm_')) url.searchParams.delete(name);
   return url.href;
 };
-const placements = new Set(['page', 'header', 'directory', 'calculator-result', 'guide-preview', 'product-end', 'tool-end', 'article-end', 'topic-end', 'sidebar']);
+const placements = new Set(['page', 'header', 'directory', 'calculator-result', 'guide-preview', 'product-end', 'tool-end', 'article-end', 'topic-end', 'sidebar', 'spotlight', 'puzzle-cta', 'puzzle-result']);
 
 (async () => {
   const { apps } = await import(pathToFileURL(resolve(__dirname, '../content/apps.mjs')).href);
