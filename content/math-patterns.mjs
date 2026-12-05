@@ -1,5 +1,14 @@
 import { table } from './apps.mjs';
 
+// Chessboard answers for the count-rectangles guide (8 × 8 grid, 9 lines each way).
+export const chessboard = {
+  rectangles: (9 * 8 / 2) ** 2,
+  squaresBySize: Array.from({ length: 8 }, (_, i) => [i + 1, (8 - i) ** 2]),
+  squares: Array.from({ length: 8 }, (_, i) => (8 - i) ** 2).reduce((sum, count) => sum + count, 0),
+};
+// Two short columns fit a phone, so skip the shared 420px table minimum.
+const compactTable = html => html.replace('class="guide-table"', 'class="guide-table is-compact"');
+
 const rectangleCounter = `<section class="rectangle-counter" id="rectangle-counter" tabindex="-1" aria-labelledby="rectangle-counter-heading">
   <h2 id="rectangle-counter-heading">How many rectangles are in your grid?</h2>
   <p>Use a complete grid of square cells. Include every rectangle whose sides follow the grid lines.</p>
@@ -73,12 +82,12 @@ export default [
     ],
   },
   {
-    topic: 'math', slug: 'count-rectangles-in-a-grid', published: '2026-10-06', modified: '2026-11-27', appPreview: true,
+    topic: 'math', slug: 'count-rectangles-in-a-grid', published: '2026-10-06', modified: '2026-12-05', appPreview: true,
     assets: ['rectangle-counter'],
     leadTool: rectangleCounter,
     showToolAction: false,
-    title: 'Count Rectangles in a Grid: Calculator, Formula and Puzzles',
-    description: 'Enter rows and columns to count rectangles, squares and non-square rectangles. See why a 2 × 3 grid has 18 rectangles, then try six puzzles with answers.',
+    title: 'Count Rectangles in a Grid: Formula, Calculator & Chessboard',
+    description: 'Count rectangles and squares in any grid. A chessboard has 1,296 rectangles and 204 squares; a 2 × 3 grid has 18. Use the calculator, formula and six puzzles.',
     intro: 'A 2 × 3 grid contains 18 rectangles, including 8 squares. Change the rows and columns to count your own grid, or follow the formula to see how each pair of boundaries makes a rectangle.',
     takeaway: 'For r rows and c columns, choose two of the r + 1 horizontal lines and two of the c + 1 vertical lines. The total is r(r + 1)c(c + 1) ÷ 4, including squares.',
     startAction: ['#rectangle-counter', 'Count rectangles in my grid ↓'],
@@ -104,10 +113,16 @@ export default [
 <details><summary>5. How many rectangles are in a 3-row, 4-column grid?</summary><p><strong>60.</strong> Four horizontal lines give six pairs; five vertical lines give ten. Thus 6 × 10 = 60.</p></details>
 <details><summary>6. How many rectangles are in a 4-row, 5-column grid?</summary><p><strong>150.</strong> Five horizontal lines give ten pairs; six vertical lines give fifteen. Multiply 10 × 15 = 150.</p></details>
 </div>`],
+      ['How many rectangles and squares are on a chessboard?', `<p>A chessboard is an 8 × 8 grid, so it has 9 lines in each direction. There are 9 × 8 ÷ 2 = 36 ways to choose two horizontal lines and 36 ways to choose two vertical lines, giving <strong>36 × 36 = ${chessboard.rectangles.toLocaleString('en-US')} rectangles</strong>.</p><p>For squares, count each size separately. A k × k square fits in (9 − k) positions across and (9 − k) down:</p>` + compactTable(table('Squares on an 8 × 8 chessboard, by size', ['Square size', 'Positions'], [
+        ...chessboard.squaresBySize.map(([size, count]) => [`${size} × ${size}`, String(count)]),
+        ['All squares', String(chessboard.squares)],
+      ])) + `<p>So a chessboard has <strong>${chessboard.squares} squares</strong> and ${(chessboard.rectangles - chessboard.squares).toLocaleString('en-US')} rectangles that are not squares. Enter 8 rows and 8 columns in the counter above to check the same totals.</p>`],
       ['Use the free challenge to check your method', `<p>The <a href="/tools/math-puzzle-challenge/">free Math Puzzle Challenge</a> includes the 2-by-3 grid and an answer check. Solve it before opening the hint, then compare the explanation with your boundary pairs. These original website exercises are separate from Math Riddles app levels.</p><p>If you missed a constraint, use the <a href="/guides/math-puzzle-strategies/">puzzle strategy checklist</a>. For another grid task, try <a href="/guides/missing-number-puzzles-with-answers/">missing-number puzzles</a>; for the products, review <a href="/guides/mental-multiplication-tricks/">mental multiplication shortcuts</a>.</p>`],
     ],
     sources: [],
     faq: [
+      ['How many rectangles are on a chessboard?', '1,296, including 204 squares. An 8 × 8 board has 9 lines in each direction, so there are 36 × 36 = 1,296 ways to pick two horizontal and two vertical lines.'],
+      ['How many squares are on a chessboard?', '204: 64 one-by-one squares, 49 two-by-two, 36, 25, 16, 9, 4 and finally the single 8 × 8 board.'],
       ['Do squares count when counting rectangles?', 'Yes, under the rule used here. A square is a rectangle with equal side lengths. Read the question carefully if it excludes squares.'],
       ['Does turning the grid sideways change the total?', 'No. Swapping rows and columns swaps the two pair counts without changing their product.'],
       ['Can I use the formula on a grid with missing lines?', 'Not directly. The formula assumes every chosen pair of horizontal and vertical lines forms a complete rectangle.'],

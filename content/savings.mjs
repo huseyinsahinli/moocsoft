@@ -2,17 +2,39 @@ import { table } from './apps.mjs';
 
 const money = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
+// January 1, 2027 is a Friday, so week n of a Friday plan falls on January 1 + 7(n − 1) days.
+// Week 52 is December 24; December 31 is a spare 53rd Friday, not a 53rd deposit.
+const DAY = 24 * 60 * 60 * 1000;
+export const challenge2027 = (() => {
+  const months = [];
+  for (let week = 1; week <= 52; week++) {
+    const date = new Date(Date.UTC(2027, 0, 1) + (week - 1) * 7 * DAY);
+    (months[date.getUTCMonth()] ??= []).push({ week, day: date.getUTCDate() });
+  }
+  return months.map((weeks, month) => ({
+    month: new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2027, month, 1))),
+    weeks,
+    classic: weeks.reduce((sum, item) => sum + item.week, 0),
+    reverse: weeks.reduce((sum, item) => sum + 53 - item.week, 0),
+  }));
+})();
+const weekRange = weeks => weeks.length > 1 ? `${weeks[0].week}–${weeks.at(-1).week}` : String(weeks[0].week);
+
 export default [
   {
-    topic: 'savings', slug: '52-week-savings-challenge', modified: '2026-11-27',
-    title: '52-Week Savings Challenge: Free Printable PDF & CSV',
-    description: 'Download a free 52-week savings challenge PDF in A4 or US Letter. Mark off standard or reverse weekly deposits totaling $1,378, or use the spreadsheet CSV.',
-    intro: 'In the classic 52-week savings challenge, you set aside $1 in week one, $2 in week two, and continue up to $52. Completing all deposits adds up to $1,378 before interest. Download a one-page PDF for either deposit order, follow the chart below or keep a spreadsheet copy.',
+    topic: 'savings', slug: '52-week-savings-challenge', modified: '2026-12-05',
+    title: '52-Week Savings Challenge 2027: Free Printable PDF & CSV',
+    description: 'Plan the 2027 52-week savings challenge with every Friday deposit date and monthly totals to $1,378. Free printable PDF in A4 or US Letter, plus a CSV.',
+    intro: 'In the classic 52-week savings challenge, you set aside $1 in week one, $2 in week two, and continue up to $52. Completing all deposits adds up to $1,378 before interest. In 2027, January 1 is a Friday, so week one starts on New Year’s Day and week 52 lands on December 24. Download a one-page PDF for either deposit order, follow the chart below or keep a spreadsheet copy.',
     takeaway: 'The total is $1,378, but the deposits become larger over time. Check the final weeks against your budget before choosing the classic version.',
     startAction: ['#step-2', 'Get the free PDF and CSV ↓'],
     sections: [
       ['Understand the total and the final-week commitment', `<p>The week number is the planned deposit in dollars. Add the amounts from 1 through 52 to find the complete challenge total:</p><p class="guide-formula">52 × (1 + 52) ÷ 2 = $1,378</p><p>This is a deposit schedule, not an investment return. It assumes you make every contribution and excludes interest, fees and withdrawals. You can use another currency with the same numbers; that changes the currency of the total, not the arithmetic.</p><p>The first four deposits total only $10. The last four total $202. Before starting, look at those later commitments as carefully as the approachable first week.</p>`],
       ['Your full 52-week chart', `<h3 id="classic-savings-chart">Download your free 52-week tracker</h3><p>Choose your paper size: <a href="/assets/worksheets/52-week-savings-tracker-a4.pdf" download>A4 PDF</a> or <a href="/assets/worksheets/52-week-savings-tracker-us-letter.pdf" download>US Letter PDF</a>. Both one-page trackers show the standard and reverse amounts beside each week. Pick one column, write in your currency and tick the box after each deposit.</p><p>For running totals and on-screen checkboxes, <a href="/assets/worksheets/52-week-savings.html">open the classic $1–$52 chart and completion checklist</a>. For a spreadsheet copy, <a href="/assets/worksheets/52-week-savings.csv" download>download the free 52-week savings CSV</a>.</p><p>The browser checklist shows the planned running total for all 52 deposits. Print a copy to keep a permanent record of your checks. These are free website files, separate from Frugal’s Premium PDF/Excel exports for app records.</p>` + table('Classic challenge: planned deposits and running total', ['Week', 'Deposit', 'Total saved'], Array.from({length: 52}, (_, i) => {const n=i+1; return [String(n), money(n), money(n*(n+1)/2)];})) + `<p>Use this chart as a plan. Mark a week complete only after you have actually set aside the money. A future scheduled deposit belongs in the plan, not in your current saved balance. The worksheet does not connect to a bank or import your plan into the app.</p>`],
+      ['52-week savings challenge 2027: Friday dates and monthly totals', `<p>2027 starts and ends on a Friday, so it has <strong>53 Fridays</strong>. With Friday deposits, week 1 is January 1 and week 52 is <strong>December 24, 2027</strong>. Keep December 31 as a spare catch-up day for a missed week rather than a 53rd deposit.</p>` + table('2027 Friday deposit dates by month, for the classic ($1 to $52) and reverse ($52 to $1) orders', ['Month', 'Fridays', 'Weeks', 'Classic', 'Reverse'], [
+        ...challenge2027.map(row => [row.month, row.weeks.map(item => item.day).join(', '), weekRange(row.weeks), money(row.classic), money(row.reverse)]),
+        ['Whole year', '52 Fridays', '1–52', money(challenge2027.reduce((sum, row) => sum + row.classic, 0)), money(challenge2027.reduce((sum, row) => sum + row.reverse, 0))],
+      ]).replace('class="guide-table"', 'class="guide-table is-compact"') + `<p>The two orders reach the same total but feel very different. The classic order asks for <strong>${money(challenge2027[11].classic)} in December</strong>, right in the holiday season, and only ${money(challenge2027[0].classic)} in January. The reverse order front-loads <strong>${money(challenge2027[0].reverse)} in January</strong> and leaves just ${money(challenge2027[11].reverse)} for December. Pick the order whose expensive months you can actually afford, then mark the dates in your calendar.</p><p>Starting later in the year? Number your first Friday as week 1 and count forward; the totals stay the same.</p>`],
       ['Choose an amount that fits your year', table('Alternative versions, assuming every deposit is completed', ['Version', 'First week', 'Weekly increase', 'Week 52', 'Total'], [
         ['Half-size challenge', '$0.50', '$0.50', '$26', '$689'],
         ['Classic challenge', '$1', '$1', '$52', '$1,378'],
@@ -23,7 +45,7 @@ export default [
       ['Make a recovery plan for an expensive week', `<p>If you cannot make a deposit, first check what is affordable after essential expenses. You can revise the finish date, lower a future contribution or replace the increasing schedule with a flat amount. Avoid treating the chart as a bill that must be paid at any cost.</p><p>At each monthly review, compare the actual balance with the plan and choose the next manageable contribution. For a version that starts with larger deposits, read the reverse-challenge guide. For a specific deadline and amount, use the savings-goal formula instead.</p>`],
     ],
     sources: ['savings'],
-    faq: [['Is the 52-week savings chart free to print?', 'Yes. Download the free A4 or US Letter PDF and print at actual size. Both sizes include all 52 weeks in standard and reverse order. The browser checklist and CSV are also free.'], ['Do I have to start in January?', 'No. Start with your first deposit and number the following weeks from there. Fifty-two weekly contributions do not have to align with a calendar year.'], ['Does the $1,378 include interest?', 'No. It is the sum of the 52 planned deposits, before interest, fees or withdrawals.']],
+    faq: [['When does the 52-week challenge end in 2027?', 'With Friday deposits starting on January 1, 2027, the 52nd deposit is on Friday, December 24, 2027. December 31 is a 53rd Friday that you can keep as a catch-up day.'], ['Is the 52-week savings chart free to print?', 'Yes. Download the free A4 or US Letter PDF and print at actual size. Both sizes include all 52 weeks in standard and reverse order. The browser checklist and CSV are also free.'], ['Do I have to start in January?', 'No. Start with your first deposit and number the following weeks from there. Fifty-two weekly contributions do not have to align with a calendar year.'], ['Does the $1,378 include interest?', 'No. It is the sum of the 52 planned deposits, before interest, fees or withdrawals.']],
   },
   {
     topic: 'savings', slug: 'reverse-52-week-savings-challenge', modified: '2026-10-06',

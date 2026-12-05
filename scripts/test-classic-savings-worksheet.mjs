@@ -91,7 +91,7 @@ assert.equal(dataset.printMode, undefined);
 const guide = savingsGuides.find(item => item.slug === '52-week-savings-challenge');
 assert(guide);
 assert.equal(guide.published || published, '2026-09-12', 'Original publication date stays unchanged');
-assert.equal(guide.modified, '2026-11-27');
+assert.equal(guide.modified, '2026-12-05');
 assert.match(guide.title, /Free Printable PDF/);
 assert.match(guide.description, /\$1,378/);
 assert.equal(guide.startAction[0], '#step-2');

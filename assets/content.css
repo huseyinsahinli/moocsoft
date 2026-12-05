@@ -30,6 +30,8 @@ body.marketing-page { --guide-accent: #ffb192; }
 .tool-quick-answer { margin-top: 22px; max-width: 760px; padding: 20px 24px; border: 1px solid #45413d; border-left: 3px solid var(--guide-accent); border-radius: 0 12px 12px 0; background: #171719; }
 .tool-quick-answer p { margin: 0; color: #d2ccc3; font-size: .95rem; line-height: 1.7; }
 .tool-quick-answer strong { color: #f4efe6; }
+.tool-quick-answer p + p { margin-top: 10px; }
+.tool-quick-answer a { color: #f1be9e; text-underline-offset: .2em; }
 .marketing-page .hero h1 { max-width: 15ch; font-size: clamp(2.65rem, 5.4vw, 4.7rem); line-height: 1.04; }
 .marketing-page .hero { min-height: auto; padding-top: 54px; }
 .marketing-page .app-mark { width: 70px; height: 70px; margin-bottom: 22px; }
@@ -103,6 +105,7 @@ body.marketing-page { --guide-accent: #ffb192; }
 .guide-table { max-width: 100%; overflow-x: auto; margin: 26px 0; border: 1px solid #3c3d43; border-radius: 12px; background: #121315; }
 .guide-table table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: .86rem; line-height: 1.6; }
 .guide-table.is-compact table { min-width: 0; }
+@media (max-width: 600px) { .guide-table.is-compact th, .guide-table.is-compact td { padding: 11px 9px; } }
 .guide-table caption { padding: 16px 18px; color: #f4efe6; font-weight: 500; text-align: left; background: #1c1d21; }
 .guide-table th, .guide-table td { padding: 13px 16px; border-top: 1px solid #35363c; text-align: left; vertical-align: top; }
 .guide-table thead th { color: #f4efe6; font-size: .78rem; font-weight: 600; background: #191a1e; }

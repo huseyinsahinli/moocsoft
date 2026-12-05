@@ -1,6 +1,13 @@
 import { table } from './apps.mjs';
 
 const dollars = amount => '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+// Start dates and finish dates for 2027, counted from Friday, January 1.
+const DAY = 24 * 60 * 60 * 1000;
+const day2027 = offset => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2027, 0, 1) + offset * DAY));
+export const envelope2027 = {
+  daily: { start: day2027(0), finish: day2027(99) },
+  weeklyPairs: { start: day2027(0), finish: day2027(49 * 7) },
+};
 const groupedChart = Array.from({ length: 10 }, (_, index) => {
   const first = index * 10 + 1;
   const last = first + 9;
@@ -9,9 +16,9 @@ const groupedChart = Array.from({ length: 10 }, (_, index) => {
 
 export default [
   {
-    topic: 'savings', slug: '100-envelope-challenge', published: '2026-10-02', modified: '2026-10-03', appPreview: true,
-    title: '100 Envelope Challenge: Free Printable Checklist',
-    description: 'Use the free 1–100 envelope checklist and CSV. See why the classic challenge totals $5,050, compare smaller budgets and mark only real deposits complete.',
+    topic: 'savings', slug: '100-envelope-challenge', published: '2026-10-02', modified: '2026-12-05', appPreview: true,
+    title: '100 Envelope Challenge 2027: Free Printable Checklist',
+    description: 'Plan the 100 envelope challenge for 2027: one a day ends April 10, a pair a week ends December 10. Free printable 1–100 checklist and CSV; total $5,050.',
     intro: 'The 100 envelope challenge labels envelopes from 1 to 100 and fills each with the matching dollar amount. Complete every number once and the deposits total $5,050. The free printable checklist gives you all 100 numbers to mark as you save; finishing in 100 days would require an average of $50.50 a day.',
     takeaway: 'The $5,050 total comes from 100 completed deposits, not a promised result. Choose an affordable multiplier and schedule first, then mark each number only after you have actually saved its amount.',
     startAction: ['/assets/worksheets/100-envelope-checklist.html', 'Open the free printable checklist →'],
@@ -25,12 +32,18 @@ export default [
         ['$0.50', '$0.50', '$50', '$2,525'],
         ['$1', '$1', '$100', '$5,050'],
       ]) + `<p>If uneven amounts are the problem, replace the numbered rule with a flat plan. One hundred $5 deposits total $500; $10 every week for 52 weeks totals $520. Those are different plans, not completed $5,050 challenges. For another gradual option, compare the <a href="/guides/52-week-savings-challenge/">52-week savings challenge chart</a>.</p>`],
+      ['100 envelope challenge 2027: finish dates for three schedules', `<p>If you start on Friday, January 1, 2027, the pace you choose decides the finish date. One envelope a day is the fastest and the most expensive; one opposite-number pair a week (1 + 100, 2 + 99 and so on) spreads the same $5,050 across the year at a fixed $101 a week.</p>` + table('100 envelope challenge 2027 schedules, starting Friday, January 1', ['Schedule', 'Contributions', 'Finish date', 'Typical deposit'], [
+        ['One envelope a day', '100 days', envelope2027.daily.finish + ', 2027', '$50.50 on average'],
+        ['One opposite pair a week', '50 weeks', envelope2027.weeklyPairs.finish + ', 2027', '$101 every week'],
+        ['$0.10 version, one pair a week', '50 weeks', envelope2027.weeklyPairs.finish + ', 2027', '$10.10 every week'],
+      ]) + `<p>The weekly-pair plan finishes before the last two weeks of December, which leaves the holiday weeks free. If a week is missed, move that pair to the next payday instead of doubling up without checking your budget.</p>`],
       ['Build the schedule around your paydays', `<p>Before drawing a number, list your next pay dates, bills and affordable contribution amounts. Choose numbers that fit that plan rather than treating a random draw as a payment you owe.</p><p>For predictable classic deposits, completing one opposite-number pair per week means $101 each week for 50 weeks. That is still a substantial commitment. A $0.10 version needs $10.10 weekly and totals $505 after 50 completed pairs. For every-other-payday contributions, use the <a href="/guides/biweekly-savings-plan/">biweekly planning guide</a> to count usable dates.</p><p>The CFPB’s Your Money, Your Goals toolkit provides separate tools for savings planning, income tracking and cash-flow budgeting. Use those jobs together: a challenge organizes deposits; it does not show that the next one is affordable. For a dated purchase, calculate the required amount with the <a href="/guides/calculate-savings-goal-contributions/">savings contribution worksheet</a> instead.</p>`],
       ['Keep the checklist and the saved balance honest', `<p>Suppose you complete numbers 4, 20 and 37 in the classic version. Your contribution total is $61 and three numbers are complete. Saving another $10 without assigning it to a number makes the real balance $71, but does not complete an additional numbered envelope.</p><p>Keep that extra amount clearly labeled until you decide how it belongs in the plan. If you withdraw money, reduce the available balance and note what happened. A colored checklist alone cannot show whether the money remains reserved.</p><p>You do not need physical envelopes: a personal note can hold the number checklist while an account or another suitable place holds the money. Choose storage based on security and access needs, not the photo appeal of cash-filled envelopes.</p>`],
       ['Turn the challenge into a goal you can update on your phone', `<p>In <a href="/savings-goal-tracker/">Frugal</a>, create one goal named for the purpose, such as “Travel fund — 100 envelope plan.” Enter your chosen target, starting amount and realistic target date. Record each real contribution with its date and amount; keep the separate numbered checklist on your printout or in your personal spreadsheet.</p><p>The app records goals, contributions and progress. It does not automatically run this 100-envelope method, connect to your bank or move money. It is free to download, with optional Premium for unlimited goals and PDF/Excel exports. Begin with an affordable version and one accurate record, not 100 separate app goals.</p>`],
     ],
     sources: ['savings'],
     faq: [
+      ['When does the 100 envelope challenge end if I start on January 1, 2027?', 'One envelope a day ends on Saturday, April 10, 2027. One opposite-number pair a week, $101 each time, ends on Friday, December 10, 2027.'],
       ['How much money does the 100 envelope challenge save?', 'The classic $1-to-$100 version totals $5,050 if every numbered contribution is completed once. A $0.10 multiplier totals $505; a $0.50 multiplier totals $2,525. These totals exclude interest, fees and withdrawals.'],
       ['Do I have to finish the challenge in 100 days?', 'No. One contribution daily takes 100 days, but you can use a longer schedule that fits your income and expenses. The total depends on completed contributions, not the speed of completion.'],
       ['Can I do the 100 envelope challenge without cash?', 'Yes. Keep a numbered checklist and set the money aside in a place appropriate for you. Record actual deposits in a savings tracker, then reconcile that record with the money reserved for the goal.'],

@@ -7,8 +7,8 @@ import { attributeStoreLinks } from '../content/store-attribution.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const path = '/tools/savings-goal-calculator/';
-const title = 'Savings Goal Calculator for Weekly or Monthly Deposits';
-const description = 'Work out how much to save each week, every two weeks or each month. Enter your target and current savings to see a deposit schedule and download it as a CSV.';
+const title = 'Savings Goal Calculator: How Much to Save Each Week or Month';
+const description = 'Find how much to save each week, every two weeks or each month to reach a goal. $800 left over 12 months is about $66.67 a month. Exact-cent schedule and free CSV.';
 const graph = [
   { '@type': 'WebPage', name: title, description, url: site + path, inLanguage: 'en', isAccessibleForFree: true,
     publisher: { '@type': 'Organization', name: 'Moocsoft', url: site },
