@@ -2,7 +2,7 @@ import { table } from './apps.mjs';
 
 // Editorial examples shared with the independent enumeration regression test.
 export const matchCountExamples = [
-  [2, 1], [3, 3], [4, 6], [5, 10], [6, 15], [8, 28], [10, 45], [12, 66],
+  [2, 1], [3, 3], [4, 6], [5, 10], [6, 15], [7, 21], [8, 28], [9, 36], [10, 45], [11, 55], [12, 66], [14, 91], [16, 120], [20, 190],
 ];
 export const sixPlayerRounds = [
   [['A', 'F'], ['B', 'E'], ['C', 'D']],
@@ -14,10 +14,10 @@ export const sixPlayerRounds = [
 
 export default [
   {
-    topic: 'math', slug: 'round-robin-match-count', published: '2026-10-09', modified: '2026-11-26', appPreview: true,
-    title: 'Round-Robin Match Formula for Teams and Players',
-    description: 'Find the number of matches with n(n − 1)/2. See why six teams play 15 matches and how to find the eight players in a 28-match single round-robin.',
-    intro: 'If six players each face every other player once, they need 15 matches—not 30. For n players in a complete single round-robin, the match count is n(n − 1) ÷ 2. That counts pairings, not the number of rounds or hours needed.',
+    topic: 'math', slug: 'round-robin-match-count', published: '2026-10-09', modified: '2026-12-05', appPreview: true,
+    title: 'Round-Robin Formula: How Many Games for 2 to 20 Teams?',
+    description: '7 teams playing each other once need 21 games, 8 teams 28 and 10 teams 45. Use n(n − 1)/2, check the chart for 2 to 20 teams and count the rounds.',
+    intro: 'When every team plays every other team once, 7 teams need 21 games, 8 teams need 28 and 10 teams need 45. If six players each face every other player once, they need 15 matches—not 30. For n players in a complete single round-robin, the match count is n(n − 1) ÷ 2. That counts pairings, not the number of rounds or hours needed.',
     takeaway: 'Count each pair once: multiply the number of players by one fewer player, then divide by two. Six players give 6 × 5 ÷ 2 = 15 matches. If every pair meets twice, double that total to 30.',
     startAction: ['#step-6', 'Try six match-count puzzles ↓'],
     previewCopy: {
@@ -46,6 +46,8 @@ export default [
     ],
     sources: [],
     faq: [
+      ['How many games are there if 7 teams play each other once?', '21 games: 7 × 6 ÷ 2 = 21. Each team plays 6 games. If every pair meets twice, double it to 42.'],
+      ['How many rounds does a round-robin take?', 'With an even number of teams, n − 1 rounds, every team playing once per round. With an odd number, n rounds, and one team has a bye in each round. Seven teams need 7 rounds of 3 games.'],
       ['What is the formula for a single round-robin tournament?', 'For n players or teams, the number of matches is n(n − 1) ÷ 2 when every distinct pair meets exactly once.'],
       ['How many matches do six players need?', 'A complete single round-robin needs 15 matches. A double round-robin needs 30. With enough playing areas, the single version can fit into five rounds of three matches.'],
       ['Does an odd number of players change the match-count formula?', 'No. It changes the simultaneous schedule: one player has a bye in each full round. Five players still have 10 distinct pairings.'],

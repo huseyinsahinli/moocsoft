@@ -88,7 +88,7 @@ const money = text => Number(text.replace(/[^\d.-]/g, ''));
 
       assert.equal((await page.goto(base + cigarettePath)).status(), 200);
       assert.equal(await page.locator('h1').count(), 1);
-      assert.match(await page.title(), /^Cigarette Cost Calculator: Day, Month & Year/);
+      assert.match(await page.title(), /^Cigarette Cost Calculator: How Much Smoking Costs a Year/);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://moocsoft.net' + cigarettePath);
       await fits();
       await storeHeader('6747658536', null, 'guides-calculate-cigarette-cost-and-savings');

@@ -16,7 +16,7 @@ assert.equal(guides.filter(item => item.slug === slug).length, 1);
 assert.equal(guide.topic, 'nutrition');
 assert.equal(guide.published, '2026-10-12');
 assert.equal(guide.sections.length, 6);
-assert.equal(guide.faq.length, 5);
+assert.equal(guide.faq.length, 7);
 assert.equal(guide.appPreview, true);
 const html = read(`guides/${slug}/index.html`);
 assert(html.includes(`<link rel="canonical" href="${site}${path}">`));
@@ -24,7 +24,7 @@ const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s
 assert.equal(article.headline, guide.title);
 assert.equal(article.description, guide.description);
 assert.equal(article.datePublished, guide.published);
-assert.equal(article.dateModified, '2026-11-27');
+assert.equal(article.dateModified, '2026-12-05');
 assert.equal(article.inLanguage, 'en');
 assert.equal(article.url, site + path);
 

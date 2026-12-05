@@ -201,6 +201,7 @@ export const sources = {
   savings: ['CFPB: Your Money, Your Goals savings worksheets', 'https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/'],
   emergency: ['CFPB: Building an emergency fund', 'https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/'],
   quitplan: ['Smokefree.gov: Build a quit plan', 'https://smokefree.gov/build-your-quit-plan'],
+  cigarettePack: ['eCFR: 21 CFR 1140.16, minimum cigarette package size', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-K/part-1140/subpart-B/section-1140.16'],
   cravings: ['Smokefree.gov: How to manage cravings', 'https://smokefree.gov/challenges-when-quitting/cravings-triggers/how-manage-cravings'],
   quitprep: ['Smokefree.gov: Prepare to quit', 'https://smokefree.gov/quit-smoking/getting-started/prepare-to-quit'],
   triggers: ['Smokefree.gov: Cravings and triggers', 'https://smokefree.gov/challenges-when-quitting/cravings-triggers'],

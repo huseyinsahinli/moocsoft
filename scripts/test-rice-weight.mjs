@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import riceGuides, { riceBatches } from '../content/nutrition-rice-weight.mjs';
+import riceGuides, { riceBatches, usdaRice, riceYield } from '../content/nutrition-rice-weight.mjs';
 import { guides } from '../content/index.mjs';
 import { site, sources, published } from '../content/apps.mjs';
 import { createRelatedGuideSelector } from '../content/related-guides.mjs';
@@ -14,10 +14,10 @@ assert.equal(riceGuides.length, 1);
 assert.equal(guide.slug, 'dry-to-cooked-rice-weight');
 assert.equal(guide.topic, 'nutrition');
 assert.equal(guide.published, '2026-10-15');
-assert.equal(guide.modified, '2026-11-25');
+assert.equal(guide.modified, '2026-12-05');
 assert.equal(guide.appPreview, true);
 assert.equal(guide.showToolAction, false, 'A daily macro-target tool is not a rice converter');
-assert.deepEqual(guide.startAction, ['#step-4', 'Try the two portion checks ↓']);
+assert.deepEqual(guide.startAction, ['#step-1', 'See the rice weight chart ↓']);
 assert.equal(guides.filter(item => item.slug === guide.slug).length, 1);
 
 // Independently verify with cross-multiplied mass/energy identities, without
@@ -41,6 +41,20 @@ assert.notEqual(riceBatches[0].cookedGrams / riceBatches[0].dryGrams, riceBatche
 assert.equal(Math.round(riceBatches[1].portionCalories), 158);
 
 const html = read(`guides/${guide.slug}/index.html`);
+// USDA FoodData Central SR Legacy values checked 2026-12-05 (water g / kcal per 100 g).
+assert.deepEqual(usdaRice, {
+  white: { raw: { fdcId: 168877, water: 11.62, kcal: 365 }, cooked: { fdcId: 168878, water: 68.44, kcal: 130 } },
+  brown: { raw: { fdcId: 169703, water: 11.8, kcal: 367 }, cooked: { fdcId: 169704, water: 70.27, kcal: 123 } },
+});
+assert(Math.abs(riceYield.white - 88.38 / 31.56) < 1e-9 && Math.abs(riceYield.brown - 88.2 / 29.73) < 1e-9);
+assert(Math.abs(365 / 130 - riceYield.white) < 0.01, 'Energy density agrees with the water-based yield');
+for (const [dry, white, brown] of [[30, 84, 89], [40, 112, 119], [50, 140, 148], [100, 280, 297], [150, 420, 445]]) {
+  assert.equal(Math.round(dry * 88.38 / 31.56), white);
+  assert.equal(Math.round(dry * 88.2 / 29.73), brown);
+  assert(html.includes(`<th scope="row">${dry} g</th><td>${white} g</td><td>${brown} g</td>`), `chart row ${dry} g`);
+}
+for (const [cooked, dry] of [[180, 64], [250, 89]]) assert.equal(Math.round(cooked * 31.56 / 88.38), dry);
+assert(html.includes('50 g of dry white rice weighs about 140 g cooked'));
 assert(html.includes(`<link rel="canonical" href="${site}/guides/${guide.slug}/">`));
 assert(html.includes(`<title>${guide.title} | Moocsoft</title>`));
 const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
@@ -48,7 +62,7 @@ const article = graph.find(item => item['@type'] === 'Article');
 assert.equal(article.headline, guide.title);
 assert.equal(article.description, guide.description);
 assert.equal(article.datePublished, '2026-10-15');
-assert.equal(article.dateModified, '2026-11-25');
+assert.equal(article.dateModified, '2026-12-05');
 assert.equal(article.inLanguage, 'en');
 assert.equal(article.url, `${site}/guides/${guide.slug}/`);
 assert.equal((html.match(/<details data-rice-practice>/g) || []).length, 2);
@@ -65,5 +79,5 @@ for (const file of ['guides/nutrition/index.html', 'guides/index.html', 'guides/
 const incoming = guides.find(item => item.slug === 'track-calories-homemade-meals');
 assert.equal(incoming.published || published, '2026-09-12');
 assert.equal(incoming.modified, undefined, 'A link-only addition does not manufacture a fresh article date');
-assert(read('sitemap.xml').includes(`<loc>${site}/guides/${guide.slug}/</loc>\n    <lastmod>2026-11-25</lastmod>`));
+assert(read('sitemap.xml').includes(`<loc>${site}/guides/${guide.slug}/</loc>\n    <lastmod>2026-12-05</lastmod>`));
 console.log('PASS: independently verified dry-equivalent rice/energy arithmetic, wrong-basis and missing-data boundaries, dates, real app access/attribution and reciprocal links.');

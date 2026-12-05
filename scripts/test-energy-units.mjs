@@ -146,7 +146,7 @@ assert(!/<script[^>]+src="https?:\/\//i.test(html));
 assert.deepEqual(createRelatedGuideSelector(guides)(guide).map(item => item.slug), ['calories-per-serving-vs-per-container', 'calories-vs-macros', 'estimate-calories-from-food-photo']);
 const incoming = guides.find(item => item.slug === 'calories-per-serving-vs-per-container');
 assert.equal(incoming.published, '2026-10-12');
-assert.equal(incoming.modified, '2026-11-27');
+assert.equal(incoming.modified, '2026-12-05');
 assert(incoming.sections.find(([heading]) => heading === 'Distinguish per 100 g, per 100 ml, kcal and kJ')[1].includes(`href="${route}"`));
 const incomingHtml = read('guides/calories-per-serving-vs-per-container/index.html');
 const incomingArticle = JSON.parse(incomingHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(item => item['@type'] === 'Article');

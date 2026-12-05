@@ -24,10 +24,10 @@ const servingCalculator = `<section class="serving-calculator" id="serving-calcu
 
 export default [{
   topic: 'nutrition', slug: 'calories-per-serving-vs-per-container', published: '2026-10-12', appPreview: true,
-  modified: '2026-11-27', assets: ['serving-calculator'], leadTool: servingCalculator, showToolAction: false,
+  modified: '2026-12-05', assets: ['serving-calculator'], leadTool: servingCalculator, showToolAction: false,
   startAction: ['#serving-calculator', 'Calculate my portion ↓'],
   title: 'Calories per Serving or Container? Calculate Your Portion',
-  description: 'Enter calories per serving, per container or per 100 g to calculate your portion. See worked examples for a whole pack, a partial serving and a drink.',
+  description: 'Calories per container = calories per serving × servings per container, so 180 kcal × 2.5 servings = 450 kcal. Calculate a whole pack or part of one.',
   intro: 'A label says 180 calories per serving and 2.5 servings per pack. The whole pack contains about 450 calories. If the label already gives a whole-container value, use it directly. Try the numbers from your own package below.',
   takeaway: 'Check the calorie column, serving size, amount eaten and preparation basis before calculating. A package can contain several servings; a manufacturer’s serving is not a recommendation about how much you should eat. The result is a scaled label estimate, not an exact measurement of your meal.',
   previewCopy: {
@@ -64,6 +64,8 @@ export default [{
   ],
   sources: ['portions', 'nutritionLabel', 'foodLabelsUk', 'nutritionDeclarationEu', 'nutritionStore'],
   faq: [
+    ['What does “2 servings per container” mean?', 'The package holds two of the servings described on the label. If you eat the whole container, double the per-serving calories and nutrients, unless the label also prints a whole-container column; then use that column directly. With 3 servings per container, multiply by three.'],
+    ['How do I find the calories in the entire container?', 'Multiply calories per serving by servings per container. For 180 kcal per serving and 2.5 servings, the whole container is 180 × 2.5 = 450 kcal. A label that says “about 2.5” servings gives an approximate total.'],
     ['Do calories per serving mean calories for the whole pack?', 'Only if the pack contains exactly the stated serving. Check the serving quantity and amount eaten. A whole-container column already includes the container; do not multiply it by the serving count again.'],
     ['How do I calculate calories for less than one serving?', 'Multiply the listed calories by the amount eaten divided by the labeled amount, with matching units and preparation. For example, half of a labeled serving gives half of its listed calories as an approximate label-based estimate.'],
     ['Are calories per 100 g the same as calories per portion?', 'Not unless your portion is 100 g on that same basis. For 280 kcal per 100 g and a 45 g portion, the calculation is 280 × 45 ÷ 100 = 126 kcal.'],
