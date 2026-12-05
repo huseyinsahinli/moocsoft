@@ -10,7 +10,6 @@ import { languagePairs, languageAlternates, languageSwitcher } from '../content/
 import { appPreviews } from '../content/app-previews.mjs';
 import { canonicalStoreUrl, pageCampaign } from '../content/store-attribution.mjs';
 import { noSpendDiary } from '../content/savings-no-spend.mjs';
-import { shiftHabitWeek, shiftHabitRule } from '../content/habits-shifts.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(resolve(root, '.' + path, 'index.html'), 'utf8');
@@ -20,11 +19,11 @@ const anchors = html => [...html.matchAll(/<a\b[^>]*>/g)].map(match => attrs(mat
 const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const expectedPaths = ['/de/guides/', ...germanGuides.map(guide => `/de/guides/${guide.slug}/`), ...Object.values(germanProducts).map(app => app.path)];
-assert.equal(germanGuides.length, 3);
+assert.equal(germanGuides.length, 1);
 assert(guides.every(guide => !guide.locale || guide.locale === 'en'), 'Translations do not become English entries');
 assert(germanGuides.every(translation => !guides.some(guide => guide.slug === translation.slug)), 'Translated slugs stay out of the English catalogue');
-assert.equal(languagePairs.length, 5);
-assert.equal(new Set(languagePairs.flatMap(pair => Object.values(pair))).size, 10);
+assert.equal(languagePairs.length, 3);
+assert.equal(new Set(languagePairs.flatMap(pair => Object.values(pair))).size, 6);
 assert.equal(languageAlternates('/de/guides/'), '', 'A subset is not an alternate of the full English catalogue');
 assert.equal(languageAlternates('/unknown/'), '');
 assert.equal(languageSwitcher('/unknown/'), '');
@@ -119,10 +118,5 @@ assert.equal(noSpendDiary.reduce((sum, day) => sum + day.reduced, 0), 31);
 assert.equal(noSpendDiary.reduce((sum, day) => sum + day.reserved, 0), 27);
 const savingHtml = read('/de/guides/7-tage-no-spend-challenge/');
 for (const amount of ['31 €', '27 €', '<strong>22 €</strong>', '<strong>18 €</strong>']) assert(savingHtml.includes(amount));
-const planned = shiftHabitWeek.filter(day => day.planned);
-assert.equal(planned.length, 5);
-assert.equal(planned.filter(day => day.pagesRead >= shiftHabitRule.pagesForCompletion).length, 4);
-const habitHtml = read('/de/guides/habit-tracker-schichtarbeit/');
-assert(habitHtml.includes('80 %') && habitHtml.includes('57 %') && habitHtml.includes('01:00'));
 assert(read('/guides/').includes('href="/de/guides/"'));
-console.log('German pilot passed: three complete translations, two real product destinations, six sitemap routes, reciprocal language links, self-canonicals, exact examples and unchanged English dates/catalogue.');
+console.log('German pilot passed: one complete translation, two real product destinations, four sitemap routes, reciprocal language links, self-canonicals, exact examples and unchanged English dates/catalogue.');

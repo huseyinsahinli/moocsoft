@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Moocsoft</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#090a0c">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;family=Outfit:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: #090a0c; color: #f4efe6; font-family: 'Outfit', system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; top: -30vh; right: -20vw; width: 80vw; height: 80vw; background: radial-gradient(circle, rgba(201, 106, 67, .16), transparent 62%); pointer-events: none; }
+    a { color: inherit; }
+    header, main, footer { position: relative; width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; }
+    .wordmark { font-family: 'Fraunces', Georgia, serif; font-size: 1.35rem; font-weight: 500; text-decoration: none; }
+    .wordmark span { color: #ff9878; }
+    main { flex: 1; padding: clamp(40px, 9vw, 110px) 0 60px; }
+    .kicker { color: #ff9878; font-size: .74rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 16ch; margin: 16px 0 18px; font-family: 'Fraunces', Georgia, serif; font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 500; line-height: 1.02; letter-spacing: -.03em; }
+    h1 em { color: #ff9878; font-weight: 400; }
+    p { max-width: 54ch; color: #bdb8af; font-size: 1.05rem; line-height: 1.7; }
+    .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 760px; margin: 34px 0 26px; }
+    .app { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid rgba(244, 239, 230, .12); border-radius: 20px; background: #121315; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+    .app:hover { border-color: #ff9878; transform: translateY(-2px); }
+    .app img { flex: none; border-radius: 14px; }
+    .app strong { display: block; font-weight: 500; font-size: 1.08rem; }
+    .app small { color: #bdb8af; font-size: .86rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+    .links a { display: inline-flex; align-items: center; min-height: 44px; color: #f1be9e; text-underline-offset: .22em; }
+    footer { padding: 26px 0 32px; border-top: 1px solid rgba(244, 239, 230, .08); color: #8f8a81; font-size: .8rem; }
+    @media (max-width: 600px) { .apps { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <header><a class="wordmark" href="/">moocsoft<span>.</span></a></header>
+  <main>
+    <span class="kicker">404 · Page not found</span>
+    <h1>This page has moved, <em>or it no longer exists.</em></h1>
+    <p>Moocsoft now focuses on two apps: Math Riddles for puzzles and live 1v1 math battles, and Frugal for savings goals. Start with one of them, or try a free puzzle or savings calculator.</p>
+    <div class="apps">
+      <a class="app" href="/math-riddles/"><img src="/assets/apps/math-riddles/icon.png" width="52" height="52" alt=""><span><strong>Math Riddles</strong><small>Handcrafted puzzles and live 1v1 battles</small></span></a>
+      <a class="app" href="/savings-goal-tracker/"><img src="/assets/apps/frugal/icon.jpg" width="52" height="52" alt=""><span><strong>Frugal</strong><small>Track every savings goal</small></span></a>
+    </div>
+    <div class="links">
+      <a href="/tools/math-puzzle-challenge/">Play 15 free math puzzles</a>
+      <a href="/tools/52-week-savings-calculator/">52-week savings calculator</a>
+      <a href="/guides/">All guides</a>
+      <a href="/">Home</a>
+    </div>
+  </main>
+  <footer>© 2026 Huseyin Sahinli · <a href="/privacy-policy/">Privacy</a> · <a href="/contact/">Contact</a></footer>
+</body>
+</html>

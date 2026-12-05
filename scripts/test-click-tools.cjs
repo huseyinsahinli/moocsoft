@@ -4,9 +4,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const base = process.env.MOOCSOFT_TEST_URL || 'http://127.0.0.1:4193';
 const moneyNumber = text => Number(text.replace(/[^\d.-]/g, ''));
-const cigarettePath = '/guides/calculate-cigarette-cost-and-savings/';
 const savingsPath = '/tools/52-week-savings-calculator/';
-const workoutPath = '/tools/workout-volume-rest-timer/';
 
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -34,38 +32,6 @@ const workoutPath = '/tools/workout-volume-rest-timer/';
         assert.match(download.suggestedFilename(), /\.csv$/);
         return readFileSync(await download.path(), 'utf8').replace(/^\uFEFF/, '');
       };
-
-      assert.equal((await page.goto(base + cigarettePath)).status(), 200);
-      await layout();
-      assert(await page.locator('#cigarette-cost-form').isVisible());
-      assert(await page.locator('#cigarette-cost-results').isHidden());
-      const cigaretteSubmit = () => page.locator('#cigarette-cost-form button[type=submit]').click();
-      await cigaretteSubmit();
-      for (const [id, expected] of [['day',5],['week',35],['month',150],['year',1825]]) assert.equal(moneyNumber(await page.locator('#cost-' + id).innerText()), expected);
-      assert.match(await page.locator('[data-placement="cigarette-cost-result"]').getAttribute('href'), /id6747658536$/);
-      await page.locator('#cost-pack-price').fill('9.99');
-      assert(await page.locator('#cigarette-cost-results').isHidden(), 'No stale cigarette cost');
-      await page.locator('#cost-daily-use').fill('5');
-      await cigaretteSubmit();
-      assert.equal(moneyNumber(await page.locator('#cost-year').innerText()), 911.59, 'Unrounded daily total');
-      await page.locator('#cost-currency').selectOption('GBP');
-      assert(await page.locator('#cigarette-cost-results').isHidden());
-      await cigaretteSubmit();
-      assert.match(await page.locator('#cost-day').innerText(), /£/);
-      for (const [selector, value] of [['#cost-pack-size','0'],['#cost-pack-size','20.5'],['#cost-pack-size',''],['#cost-pack-price','10.001'],['#cost-daily-use','1001']]) {
-        await page.locator('#cost-pack-price').fill('10');
-        await page.locator('#cost-pack-size').fill('20');
-        await page.locator('#cost-daily-use').fill('10');
-        await page.locator(selector).fill(value);
-        await cigaretteSubmit();
-        assert(await page.locator('#cigarette-cost-results').isHidden());
-        assert((await page.locator('#cigarette-cost-error').innerText()).length > 0);
-      }
-      await page.locator('#cost-daily-use').fill('0');
-      await cigaretteSubmit();
-      assert.equal(moneyNumber(await page.locator('#cost-year').innerText()), 0);
-      await layout();
-      if (process.env.MOOCSOFT_QA_DIR) await page.locator('#step-1').screenshot({path: `${process.env.MOOCSOFT_QA_DIR}/cigarette-${width}.png`});
 
       assert.equal((await page.goto(base + savingsPath)).status(), 200);
       await layout();
@@ -151,64 +117,17 @@ const workoutPath = '/tools/workout-volume-rest-timer/';
       assert.equal(await page.locator('#deposit-order').inputValue(), 'standard');
       await layout();
 
-      assert.equal((await page.goto(base + workoutPath)).status(), 200);
-      await page.clock.install();
-      await layout();
-      assert(await page.locator('#export-workout').isDisabled());
-      const calculateWorkout = () => page.locator('#calculate-volume').click();
-      await calculateWorkout();
-      assert.equal(moneyNumber(await page.locator('#total-volume').innerText()), 2640);
-      assert.equal(await page.locator('#total-sets').innerText(), '6');
-      assert.equal(await page.locator('#total-reps').innerText(), '54');
-      assert.match(await downloadCsv('#export-workout'), /"Workout totals","6","","","kg","54","2640"/);
-      await page.locator('.exercise-row .name').first().fill('=1+1,"test"');
-      assert(await page.locator('#export-workout').isDisabled());
-      await calculateWorkout();
-      assert.match(await downloadCsv('#export-workout'), /"'=1\+1,""test"""/);
-      await page.locator('#weight-unit').selectOption('lb');
-      assert(await page.locator('#result-content').isHidden());
-      await calculateWorkout();
-      assert.equal(await page.locator('#volume-unit').innerText(), 'lb');
-      assert.equal(moneyNumber(await page.locator('#total-volume').innerText()), 2640, 'Unit selector must not silently convert weights');
-      await page.locator('#add-exercise').click();
-      assert(await page.locator('#export-workout').isDisabled());
-      await calculateWorkout();
-      await page.locator('.exercise-row .remove').last().click();
-      assert(await page.locator('#result-content').isHidden());
-      for (const [field, value] of [['sets','1.5'],['sets','101'],['reps','1001'],['weight','10001'],['weight','']]) {
-        await page.locator('.exercise-row .sets').first().fill('3');
-        await page.locator('.exercise-row .reps').first().fill('8');
-        await page.locator('.exercise-row .weight').first().fill('60');
-        await page.locator('.exercise-row .' + field).first().fill(value);
-        await calculateWorkout();
-        assert(await page.locator('#export-workout').isDisabled());
-        assert((await page.locator('#form-error').innerText()).length > 0);
-      }
-      await page.locator('#timer-toggle').click();
-      await page.clock.runFor(2000);
-      assert.equal(await page.locator('#timer-display').innerText(), '01:28');
-      await page.locator('#timer-toggle').click();
-      await page.clock.runFor(2000);
-      assert.equal(await page.locator('#timer-display').innerText(), '01:28');
-      await page.locator('#timer-reset').click();
-      assert.equal(await page.locator('#timer-display').innerText(), '01:30');
-      assert.match(await page.title(), /^Workout Volume Calculator/);
-      assert.equal(await page.evaluate(() => localStorage.length), 0, 'No persistence added');
       await context.close();
     }
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     await nojs.route('https://fonts.googleapis.com/**', route => route.abort());
     await nojs.route('https://fonts.gstatic.com/**', route => route.abort());
     const page = await nojs.newPage();
-    await page.goto(base + cigarettePath);
-    assert(await page.locator('#cigarette-cost-form').isHidden());
-    assert.match(await page.locator('article').innerText(), /\$3,650/);
-    assert(await page.locator('noscript').isVisible());
     await page.goto(base + savingsPath);
     assert.equal(await page.locator('noscript a').count(), 2);
     for (const link of await page.locator('noscript a').all()) assert(await link.isVisible());
     assert.equal(await page.locator('noscript a').last().getAttribute('href'), '/guides/reverse-52-week-savings-challenge/');
     assert.deepEqual(errors, []);
-    console.log('PASS: mobile/desktop layouts, arithmetic, CSVs, formula-safe names, print, input invalidation, bounds, timer and no-JS fallbacks.');
+    console.log('PASS: 52-week calculator mobile/desktop layouts, arithmetic, CSVs, print, input invalidation, bounds and no-JS fallbacks.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

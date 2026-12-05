@@ -25,5 +25,5 @@ for (const input of [
   `<!-- <a href="${apps.nutrition.google}">Not displayed</a> -->`,
   `<script>const example = '<a href="${apps.nutrition.google}">Example</a>';</script>`,
 ]) assert.equal(attributeStoreLinks(input, '/'), input);
-assert.equal(pageCampaign('/tools/calorie-macro-calculator/'), 'tools-calorie-macro-calculator');
+assert.equal(pageCampaign('/tools/savings-goal-calculator/'), 'tools-savings-goal-calculator');
 console.log('Store attribution passed: five Play destinations, idempotence, public page/placement labels and untouched canonical schema/other destinations.');

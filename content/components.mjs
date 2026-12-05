@@ -55,12 +55,15 @@ export function appPreview(topic, copy = {}) {
   </section>`;
 }
 
+// Math Riddles and Frugal lead every app list; the other apps keep their catalogue order.
+const appList = () => [apps.math, apps.savings, ...Object.values(apps).filter(app => app !== apps.math && app !== apps.savings)];
+
 export function choices() {
-  return `<div class="guide-app-choices" aria-label="Choose a Moocsoft app">${Object.values(apps).map(app => `<a class="guide-app-choice" href="/${app.slug}/"><img src="${app.icon}" width="27" height="27" alt="">${e(app.name)} <span aria-hidden="true">→</span></a>`).join('')}</div>`;
+  return `<div class="guide-app-choices" aria-label="Choose a Moocsoft app">${appList().map(app => `<a class="guide-app-choice" href="/${app.slug}/"><img src="${app.icon}" width="27" height="27" alt="">${e(app.name)} <span aria-hidden="true">→</span></a>`).join('')}</div>`;
 }
 
 export function storeDirectory() {
-  return `<details class="guide-store-directory"><summary>Download an app · App Store &amp; Google Play</summary>${Object.values(apps).map(app => download(app, 'directory')).join('')}</details>`;
+  return `<details class="guide-store-directory"><summary>Download an app · App Store &amp; Google Play</summary>${appList().map(app => download(app, 'directory')).join('')}</details>`;
 }
 
 export function card(guide, options = {}) {

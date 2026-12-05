@@ -6,7 +6,7 @@ const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const base = (process.env.MOOCSOFT_TEST_URL || 'http://127.0.0.1:4198').replace(/\/$/, '');
 const qaDir = process.env.MOOCSOFT_QA_DIR;
-const slugs = ['log-exercise-substitution-busy-gym', 'annual-bills-sinking-fund', 'mobile-app-bug-report-template'];
+const slugs = ['annual-bills-sinking-fund'];
 
 (async () => {
   const { guides } = await import(pathToFileURL(resolve(__dirname, '../content/index.mjs')).href);
@@ -31,8 +31,7 @@ const slugs = ['log-exercise-substitution-busy-gym', 'annual-bills-sinking-fund'
         assert.equal(await page.locator('h1').innerText(), guide.title);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug}: ${width}px JS=${javaScriptEnabled}`);
         const install = page.locator('.app-install .install-link');
-        assert.equal(await install.count(), guide.topic === 'development' ? 0 : 2);
-        if (guide.topic === 'development') assert(await page.locator('a[href="/hire-flutter-developer/"]').count() > 0);
+        assert.equal(await install.count(), 2);
         for (const href of await page.locator('a[href]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))) {
           if (href.startsWith('/') && !href.startsWith('//')) paths.add(href.split('#')[0]);
         }
@@ -49,11 +48,6 @@ const slugs = ['log-exercise-substitution-busy-gym', 'annual-bills-sinking-fund'
         if (qaDir && javaScriptEnabled) {
           await page.goto(`${base}/guides/${slug}/`);
           await page.screenshot({ path: resolve(qaDir, `${slug}-${width}.png`) });
-          if (slug === 'mobile-app-bug-report-template') {
-            const template = page.locator('#step-2');
-            await template.evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
-            await page.screenshot({ path: resolve(qaDir, `bug-report-template-${width}.png`) });
-          }
         }
       }
       await context.close();
@@ -65,6 +59,6 @@ const slugs = ['log-exercise-substitution-busy-gym', 'annual-bills-sinking-fund'
     }
     await linkContext.close();
     assert.deepEqual(errors, []);
-    console.log(`PASS: three new guides at mobile/desktop with and without JS, install/service CTAs, native navigation, accessible tables and ${paths.size} internal destinations.`);
+    console.log(`PASS: annual-bills guide at mobile/desktop with and without JS, install CTAs, native navigation, accessible tables and ${paths.size} internal destinations.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

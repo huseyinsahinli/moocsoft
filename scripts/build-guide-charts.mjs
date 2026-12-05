@@ -81,63 +81,6 @@ const renderers = {
     return out + line(marker, 276, marker, 411, colors.ink, 4) + t(64, 526, `Budget ${money(d.budget)}   ·   Shortfall ${money(total - d.budget)}`, 42, colors.ink, 700)
       + note('One shared scale. The vertical marker is the $300 budget.', 'Fictional contribution requirements, not an affordable-budget recommendation.');
   },
-  'oil-portion': d => {
-    const grams = d.before - d.after, kcal = grams / d.labelGrams * d.labelKcal, portion = kcal * d.portionGrams / d.batchGrams;
-    return box(64, 225, 515, 292) + box(621, 225, 515, 292)
-      + t(94, 278, 'Measured bottle difference', 30, colors.muted) + t(94, 345, `${d.before} − ${d.after} = ${grams} g`, 42, colors.orange, 700)
-      + t(94, 407, `${grams} ÷ ${d.labelGrams} × ${d.labelKcal}`, 40) + t(94, 472, `${kcal} kcal input`, 45, colors.orange, 700)
-      + t(651, 278, 'Conditional portion allocation', 29, colors.muted) + t(651, 345, `${d.portionGrams} g of an ${d.batchGrams} g dish`, 37, colors.ink, 700)
-      + t(651, 407, `${kcal} × (${d.portionGrams} ÷ ${d.batchGrams})`, 40) + t(651, 472, `${number(portion)} kcal oil share`, 45, colors.green, 700)
-      + note('Assumes full transfer, retention and even mixing for the portion.', 'Hypothetical label: 120 kcal per 14 g. Not measured absorption.');
-  },
-  'rice-equivalent': d => {
-    const dry = d.dryGrams * d.portionGrams / d.cookedGrams, kcal = dry * d.kcalPer100g / 100;
-    return box(64, 217, 1072, 116) + t(94, 264, `${d.dryGrams} g dry  →  ${d.cookedGrams} g cooked`, 41, colors.ink, 700) + t(94, 310, 'A measured yield for this one plain-rice batch', 29, colors.muted)
-      + box(64, 358, 515, 181) + box(621, 358, 515, 181)
-      + t(94, 407, `${d.portionGrams} ÷ ${d.cookedGrams} = 1/3 of batch`, 38) + t(94, 480, `${dry} g dry equivalent`, 43, colors.green, 700)
-      + t(651, 407, `${dry} × ${d.kcalPer100g} ÷ 100`, 40) + t(651, 480, `${kcal} kcal estimate`, 43, colors.orange, 700)
-      + note('Invented dry label: 360 kcal per 100 g. All rice retained; uniform batch.', 'Not a universal dry-to-cooked ratio or a photo measurement.');
-  },
-  'label-scaling': d => {
-    const multiplier = d.eatenGrams / d.servingGrams, kcal = multiplier * d.labelKcal;
-    return box(64, 225, 520, 202) + box(616, 225, 520, 202)
-      + t(94, 279, 'Hypothetical label', 30, colors.muted) + t(94, 351, `${d.labelKcal} kcal / ${d.servingGrams} g`, 46, colors.ink, 700)
-      + t(646, 279, 'Measured amount eaten', 30, colors.muted) + t(646, 351, `${d.eatenGrams} g = ${multiplier} servings`, 40, colors.green, 700)
-      + t(600, 513, `${d.labelKcal} × (${d.eatenGrams} ÷ ${d.servingGrams}) = ${kcal} kcal`, 50, colors.orange, 700, 'middle')
-      + note('Same product and preparation basis. Not a recommended portion.', 'The calculated number is an approximate label-based estimate, not a scan.');
-  },
-  'habit-record': d => {
-    const complete = new Set(d.completed); let longest = 0, run = 0;
-    for (let day = 1; day <= d.days; day += 1) { run = complete.has(day) ? run + 1 : 0; longest = Math.max(longest, run); }
-    let out = t(64, 235, 'Day', 28, colors.muted);
-    for (let day = 1; day <= d.days; day += 1) {
-      const x = 64 + (day - 1) * 77;
-      out += t(x + 29, 280, day, 36, colors.muted, 400, 'middle') + box(x, 303, 59, 64, complete.has(day) ? colors.green : colors.panel, complete.has(day) ? colors.green : colors.orange, 9)
-        + t(x + 29, 348, complete.has(day) ? '✓' : '–', 35, complete.has(day) ? colors.bg : colors.orange, 700, 'middle');
-    }
-    [[`Current: ${run} days`, 64], [`Longest: ${longest} days`, 416], [`12/14 ≈ ${Math.round(complete.size / d.days * 100)}%`, 800]].forEach(([value, x]) => { out += t(x, 477, value, 40, colors.ink, 700); });
-    return out + note('Evaluated at the end of day 14; every day was scheduled.', 'Twelve completions, two gaps. This is an example record, not an app screen.');
-  },
-  'dumbbell-scope': d => {
-    const pairLoad = d.paired.perHandKg * 2, pairVolume = d.paired.sets * d.paired.reps * pairLoad, alternate = d.alternating.sets * d.alternating.totalReps * d.alternating.kg;
-    return box(64, 224, 520, 316) + box(616, 224, 520, 316)
-      + t(94, 276, 'Paired repetitions', 32, colors.green, 700) + t(94, 331, `${d.paired.perHandKg} + ${d.paired.perHandKg} = ${pairLoad} kg`, 37)
-      + t(94, 385, `${d.paired.sets} sets × ${d.paired.reps} paired reps`, 33) + t(94, 469, `${pairVolume} kg volume load`, 41, colors.green, 700)
-      + t(646, 276, 'Alternating: total reps', 32, colors.orange, 700) + t(646, 331, `${d.alternating.kg} kg per arm movement`, 34)
-      + t(646, 385, `${d.alternating.sets} sets × ${d.alternating.totalReps} total reps`, 33) + t(646, 469, `${alternate} kg volume load`, 41, colors.orange, 700)
-      + note('Separate fictional records; do not add or compare these as one workout.', 'Count each load once per movement. Not energy or training effectiveness.');
-  },
-  'booking-authority': d => {
-    let out = '';
-    d.states.forEach((state, index) => {
-      const x = 64 + index * 368;
-      out += box(x, 260, 336, 235) + t(x + 24, 314, String(index + 1).padStart(2, '0'), 35, colors.muted)
-        + t(x + 24, 374, index === 2 ? 'Confirmed' : state, 40, index === 2 ? colors.green : colors.ink, 700)
-        + t(x + 24, 436, index === 2 ? 'Service accepted' : index === 1 ? 'Await service reply' : 'Saved on phone', 29, colors.muted);
-      if (index < 2) out += arrow(x + 352, 382);
-    });
-    return out + note('Only the service’s accepted reservation secures the place in this example.', 'No confirmation yet? Do not display a confirmed booking.');
-  },
 };
 
 export function renderGuideChart(chart) {

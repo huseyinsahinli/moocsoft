@@ -19,7 +19,7 @@ const sitemap = read('/sitemap.xml');
 const sitemapEntry = path => [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].find(match => match[1].includes(`<loc>${site}${path}</loc>`))?.[1];
 const images = html => [...html.matchAll(/<img\b[^>]*data-page-visual="photo"[^>]*>/g)].map(match => attrs(match[0]));
 const allTopics = Object.keys(guideTopics);
-assert.equal(allTopics.length, 7);
+assert.equal(allTopics.length, 2);
 assert.deepEqual(englishVisualTopics.map(item => item.topic), allTopics);
 assert.equal(new Set(englishVisualTopics.map(item => item.href)).size, allTopics.length);
 
@@ -72,7 +72,7 @@ for (const [path, locale, entries] of [
   }
   if (locale === 'en') assert.equal((html.match(/data-guide-format="/g) || []).length, guides.length, 'Visual topics are not filterable guide cards');
   else {
-    assert.equal(entries.length, 3);
+    assert.equal(entries.length, 1);
     assert(entries.every(item => germanGuides.some(guide => item.href === `/de/guides/${guide.slug}/`)), 'German topics link only to genuine translated articles');
     assert.equal((html.match(/class="guide-card"/g) || []).length, germanGuides.length);
   }
@@ -87,4 +87,4 @@ assert.throws(() => germanVisualTopics([{ topic: 'math', slug: 'not-translated' 
 const css = read('/assets/page-visuals.css');
 assert(css.includes('repeat(2, minmax(0, 1fr))') && css.includes('repeat(3, minmax(0, 1fr))'));
 assert(!/url\(|@import|\.guide-visual\b|position:\s*fixed/.test(css), 'No network assets, article override or fixed overlay');
-console.log('PASS: seven visual topic hubs, seven English/three genuine German image destinations, disclosures, responsive assets, metadata/sitemap, action-first layout and CSS-only enhancement.');
+console.log('PASS: two visual topic hubs, two English/one genuine German image destinations, disclosures, responsive assets, metadata/sitemap, action-first layout and CSS-only enhancement.');

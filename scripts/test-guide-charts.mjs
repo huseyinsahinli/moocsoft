@@ -8,16 +8,12 @@ import { guides } from '../content/index.mjs';
 import { renderGuideChart } from './build-guide-charts.mjs';
 import { weeklySavingsExample } from '../content/savings-weekly-monthly.mjs';
 import { goalPlan } from '../content/savings-multiple.mjs';
-import { oilExample } from '../content/nutrition-cooking-oil.mjs';
-import { riceBatches } from '../content/nutrition-rice-weight.mjs';
-import { labelExamples } from '../content/nutrition-labels.mjs';
-import { dumbbellExamples } from '../content/training-dumbbell-volume.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(resolve(root, '.' + path));
 const diagram = slug => renderGuideChart(guideCharts[slug]);
 const data = slug => guideCharts[slug].data;
-assert.equal(Object.keys(guideCharts).length, 12);
+assert.equal(Object.keys(guideCharts).length, 6);
 
 let d = data('percentage-change-vs-percentage-points');
 assert.deepEqual([d.from, d.to], [40, 50]);
@@ -65,57 +61,6 @@ assert.equal(requirements.reduce((sum, amount) => sum + amount, 0), 450);
 assert.equal(d.budget, 300);
 assert.match(diagram('track-multiple-savings-goals'), /Shortfall \$150/);
 
-d = data('count-cooking-oil-calories');
-assert.deepEqual([d.before, d.after, d.labelGrams, d.labelKcal, d.batchGrams, d.portionGrams], [oilExample.bottleBeforeGrams, oilExample.bottleAfterGrams, oilExample.labelGrams, oilExample.labelCalories, oilExample.batchGrams, oilExample.portions[0].grams]);
-const oilInput = (d.before - d.after) * d.labelKcal / d.labelGrams;
-assert.equal(oilInput, 240);
-assert.equal(oilInput * d.portionGrams / d.batchGrams, 60);
-assert.match(diagram('count-cooking-oil-calories'), /60 kcal oil share/);
-assert.match(diagram('count-cooking-oil-calories'), /full transfer, retention and even mixing/);
-assert.match(guideCharts['count-cooking-oil-calories'].caption, /not measured absorption/i);
-
-d = data('dry-to-cooked-rice-weight');
-assert.deepEqual(d, { dryGrams: riceBatches[0].dryGrams, cookedGrams: riceBatches[0].cookedGrams, portionGrams: riceBatches[0].portionGrams, kcalPer100g: riceBatches[0].kcalPer100g });
-assert.equal(d.dryGrams / (d.cookedGrams / d.portionGrams), 50);
-assert.equal(50 * d.kcalPer100g / 100, 180);
-assert.match(diagram('dry-to-cooked-rice-weight'), /180 kcal estimate/);
-assert.match(guideCharts['dry-to-cooked-rice-weight'].caption, /not a universal cooking ratio/);
-
-d = data('calories-per-serving-vs-per-container');
-const partialPack = labelExamples.find(example => example.id === 'partial-pack');
-assert.deepEqual(d, { servingGrams: partialPack.basisAmount, labelKcal: partialPack.labelCalories, eatenGrams: partialPack.amountEaten });
-assert.equal(d.eatenGrams / d.servingGrams, 1.75);
-assert.equal(d.eatenGrams / d.servingGrams * d.labelKcal, 315);
-assert.match(diagram('calories-per-serving-vs-per-container'), /315 kcal/);
-
-d = data('habit-streak-vs-completion-rate');
-assert.equal(d.days, 14);
-assert.deepEqual(Array.from({ length: 14 }, (_, index) => index + 1).filter(day => !d.completed.includes(day)), [6, 12]);
-let current = 0, longest = 0, length = 0;
-for (let day = 1; day <= 14; day += 1) { length = d.completed.includes(day) ? length + 1 : 0; longest = Math.max(longest, length); }
-for (let day = 14; d.completed.includes(day); day -= 1) current += 1;
-assert.deepEqual([current, longest, Math.round(d.completed.length / 14 * 100)], [2, 5, 86]);
-const habitBody = guides.find(guide => guide.slug === 'habit-streak-vs-completion-rate').sections[1][1];
-assert.match(habitBody, /complete days 1–5, miss day 6, complete days 7–11, miss day 12/);
-assert.match(diagram('habit-streak-vs-completion-rate'), /Current: 2 days/);
-assert.match(diagram('habit-streak-vs-completion-rate'), /Longest: 5 days/);
-
-d = data('dumbbell-workout-volume');
-assert.equal(d.paired.sets * d.paired.reps * d.paired.perHandKg * 2, dumbbellExamples.paired.totalVolume);
-assert.equal(d.alternating.sets * d.alternating.totalReps * d.alternating.kg, dumbbellExamples.alternating.totalVolume);
-assert.equal(dumbbellExamples.paired.totalVolume, 720);
-assert.equal(dumbbellExamples.alternating.totalVolume, 192);
-assert.match(diagram('dumbbell-workout-volume'), /720 kg volume load/);
-assert.match(diagram('dumbbell-workout-volume'), /192 kg volume load/);
-assert.match(guideCharts['dumbbell-workout-volume'].caption, /separate invented records/);
-
-d = data('mobile-app-backend-decision');
-assert.deepEqual(d.states, ['Draft saved', 'Request sent', 'Reservation confirmed']);
-assert.equal(d.owners.at(-1), 'Booking service accepts');
-assert.match(diagram('mobile-app-backend-decision'), /No confirmation yet\? Do not display a confirmed booking/);
-const backend = guides.find(guide => guide.slug === 'mobile-app-backend-decision');
-assert.match(backend.sections[2][1], /draft, a submitted request and a reservation actually confirmed/);
-
 for (const [slug, chart] of Object.entries(guideCharts)) {
   const guide = guides.find(guide => guide.slug === slug);
   assert(guide, `Existing article: ${slug}`);
@@ -144,4 +89,4 @@ for (const [slug, chart] of Object.entries(guideCharts)) {
     assert(bytes.length < (image.width === 480 ? 35000 : 120000), `WebP size budget: ${image.src}`);
   }
 }
-console.log('Guide charts passed: 12 independently checked existing examples, explicit assumptions, safe native SVG, full-size PNG and 36 smaller responsive WebP exports.');
+console.log('Guide charts passed: 6 independently checked examples, explicit assumptions, safe native SVG, full-size PNG and 18 smaller responsive WebP exports.');

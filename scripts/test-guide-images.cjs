@@ -60,7 +60,7 @@ const decode = async image => {
     import(pathToFileURL(resolve(root, 'content/apps.mjs')).href),
   ]);
   const entries = Object.entries(guideMedia);
-  assert.equal(entries.length, 7, 'Seven existing guides have original responsive diagrams');
+  assert.equal(entries.length, 3, 'Three worksheet guides have original responsive diagrams');
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   try {
     for (const width of [390, 1280]) {
@@ -128,7 +128,7 @@ const decode = async image => {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'PNG fallback does not introduce overflow');
           }
           assert.deepEqual(errors, [], 'No browser errors or failed local assets');
-          console.log(`PASS ${width}px DPR${dpr}: seven WebP diagrams selected at ${[...new Set(selections)].join('/')}px, PNG fallbacks, metadata and top store links.`);
+          console.log(`PASS ${width}px DPR${dpr}: three WebP diagrams selected at ${[...new Set(selections)].join('/')}px, PNG fallbacks, metadata and top store links.`);
         } catch (error) {
           if (qaDir) await page.screenshot({ path: resolve(qaDir, `guide-images-failure-${width}-dpr${dpr}.png`), fullPage: true }).catch(() => {});
           throw error;
@@ -167,7 +167,7 @@ const decode = async image => {
     } finally {
       await nojs.close();
     }
-    console.log('PASS without JavaScript: seven responsive figures, captions, original article sections and reference links.');
+    console.log('PASS without JavaScript: three responsive figures, captions, original article sections and reference links.');
   } finally {
     await browser.close();
   }

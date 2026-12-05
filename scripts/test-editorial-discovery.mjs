@@ -10,9 +10,7 @@ import { cafePeople, cafeDrinks, cafePrices, cafeAnswer, satisfiesCafeClues } fr
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const cases = [
-  ['backup-habit-tracker-before-changing-phones', 'habits', 'story', 'monthly-habit-tracker'],
   ['cafe-logic-grid-puzzle-with-answers', 'math', 'puzzle', 'math-puzzle-strategies'],
-  ['website-vs-mobile-app-small-business', 'development', 'decision', 'mobile-app-mvp-checklist'],
 ];
 for (const [slug, topic, format, incoming] of cases) {
   const guide = guides.find(item => item.slug === slug);
@@ -34,15 +32,8 @@ for (const [slug, topic, format, incoming] of cases) {
   assert(read(`guides/${incoming}/index.html`).includes(`href="/guides/${slug}/"`));
   assert(read(`guides/${topic}/index.html`).includes(`href="/guides/${slug}/"`));
   assert(read('sitemap.xml').includes(`<loc>${site}/guides/${slug}/</loc>`));
-  assert.equal(html.includes('class="app-install"'), topic !== 'development');
+  assert(html.includes('class="app-install"'));
 }
-const backup = read('guides/backup-habit-tracker-before-changing-phones/index.html');
-assert(!backup.match(/<div class="guide-hero">([\s\S]*?)<div class="guide-layout">/)[1].includes('/tools/habit-streak-calendar/'));
-for (const phrase of ['fictional', 'not a customer testimonial', 'Premium', 'not mean the entire app collects no', 'no file-format or Android-to-iPhone compatibility promise', 'not a backup or an automatic app import']) assert(backup.includes(phrase), phrase);
-const decision = read('guides/website-vs-mobile-app-small-business/index.html');
-assert(decision.includes('fictional planning examples, not Moocsoft client stories'));
-assert(!decision.includes('class="install-link') && !decision.includes('SoftwareApplication'));
-assert(decision.includes('href="/hire-flutter-developer/"'));
 const puzzle = read('guides/cafe-logic-grid-puzzle-with-answers/index.html');
 assert(puzzle.includes('See app features and access'));
 assert(puzzle.includes('fictional characters') && puzzle.includes('not an app level'));
@@ -84,7 +75,8 @@ assert.deepEqual(selectHomePicks(guides).map(guide => guide.slug), homePicks);
 const home = read('index.html').match(/<section class="block" id="guides">([\s\S]*?)<\/section>/)[1];
 assert.equal((home.match(/class="guide-card"/g) || []).length, 3);
 for (const slug of homePicks) assert(home.includes(`href="/guides/${slug}/"`));
-for (const [topic, app] of Object.entries(apps)) {
+// Only the two flagship apps carry guide picks; the other app pages stand alone.
+for (const [topic, app] of Object.entries(apps).filter(([topic]) => ['math', 'savings'].includes(topic))) {
   const picks = selectProductPicks(guides, topic);
   assert.deepEqual(picks.map(guide => guide.slug), productPicks[topic]);
   for (const file of [`${app.slug}/index.html`, `tools/${app.tool}/index.html`]) {
@@ -98,13 +90,12 @@ for (const [topic, app] of Object.entries(apps)) {
 assert.equal(selectReaderJourneys(guides).length, 3);
 assert.throws(() => selectHomePicks(guides.filter(guide => guide.slug !== homePicks[0])), /Missing/);
 assert.throws(() => selectProductPicks(guides, 'development'), /Unknown product/);
-assert.throws(() => selectProductPicks([...guides, guides[0]], 'nutrition'), /duplicate/);
+assert.throws(() => selectProductPicks(guides, 'nutrition'), /Unknown product/);
+assert.throws(() => selectProductPicks([...guides, guides[0]], 'math'), /duplicate/);
 assert.throws(() => selectProductPicks(guides.map(guide => guide.slug === productPicks.math[0] ? { ...guide, topic: 'habits' } : guide), 'math'), /Wrong topic/);
 assert.throws(() => formatFor({ slug: 'test', editorialFormat: 'testimonial' }), /Unknown editorial format/);
 for (const [slug, published, modified] of [
-  ['monthly-habit-tracker', '2026-09-22', '2026-10-05'],
   ['math-puzzle-strategies', '2026-09-22', '2026-11-09'],
-  ['mobile-app-mvp-checklist', '2026-10-09', undefined],
 ]) {
   const guide = guides.find(item => item.slug === slug);
   assert.equal(guide.published, published);
@@ -113,4 +104,4 @@ for (const [slug, published, modified] of [
 const js = read('assets/guide-discovery.js');
 assert(!/fetch\(|XMLHttpRequest|localStorage|sessionStorage|location\.|history\.|innerHTML|sendBeacon/.test(js));
 assert(js.includes("normalize('NFKD')"));
-console.log('PASS: three distinct editorial formats, uniquely solved café mystery, real product/service boundaries, curated journeys/picks, static library and local-only filtering.');
+console.log('PASS: editorial formats, uniquely solved café mystery, flagship app boundaries, curated journeys/picks, static library and local-only filtering.');

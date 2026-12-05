@@ -11,7 +11,7 @@ const base = (process.env.MOOCSOFT_TEST_URL || 'http://127.0.0.1:4213').replace(
 const origin = new URL(base).origin;
 const qaDir = process.env.MOOCSOFT_QA_DIR ? resolve(process.env.MOOCSOFT_QA_DIR) : null;
 const load = name => import(pathToFileURL(resolve(root, 'content', name)).href);
-const articleRoute = '/guides/mobile-app-large-text-testing/';
+const searchRoute = '/guides/cafe-logic-grid-puzzle-with-answers/';
 const normal = value => value.replace(/\s+/g, ' ').trim();
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const canonicalStore = href => {
@@ -40,22 +40,20 @@ async function focus(page, locator) {
 }
 
 (async () => {
-  const [{ guides }, { apps, site }, { editorialPhotos }, { englishVisualTopics, germanVisualTopics }, { germanGuides }, { largeTextCases }] = await Promise.all([
-    load('index.mjs'), load('apps.mjs'), load('editorial-media.mjs'), load('page-visuals.mjs'), load('de-index.mjs'), load('development-large-text.mjs'),
+  const [{ guides }, { apps, site }, { englishVisualTopics, germanVisualTopics }, { germanGuides }] = await Promise.all([
+    load('index.mjs'), load('apps.mjs'), load('page-visuals.mjs'), load('de-index.mjs'),
   ]);
-  const guide = guides.find(item => '/guides/' + item.slug + '/' === articleRoute);
-  assert(guide && guide.topic === 'development' && guide.published === '2026-10-22');
-  assert.equal(largeTextCases.length, 6);
-  assert.equal(englishVisualTopics.length, 7);
+  assert(guides.some(item => '/guides/' + item.slug + '/' === searchRoute));
+  assert.equal(englishVisualTopics.length, 2);
   const germanTopics = germanVisualTopics(germanGuides);
-  assert.equal(germanTopics.length, 3);
+  assert.equal(germanTopics.length, 1);
   if (qaDir) {
     const distance = relative(root, qaDir);
     assert(distance && (distance.startsWith('..') || isAbsolute(distance)), 'QA images stay outside the public site');
     mkdirSync(qaDir, { recursive: true });
   }
 
-  const routes = [articleRoute, ...englishVisualTopics.map(item => item.href), '/guides/', '/de/guides/', '/hire-flutter-developer/', '/math-riddles/'];
+  const routes = [...englishVisualTopics.map(item => item.href), '/guides/', '/de/guides/', '/hire-flutter-developer/', '/math-riddles/'];
   const failures = [], localTargets = new Map();
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   let visits = 0;
@@ -111,7 +109,7 @@ async function focus(page, locator) {
   async function visuals(page, route, fallback = false) {
     const images = page.locator('img[data-page-visual="photo"], .guide-article > .guide-visual img, .product-puzzle-visual img');
     const topic = englishVisualTopics.find(item => item.href === route);
-    const expected = route === '/guides/' ? 7 : route === '/de/guides/' ? 3 : route === '/hire-flutter-developer/' ? 0 : 1;
+    const expected = route === '/guides/' ? englishVisualTopics.length : route === '/de/guides/' ? germanTopics.length : route === '/hire-flutter-developer/' ? 0 : 1;
     assert.equal(await images.count(), expected, 'Expected relevant visual count: ' + route);
     for (const image of await images.all()) {
       assert.equal(await image.getAttribute('width'), '1200');
@@ -172,26 +170,6 @@ async function focus(page, locator) {
         const topic = englishVisualTopics.find(item => item.href === route)?.topic;
         await storeTargets(page, route === '/math-riddles/' ? apps.math : apps[topic] || null);
         await visuals(page, route);
-        if (route === articleRoute) {
-          assert.equal(await page.title(), guide.title + ' | Moocsoft');
-          assert.equal(await page.locator('.large-text-journey ol > li').count(), 4);
-          assert.match(await page.locator('.large-text-journey figcaption').innerText(), /not an app screen.*completed test/i);
-          assert.equal(await page.locator('.guide-article .guide-table tbody tr').count(), 6);
-          for (const cell of await page.locator('.guide-article .guide-table tbody tr td:last-child').all()) assert.equal((await cell.innerText()).trim(), 'Untested');
-          const table = page.locator('.guide-article .guide-table');
-          assert.equal(await table.getAttribute('tabindex'), '0');
-          await focus(page, table);
-          if (await table.evaluate(node => node.scrollWidth > node.clientWidth)) {
-            await page.keyboard.press('ArrowRight');
-            await eventually(() => table.evaluate(node => node.scrollLeft > 0), 'Six-case matrix scrolls from keyboard');
-          }
-          assert.equal(await page.locator('.guide-article > figure.guide-visual img').getAttribute('src'), editorialPhotos.development.src);
-          assert.match(await page.locator('.guide-article > figure.guide-visual figcaption').innerText(), /AI.generated/i);
-          assert.equal(await page.locator('.guide-app-preview, .guide-download .install-link').count(), 0);
-          assert.equal(await page.locator('.guide-download a[href="/hire-flutter-developer/"]').count(), 1, 'One honest service CTA block');
-          assert.equal(await page.locator('.guide-article form, .guide-article input').count(), 0);
-          assert.match(await page.locator('.guide-editor-note[aria-label="Copyable large-text test note"]').innerText(), /Evidence:\s*None collected/);
-        }
         if (route === '/guides/') {
           await navigation(page, englishVisualTopics);
           const cards = page.locator('#guide-library a.guide-card[data-guide-topic]');
@@ -199,10 +177,10 @@ async function focus(page, locator) {
           const form = page.locator('form[data-guide-filter]');
           if (javaScriptEnabled) {
             assert(await form.isVisible());
-            await form.locator('input[name="q"]').fill('Large Text in Mobile Apps');
+            await form.locator('input[name="q"]').fill('CAFE logic');
             assert.equal(await cards.filter({ visible: true }).count(), 1);
-            assert.equal(await cards.filter({ visible: true }).first().getAttribute('href'), articleRoute);
-            assert.equal(await page.locator('.page-topic-card:visible').count(), 7, 'Filtering does not hide the independent topic navigator');
+            assert.equal(await cards.filter({ visible: true }).first().getAttribute('href'), searchRoute);
+            assert.equal(await page.locator('.page-topic-card:visible').count(), 2, 'Filtering does not hide the independent topic navigator');
             await form.locator('button[type="reset"]').click();
             assert.equal(await cards.filter({ visible: true }).count(), guides.length);
           } else {
@@ -234,8 +212,8 @@ async function focus(page, locator) {
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Expanded/native controls do not cause page overflow');
         if (javaScriptEnabled) assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
-        if (qaDir && javaScriptEnabled && [articleRoute, '/guides/', '/guides/development/', '/hire-flutter-developer/', '/math-riddles/'].includes(route)) {
-          const selector = route === articleRoute ? '.large-text-journey' : route === '/guides/' ? '.page-visual-topics' : route === '/hire-flutter-developer/' ? '.service-process' : route === '/math-riddles/' ? '.product-puzzle-visual' : '.page-topic-photo';
+        if (qaDir && javaScriptEnabled && ['/guides/', '/hire-flutter-developer/', '/math-riddles/'].includes(route)) {
+          const selector = route === '/guides/' ? '.page-visual-topics' : route === '/hire-flutter-developer/' ? '.service-process' : route === '/math-riddles/' ? '.product-puzzle-visual' : '.page-topic-photo';
           // A component crop can auto-scroll under the sticky header. Hide only
           // that overlay during capture; normal layout/navigation is tested above.
           await page.locator(selector).screenshot({ path: resolve(qaDir, 'oct22-' + route.split('/').filter(Boolean).join('-') + '-' + width + '.png'), animations: 'disabled', style: '.site-header { visibility: hidden !important; }' });
@@ -263,6 +241,6 @@ async function focus(page, locator) {
     }
     await links.close();
     assert.deepEqual(failures, []);
-    console.log('PASS: ' + visits + ' mobile/desktop JS/no-JS visits; large-text guide matrix and journey, seven hubs, EN/DE visual navigators, preserved store/service actions, native math answer, responsive/fallback images and all ' + localTargets.size + ' local targets.');
+    console.log('PASS: ' + visits + ' mobile/desktop JS/no-JS visits; two hubs, EN/DE visual navigators, preserved store/service actions, native math answer, responsive/fallback images and all ' + localTargets.size + ' local targets.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

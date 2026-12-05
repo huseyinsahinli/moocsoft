@@ -4,8 +4,6 @@ import { site, escape as e } from './apps.mjs';
 // curated subset, not a full translation of the English guide catalogue.
 export const languagePairs = [
   { en: '/guides/7-day-no-spend-challenge/', de: '/de/guides/7-tage-no-spend-challenge/' },
-  { en: '/guides/habit-tracker-for-shift-work/', de: '/de/guides/habit-tracker-schichtarbeit/' },
-  { en: '/guides/mobile-app-handover-checklist/', de: '/de/guides/mobile-app-uebergabe-checkliste/' },
   { en: '/savings-goal-tracker/', de: '/de/frugal/' },
   { en: '/habit-tracker/', de: '/de/habit-tracker/' },
 ];

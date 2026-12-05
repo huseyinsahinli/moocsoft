@@ -128,7 +128,7 @@ for (const field of briefFields) {
   assert(html.includes(`for="brief-${field.key}"`));
   if (field.max) assert(html.includes(`maxlength="${field.max}"`));
 }
-for (const href of ['/hire-flutter-developer/', '/contact/', '/guides/mobile-app-mvp-checklist/', '/guides/mobile-app-handover-checklist/', '/guides/offline-first-flutter-app-local-storage-cloud-sync/']) assert(html.includes(`href="${href}"`));
+for (const href of ['/hire-flutter-developer/', '/contact/', '/#work']) assert(html.includes(`href="${href}"`));
 const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
 assert.deepEqual(graph.map(node => node['@type']), ['WebPage', 'BreadcrumbList']);
 assert.equal(graph[0].url, 'https://moocsoft.net/tools/app-brief-builder/');

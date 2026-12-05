@@ -23,46 +23,22 @@ export const homePicks = Object.freeze([
 ]);
 
 export const productPicks = Object.freeze({
-  nutrition: Object.freeze([
-    'calories-per-serving-vs-per-container',
-    'ai-calorie-scanner-accuracy',
-    'track-calories-homemade-meals',
+  math: Object.freeze([
+    'cafe-logic-grid-puzzle-with-answers',
+    'missing-number-puzzles-with-answers',
+    'play-math-games-with-friends',
   ]),
   savings: Object.freeze([
     '7-day-no-spend-challenge',
     'calculate-savings-goal-contributions',
     'track-multiple-savings-goals',
   ]),
-  quitting: Object.freeze([
-    'smoking-trigger-journal-template',
-    'quit-smoking-cravings-plan',
-    'smoking-slip-reset-and-restart',
-  ]),
-  training: Object.freeze([
-    'log-warm-up-and-working-sets',
-    'how-to-log-gym-workouts',
-    'workout-planner-vs-workout-log',
-  ]),
-  habits: Object.freeze([
-    'backup-habit-tracker-before-changing-phones',
-    'how-to-start-habit-tracking',
-    'habit-tracker-for-shift-work',
-  ]),
-  math: Object.freeze([
-    'cafe-logic-grid-puzzle-with-answers',
-    'missing-number-puzzles-with-answers',
-    'play-math-games-with-friends',
-  ]),
 });
 
 // Tool readers need help with the calculation or task they just performed.
 export const toolPicks = Object.freeze({
-  nutrition: Object.freeze(['calories-vs-macros', 'calories-per-serving-vs-per-container', 'dry-to-cooked-rice-weight']),
-  savings: Object.freeze(['52-week-savings-challenge', 'reverse-52-week-savings-challenge', 'weekly-to-monthly-savings']),
-  quitting: Object.freeze(['quit-smoking-calculator-guide', 'calculate-cigarette-cost-and-savings', 'quit-smoking-milestones-to-track']),
-  training: Object.freeze(['workout-volume-explained', 'dumbbell-workout-volume', 'log-warm-up-and-working-sets']),
-  habits: Object.freeze(['habit-streak-vs-completion-rate', 'monthly-habit-tracker', 'restart-habit-after-missing-days']),
   math: Object.freeze(['order-of-operations-puzzles', 'how-to-solve-number-pattern-puzzles', 'mental-multiplication-tricks']),
+  savings: Object.freeze(['52-week-savings-challenge', 'reverse-52-week-savings-challenge', 'weekly-to-monthly-savings']),
 });
 
 export function selectToolPicks(guides, topic) {
@@ -82,17 +58,17 @@ export const readerJourneys = Object.freeze([
       { href: '/tools/math-puzzle-challenge/', label: 'Choose one of three free puzzle rounds' },
       { href: '/math-riddles/', label: 'Explore Math Riddles' },
     ]),
-  journey('keep-your-routine', 'Keep your routine when life changes',
-    'Before changing phones, check how your habit records are backed up. Then make your next habit easy to track.', [
-      { href: '/guides/backup-habit-tracker-before-changing-phones/', label: 'Check your habit-tracker backup' },
-      { href: '/guides/how-to-start-habit-tracking/', label: 'Define one habit and a clear done rule' },
-      { href: '/habit-tracker/', label: 'Explore Habit Tracker Daily' },
+  journey('start-saving', 'Start saving toward one goal',
+    'Pick a weekly challenge, work out the deposit your goal needs, then track the real money in Frugal.', [
+      { href: '/guides/52-week-savings-challenge/', label: 'Choose a 52-week savings challenge' },
+      { href: '/tools/savings-goal-calculator/', label: 'Work out your weekly or monthly deposit' },
+      { href: '/savings-goal-tracker/', label: 'Explore Frugal' },
     ]),
-  journey('plan-your-product', 'Decide what your business needs',
-    'Compare a website with a mobile app before choosing features or starting a development conversation.', [
-      { href: '/guides/website-vs-mobile-app-small-business/', label: 'Compare a website and a mobile app' },
-      { href: '/tools/app-brief-builder/', label: 'Prepare a focused app project brief' },
-      { href: '/hire-flutter-developer/', label: 'Explore Flutter development services' },
+  journey('challenge-a-friend', 'Turn a puzzle into a friendly match',
+    'Try a make-24 puzzle on your own, plan a fair game with a friend, then play a live 1v1 round.', [
+      { href: '/guides/four-fours-make-24-puzzle/', label: 'Make 24 from four 4s' },
+      { href: '/guides/play-math-games-with-friends/', label: 'Set up a fair math game with friends' },
+      { href: '/math-riddles/', label: 'Play live 1v1 in Math Riddles' },
     ]),
 ]);
 
@@ -132,8 +108,7 @@ export function selectReaderJourneys(guides) {
   const map = guideMap(guides);
   const knownResources = new Set([
     '/tools/math-puzzle-challenge/', '/math-riddles/',
-    '/habit-tracker/', '/hire-flutter-developer/',
-    '/tools/app-brief-builder/',
+    '/tools/savings-goal-calculator/', '/savings-goal-tracker/',
   ]);
   const journeyIds = new Set();
   for (const item of readerJourneys) {

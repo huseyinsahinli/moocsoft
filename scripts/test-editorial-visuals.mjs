@@ -16,11 +16,12 @@ const read = path => readFileSync(resolve(root, '.' + path));
 const text = path => read(path).toString('utf8');
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
 const sitemap = text('/sitemap.xml');
-const topics = ['nutrition', 'savings', 'quitting', 'training', 'habits', 'math', 'development'];
+const topics = ['math', 'savings'];
 assert.deepEqual(Object.keys(editorialPhotos).sort(), topics.sort());
 assert.deepEqual(Object.keys(editorialPhotosDe).sort(), topics.sort());
-assert.equal(Object.keys(guideMedia).length, 7, 'Legacy diagrams are preserved');
-assert.equal(Object.keys(guideCharts).length, 12);
+const diagramCount = Object.keys(guideMedia).length, chartCount = Object.keys(guideCharts).length;
+assert.equal(diagramCount, 3, 'Legacy diagrams are preserved');
+assert.equal(chartCount, 6);
 for (const slug of Object.keys(guideCharts)) {
   assert(guides.some(guide => guide.slug === slug), 'No stale chart: ' + slug);
   assert(!guideMedia[slug], 'Do not override an existing diagram');
@@ -121,6 +122,6 @@ const checkGuide = (guide, locale, visual) => {
 for (const guide of guides) checkGuide(guide, 'en', guideMedia[guide.slug] || guideCharts[guide.slug] || resolutionPhotos[guide.slug]?.[0] || editorialPhotos[guide.topic]);
 for (const guide of germanGuides) checkGuide(guide, 'de', editorialPhotosDe[guide.topic]);
 assert(!text('/guides/count-rectangles-in-a-grid/index.html').includes('rectangle-grid-title'), 'Replace the older duplicate inline grid with the new explanatory boundary diagram');
-assert.equal(photoGuides, guides.length - 7 - 12);
-assert.equal(chartGuides, 12);
-console.log(`PASS: all ${guides.length} English + ${germanGuides.length} German guides have visible descriptive media; ${photoGuides} English topic photos, 12 new charts, 7 preserved diagrams; metadata, dates, placement, asset dimensions and ${(totalBytes/1_000_000).toFixed(2)} MB total new image payload.`);
+assert.equal(photoGuides, guides.length - diagramCount - chartCount);
+assert.equal(chartGuides, chartCount);
+console.log(`PASS: all ${guides.length} English + ${germanGuides.length} German guides have visible descriptive media; ${photoGuides} English topic photos, ${chartCount} charts, ${diagramCount} preserved diagrams; metadata, dates, placement, asset dimensions and ${(totalBytes/1_000_000).toFixed(2)} MB total new image payload.`);

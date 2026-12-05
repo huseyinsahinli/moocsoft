@@ -1,6 +1,3 @@
-import { coverPath } from '../content/gta-art.mjs';
-import { playerGuides, renderPlayerGuide } from '../content/gta-player-library.mjs';
-import { languagePage, languagePath } from '../content/gta6-languages.mjs';
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname, relative, sep } from 'node:path';
@@ -19,11 +16,10 @@ import { createRelatedGuideSelector } from '../content/related-guides.mjs';
 import { languageAlternates, languageSwitcher } from '../content/localization.mjs';
 import { buildLocalizedGuides } from './build-localized-guides.mjs';
 import { formatFor, editorialFormats, selectHomePicks, selectReaderJourneys } from '../content/discovery.mjs';
-import { gtaPage, gtaPath, gtaDate } from '../content/gta6-controls.mjs';
 import { editorialPolicy } from '../content/editorial-policy.mjs';
 import { readerTools } from '../content/reader-calculators.mjs';
 import { browserTools } from '../content/tools.mjs';
-import { etsyHomeSection, latestEtsyPostDate, writeEtsyBlog } from '../content/etsy-blog.mjs';
+import { blogHomeSection, latestBlogPostDate, writeBlog } from '../content/frugal-blog.mjs';
 import './build-math-challenge.mjs';
 import './build-savings-goal-tool.mjs';
 import './build-app-brief-tool.mjs';
@@ -136,9 +132,6 @@ const visualFigure = visual => {
   const chart = visual.kind === 'chart';
   return `<figure class="guide-visual">${chart ? `<a class="guide-visual-enlarge" href="${visual.src}" target="_blank" rel="noopener" aria-label="Open full-size explanatory chart">${picture}</a>` : picture}<figcaption>${e(visual.caption)}</figcaption></figure>${chart ? `<p class="guide-visual-open"><a href="${visual.src}" target="_blank" rel="noopener">Open full-size chart ↗</a></p>` : ''}`;
 };
-for (const guide of playerGuides) write(guide.path, renderPlayerGuide(guide), guide.modified || guide.published || '2026-11-18', [site + coverPath(guide.path)]);
-write(languagePath, languagePage(), '2026-11-18', [site + coverPath(languagePath)]);
-write(gtaPath, gtaPage(), gtaDate, [site + coverPath(gtaPath)]);
 write('/editorial-policy/', editorialPolicy(), '2026-11-21');
 
 for (const guide of guides) {
@@ -207,33 +200,29 @@ ${footer()}
 </html>`, [latest(selected), pageVisualUpdated].sort().at(-1), [site+visual.src]);
 }
 
-const hubTitle = 'Stories, Puzzles and Practical App Guides';
-const hubDescription = 'Find a useful answer: solve an original puzzle, read an illustrative story, compare app ideas or use a practical worksheet for your everyday routine.';
+const hubTitle = 'Math Puzzles and Savings Guides With Worked Answers';
+const hubDescription = 'Solve original math puzzles with hints and worked answers, or plan a savings goal with challenges, calculators and real examples. From the makers of Math Riddles and Frugal.';
 write('/guides/', `${head(hubTitle,hubDescription,'/guides/',[{'@type':'CollectionPage',name:hubTitle,description:hubDescription,inLanguage:'en',url:site+'/guides/',image:englishVisualTopics.map(item=>site+item.visual.src),mainEntity:items(guides)},breadcrumbs([['Home','/'],['Guides','/guides/']])], undefined, ['guide-discovery'], undefined, {stylesheets:['page-visuals']})}
 <main id="main-content" class="guide-shell">
   ${crumbHtml([['Home','/'],['Guides',null]])}
   <div class="guide-hero-actions"><a href="/de/guides/" lang="de" hreflang="de">Deutsche Leitfäden →</a></div>
-  <div class="guide-hero"><span class="guide-kicker">${guides.length} guides · ${toolCount} free tools · Different ways to begin</span><h1>Stories, puzzles<br>and useful answers.</h1><p>Try a mystery, follow a fictional everyday story or compare a real product decision. Choose a question you want to answer—not a reading list you need to finish.</p><div class="guide-hero-actions"><a href="#guide-library">Find a guide ↓</a><a href="/tools/">Try a free browser tool →</a><a href="/blog/">Read the Moocsoft Paper blog →</a></div></div>
-  <aside class="guide-related"><h2>GTA 6 player guides</h2><p>Choose the task you need help with.</p><ul><li><a href="/gta-6-controls/">PS5 controls for driving, weapons and the map</a></li><li><a href="/gta-6-ps5-languages/">PS5 voice and text languages</a></li>${playerGuides.map(guide => `<li><a href="${guide.path}">${e(guide.title)}</a></li>`).join('')}</ul></aside>
+  <div class="guide-hero"><span class="guide-kicker">${guides.length} guides · ${toolCount} free tools · Different ways to begin</span><h1>Math puzzles<br>and savings plans.</h1><p>Crack a puzzle with a worked answer, or plan a savings goal from a real example. Every guide ends with a next step in Math Riddles or Frugal.</p><div class="guide-hero-actions"><a href="#guide-library">Find a guide ↓</a><a href="/tools/">Try a free browser tool →</a><a href="/blog/">Read the savings stories →</a></div></div>
   ${visualTopicNavigation(englishVisualTopics)}
   <section class="guide-related" aria-labelledby="start-here"><span class="guide-kicker">Start with one task</span><h2 id="start-here">Three paths into the library</h2><div class="reader-journeys">${selectReaderJourneys(guides).map(journey => `<article class="reader-journey"><h3>${e(journey.title)}</h3><p>${e(journey.description)}</p><ol>${journey.steps.map(step => `<li><a href="${e(step.href)}">${e(step.label)}</a></li>`).join('')}</ol></article>`).join('')}</div></section>
-  <section id="guide-library" data-guide-library aria-labelledby="library-title"><h2 id="library-title">Find your next useful read</h2><p>Search stays in your browser. Without JavaScript, every guide is still listed by topic below.</p><form data-guide-filter hidden role="search" aria-label="Find a Moocsoft guide"><label>Search the library<input name="q" type="search" autocomplete="off" placeholder="Try backup, café, meal or Flutter"></label><label>Topic<select name="topic"><option value="">All topics</option>${Object.entries(guideTopics).map(([key,config]) => `<option value="${key}">${e(config.category)}</option>`).join('')}</select></label><label>Format<select name="format"><option value="">All formats</option>${Object.values(editorialFormats).map(format => `<option value="${format.key}">${e(format.label)}</option>`).join('')}</select></label><button type="reset">Clear filters</button></form><p data-guide-result-count role="status" aria-live="polite">All ${guides.length} guides are listed below.</p><p data-guide-no-results hidden>No matching guide yet. Try fewer words, another topic or clear the filters. You can also <a href="/tools/">browse the free tools</a>.</p><div class="guide-topic-links" aria-label="Browse guide topics">${Object.entries(guideTopics).map(([key,config]) => `<a href="/guides/${key}/">${e(config.category)} →</a>`).join('')}</div>
+  <section id="guide-library" data-guide-library aria-labelledby="library-title"><h2 id="library-title">Find your next useful read</h2><p>Search stays in your browser. Without JavaScript, every guide is still listed by topic below.</p><form data-guide-filter hidden role="search" aria-label="Find a Moocsoft guide"><label>Search the library<input name="q" type="search" autocomplete="off" placeholder="Try café, prime, 52-week or envelope"></label><label>Topic<select name="topic"><option value="">All topics</option>${Object.entries(guideTopics).map(([key,config]) => `<option value="${key}">${e(config.category)}</option>`).join('')}</select></label><label>Format<select name="format"><option value="">All formats</option>${Object.values(editorialFormats).map(format => `<option value="${format.key}">${e(format.label)}</option>`).join('')}</select></label><button type="reset">Clear filters</button></form><p data-guide-result-count role="status" aria-live="polite">All ${guides.length} guides are listed below.</p><p data-guide-no-results hidden>No matching guide yet. Try fewer words, another topic or clear the filters. You can also <a href="/tools/">browse the free tools</a>.</p><div class="guide-topic-links" aria-label="Browse guide topics">${Object.entries(guideTopics).map(([key,config]) => `<a href="/guides/${key}/">${e(config.category)} →</a>`).join('')}</div>
   ${Object.entries(guideTopics).map(([topic,config]) => { const app = apps[topic]; return `<section class="guide-related" id="${topic}" data-guide-topic="${topic}" style="--guide-accent:${config.color}"><span class="guide-kicker">${e(config.name)}</span><h2>${e(config.heading)}</h2><p>${e(config.intro)}</p><div class="guide-hero-actions"><a href="/guides/${topic}/">Browse ${e(config.category.toLowerCase())} →</a>${app?.tool ? `<a href="/tools/${app.tool}/">${e(app.toolName)} →</a>` : topicAction(config, app)}</div><div class="guide-card-grid">${guides.filter(g => g.topic === topic).map(guide => card(guide, { filterable: true })).join('')}</div></section>`; }).join('\n')}</section>
   <section class="guide-related" aria-label="Choose an app directly"><h2>Prefer to choose an app directly?</h2>${choices()}${storeDirectory()}</section>
 </main>
 ${footer()}
 </body>
-</html>`, [latest(guides), pageVisualUpdated, latestEtsyPostDate].sort().at(-1), englishVisualTopics.map(item=>site+item.visual.src));
+</html>`, [latest(guides), pageVisualUpdated, latestBlogPostDate].sort().at(-1), englishVisualTopics.map(item=>site+item.visual.src));
 
-writeEtsyBlog(write);
+writeBlog(write);
 
 // Keep hand-built marketing pages connected to the same brand and guide catalogue.
+// Only the two flagship apps have guide topics; the other app pages stand alone.
 const resourcePages = new Map([
-  [resolve(root, 'nutrilens/index.html'), ['nutrition', true]],
   [resolve(root, 'savings-goal-tracker/index.html'), ['savings', true]],
-  [resolve(root, 'quitbit/index.html'), ['quitting', true]],
-  [resolve(root, 'did-you-lift/index.html'), ['training', false]],
-  [resolve(root, 'habit-tracker/index.html'), ['habits', true]],
   [resolve(root, 'math-riddles/index.html'), ['math', false]],
   ...Object.entries(apps).filter(([, app]) => app.tool).map(([topic, app]) => [resolve(root, `tools/${app.tool}/index.html`), [topic, true]]),
 ]);
@@ -245,7 +234,7 @@ const productPages = new Map([
   [resolve(root, 'habit-tracker/index.html'), 'habits'],
   [resolve(root, 'math-riddles/index.html'), 'math'],
 ]);
-const resultPages = new Map(['nutrition', 'savings', 'training', 'habits'].map(topic => [resolve(root, `tools/${apps[topic].tool}/index.html`), topic]));
+const resultPages = new Map(['savings'].map(topic => [resolve(root, `tools/${apps[topic].tool}/index.html`), topic]));
 const appStoreId = app => app.apple?.match(/\/id(\d+)/)?.[1];
 const playPackage = app => app.google ? new URL(app.google).searchParams.get('id') : null;
 function productSchema(app) {
@@ -341,17 +330,13 @@ function syncMarketing(directory) {
         html = html.replace('Free to download · Optional in-app purchases · iPhone and iPad', 'Free to download · Optional in-app purchases · iPhone, iPad and Android');
         const playButton = `<a class="store-btn secondary" href="${e(app.google)}" target="_blank" rel="noopener">Get it on Google Play</a>`;
         html = html.replace('</svg>Download on the App Store</a></div><p class="platform-note">', `</svg>Download on the App Store</a>${playButton}</div><p class="platform-note">`);
-        html = html.replace('target="_blank" rel="noopener">Get Habit Tracker free</a><a class="store-btn secondary" href="/tools/habit-streak-calendar/">', `target="_blank" rel="noopener">Get Habit Tracker for iOS</a>${playButton}<a class="store-btn secondary" href="/tools/habit-streak-calendar/">`);
       }
     }
     if (file === resolve(root, 'index.html')) {
-      html = html.replace(/<!-- Etsy storefront -->[\s\S]*?<!-- End Etsy storefront -->/, () =>
-        `<!-- Etsy storefront -->
-    ${etsyHomeSection()}
-    <!-- End Etsy storefront -->`);
-      // Math puzzles and savings lead the homepage; the other topics keep their catalogue order.
-      const homeTopicOrder = Object.entries(guideTopics).sort(([a], [b]) => ['math', 'savings'].includes(b) - ['math', 'savings'].includes(a) || (a === 'math' ? -1 : b === 'math' ? 1 : 0));
-      const topicLinks = `<div class="guide-topic-links">${homeTopicOrder.map(([topic, config]) => `<a href="/guides/${topic}/">${e(config.category)} →</a>`).join('')}<a href="/gta-6-controls/">GTA 6 player guides →</a></div>`;
+      html = html.replace(/<!-- Blog stories -->[\s\S]*?<!-- End blog stories -->/, () => `<!-- Blog stories -->
+    ${blogHomeSection()}
+    <!-- End blog stories -->`);
+      const topicLinks = `<div class="guide-topic-links">${Object.entries(guideTopics).map(([topic, config]) => `<a href="/guides/${topic}/">${e(config.category)} →</a>`).join('')}<a href="/tools/">Free tools →</a></div>`;
       // Scope discovery links to the guides section; other home sections may
       // sit between it and About (for example the freelance-service section).
       html = html.replace(/(<section\b(?=[^>]*\bid="guides")[^>]*>)([\s\S]*?)(<\/section>)/, (_, open, body, close) => open + body

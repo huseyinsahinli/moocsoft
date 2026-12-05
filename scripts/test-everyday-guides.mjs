@@ -5,16 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { guides } from '../content/index.mjs';
 import { site, sources } from '../content/apps.mjs';
 import { createRelatedGuideSelector } from '../content/related-guides.mjs';
-import { substitutionRecord } from '../content/training-substitution-story.mjs';
 import { annualBillsExample } from '../content/savings-annual-bills.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(resolve(root, file), 'utf8');
 const selectRelated = createRelatedGuideSelector(guides);
 const cases = [
-  ['log-exercise-substitution-busy-gym', 'training', 'how-to-log-gym-workouts'],
   ['annual-bills-sinking-fund', 'savings', 'sinking-funds-vs-emergency-fund'],
-  ['mobile-app-bug-report-template', 'development', 'mobile-app-mvp-checklist'],
 ];
 for (const [slug, topic, incoming] of cases) {
   const guide = guides.find(item => item.slug === slug);
@@ -40,21 +37,8 @@ for (const [slug, topic, incoming] of cases) {
   assert(read(`guides/${topic}/index.html`).includes(`href="/guides/${slug}/"`));
   assert(read('guides/index.html').includes(`href="/guides/${slug}/"`));
   assert(read('sitemap.xml').includes(`<loc>${site}/guides/${slug}/</loc>`));
-  assert.equal(html.includes('class="app-install"'), topic !== 'development');
-  if (topic === 'development') {
-    assert(!html.includes('class="install-link') && !html.includes('SoftwareApplication'));
-    assert(html.includes('href="/hire-flutter-developer/"'));
-  }
+  assert(html.includes('class="app-install"'));
 }
-const story = read('guides/log-exercise-substitution-busy-gym/index.html');
-assert(story.includes('fictional teaching scene, not a customer story'));
-assert(story.includes('not an automatic substitution coach'));
-assert.equal(substitutionRecord.planned.loadKg, 30);
-assert.equal(substitutionRecord.completed.loadPerDumbbellKg, 12);
-assert.deepEqual(substitutionRecord.completed.repsPerSide, [8, 8, 7]);
-assert(story.includes('both sides matched in this example'));
-assert(story.includes('not a promise that an app automatically recognizes substitutions'));
-assert(story.includes('Lifetime Premium'));
 const savings = read('guides/annual-bills-sinking-fund/index.html');
 const review = Date.parse(annualBillsExample.reviewed);
 let allocated = 0;
@@ -77,10 +61,5 @@ assert.deepEqual(annualBillsExample.nextMembershipCycle.deposits, [
 assert(annualBillsExample.nextMembershipCycle.deposits.every(date => Date.parse(date) > Date.parse(annualBillsExample.bills[0].due) && Date.parse(date) < Date.parse(annualBillsExample.nextMembershipCycle.due)));
 assert.equal((annualBillsExample.nextMembershipCycle.targetCents - annualBillsExample.nextMembershipCycle.reservedCents) / 12, 2000);
 for (const phrase of ['not quotes for real products', 'does not hold or transfer funds', 'feature limits', 'require Premium', 'is not imported into the app', 'general education and record-keeping']) assert(savings.includes(phrase), phrase);
-const bug = read('guides/mobile-app-bug-report-template/index.html');
-for (const phrase of ['Copyable mobile app bug report template', 'fictional example for an invented reading-log app', 'not a bug in a Moocsoft product', 'Do not infer an installed version', 'Do not uninstall an app', 'not a measured failure rate', 'developer investigation step']) assert(bug.includes(phrase), phrase);
-assert(bug.includes('href="#step-2"'));
-assert.equal(guides.find(item => item.slug === 'how-to-log-gym-workouts').modified, '2026-10-02');
 assert.equal(guides.find(item => item.slug === 'sinking-funds-vs-emergency-fund').modified, undefined);
-assert.equal(guides.find(item => item.slug === 'mobile-app-mvp-checklist').published, '2026-10-09');
-console.log('PASS: three useful everyday/service guides, honest story and app boundaries, dates, metadata, contextual incoming links and sitemap.');
+console.log('PASS: annual-bills sinking fund guide arithmetic, app boundaries, dates, metadata, contextual incoming links and sitemap.');

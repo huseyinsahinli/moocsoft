@@ -47,7 +47,7 @@ const qaDir = process.env.MOOCSOFT_QA_DIR;
         await format.selectOption('puzzle');
         assert.equal(await shown(), 1);
         assert.equal(await page.locator('#guide-library [data-guide-topic]:not(a.guide-card):visible').count(), 1);
-        await topic.selectOption('nutrition');
+        await topic.selectOption('savings');
         assert.equal(await shown(), 0);
         assert(await page.locator('[data-guide-no-results]').isVisible());
         assert.match(await page.locator('[data-guide-result-count]').innerText(), /^0 of/);
@@ -72,7 +72,7 @@ const qaDir = process.env.MOOCSOFT_QA_DIR;
       for (const slug of slugs) {
         await visit(`/guides/${slug}/`);
         const guide = guides.find(guide => guide.slug === slug);
-        assert.equal(await page.locator('.site-header .install-link').count(), guide.topic === 'development' ? 0 : 2);
+        assert.equal(await page.locator('.site-header .install-link').count(), 2);
         const faq = page.locator('#questions details');
         await faq.first().locator('summary').click();
         assert.notEqual(await faq.first().getAttribute('open'), null);
@@ -101,6 +101,12 @@ const qaDir = process.env.MOOCSOFT_QA_DIR;
       for (const guide of selectHomePicks(guides)) assert.equal(await page.locator(`#guides a[href="/guides/${guide.slug}/"]`).count(), 1);
       for (const [topic, app] of Object.entries(apps)) {
         await visit(`/${app.slug}/`);
+        assert(await page.locator('.site-header .install-link').first().isVisible());
+        // Only the two flagship apps carry curated guide reading.
+        if (!['math', 'savings'].includes(topic)) {
+          assert.equal(await page.locator('.guide-inline-resources[style]').count(), 0);
+          continue;
+        }
         const reading = page.locator('.guide-inline-resources[style]');
         assert.equal(await reading.locator('.guide-card').count(), 3);
         for (const guide of selectProductPicks(guides, topic)) assert.equal(await reading.locator(`a[href="/guides/${guide.slug}/"]`).count(), 1);
@@ -109,6 +115,6 @@ const qaDir = process.env.MOOCSOFT_QA_DIR;
       await context.close();
     }
     assert.deepEqual(errors, []);
-    console.log('PASS: library search/topic/format/reset/no-match, no query requests or storage, full static no-JS library, three new formats, native puzzle hints/answer, homepage picks and six curated product journeys at mobile/desktop widths.');
+    console.log('PASS: library search/topic/format/reset/no-match, no query requests or storage, full static no-JS library, three new formats, native puzzle hints/answer, homepage picks, two curated product journeys and four standalone app pages at mobile/desktop widths.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

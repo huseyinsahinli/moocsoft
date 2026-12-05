@@ -7,7 +7,7 @@ try { sharp = require('sharp'); }
 catch { throw new Error('Make the development-only sharp package available using NODE_PATH.'); }
 const root = resolve(__dirname, '..');
 const output = resolve(root, 'assets/editorial');
-const topics = ['nutrition', 'savings', 'quitting', 'training', 'habits', 'math', 'development'];
+const topics = ['savings', 'math'];
 
 (async () => {
   mkdirSync(output, { recursive: true });

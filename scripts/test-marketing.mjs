@@ -236,7 +236,7 @@ for (const guide of guides) {
   } catch (error) { check(false, file, error.message); }
 }
 
-for (const topic of ['nutrition', 'savings', 'training', 'habits']) {
+for (const topic of ['savings']) {
   const app = apps[topic];
   const file = resolve(root, 'tools', app.tool, 'index.html');
   const html = pages.get(file) || '';

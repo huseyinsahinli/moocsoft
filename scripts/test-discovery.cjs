@@ -6,8 +6,6 @@ const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const base = (process.env.MOOCSOFT_TEST_URL || 'http://127.0.0.1:4194').replace(/\/$/, '');
 const qaDir = process.env.MOOCSOFT_QA_DIR;
-const macroPath = '/tools/calorie-macro-calculator/';
-const habitPath = '/tools/habit-streak-calendar/';
 const privateMarker = 'discovery-form-marker-724197';
 const number = text => Number(text.replace(/[^\d.-]/g, ''));
 const canonicalStore = value => {
@@ -132,104 +130,8 @@ const placements = new Set(['page', 'header', 'directory', 'calculator-result', 
           assert(last && last.x >= 0 && last.x + last.width <= width, 'Last mobile screenshot is fully reachable');
           if (qaDir) await page.screenshot({ path: resolve(qaDir, `dyl-gallery-last-${width}.png`) });
         }
-        for (const slug of ['how-to-log-gym-workouts', 'workout-planner-vs-workout-log']) {
-          await visit(`/guides/${slug}/`);
-          const preview = page.locator('.guide-app-preview.has-image');
-          assert.equal(await preview.count(), 1);
-          await preview.scrollIntoViewIfNeeded();
-          const image = preview.locator('figure img');
-          await image.evaluate(element => element.decode());
-          assert.equal(await image.getAttribute('src'), '/assets/apps/did-you-lift/app-store-set-log.jpg');
-          assert.equal(await image.evaluate(element => element.naturalWidth), 600);
-          assert.match(await preview.locator('figcaption').innerText(), /Last time.*requires Premium/);
-          await checkStoreScope(preview, apps.training, 'guide-preview');
-          await checkAttribution(`guides-${slug}`);
-          await screenshot(preview, slug);
-        }
-
-        await page.clock.setFixedTime(new Date('2026-10-02T12:00:00+03:00'));
-        await visit(habitPath);
-        const habitResult = page.locator('.panel-side .result-download');
-        assert.equal(await habitResult.count(), 1);
-        assert.equal(await page.locator('.result-list .result-download').count(), 0, 'Habit CTA is outside the numeric result list');
-        await checkStoreScope(habitResult, apps.habits, 'calculator-result');
-        await checkAttribution('tools-habit-streak-calendar');
-        const habitHrefs = (await storeLinks(habitResult)).map(link => link.href);
-        assert.equal(await page.locator('#total-completions').innerText(), '0');
-        await page.locator('#habit-name').fill(privateMarker);
-        await page.locator('#mark-today').click();
-        for (const id of ['current-streak', 'longest-streak', 'month-completions', 'total-completions']) assert.equal(await page.locator('#' + id).innerText(), '1');
-        assert.equal(await page.locator('#completion-rate').innerText(), '50%');
-        assert.equal(await page.locator('.calendar-day.today').getAttribute('aria-pressed'), 'true');
-        await page.locator('#mark-today').click();
-        assert.equal(await page.locator('#total-completions').innerText(), '1', 'Mark today is idempotent');
-        assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('moocsoft-habit-streak-v1'))), ['2026-10-02']);
-        assert.deepEqual((await storeLinks(habitResult)).map(link => link.href), habitHrefs, 'Habit name and completions do not change store URLs');
-        await checkAttribution('tools-habit-streak-calendar');
-        await page.reload();
-        assert.equal(await page.locator('#total-completions').innerText(), '1', 'Existing local persistence is preserved');
-        await screenshot(page.locator('.calculator-layout'), 'habit-result');
-
-        await visit(macroPath + '?age=724197&goal=724197');
-        await checkAttribution('tools-calorie-macro-calculator');
-        const macroHrefs = await page.locator('#result-content .install-link').evaluateAll(links => links.map(link => link.href));
-        const submit = () => page.locator('#macro-form button[type=submit]').click();
-        const staleHidden = async () => {
-          assert(await page.locator('#result-content').isHidden(), 'Old macro result is hidden');
-          assert(await page.locator('#result-content .result-download').isHidden(), 'Old result CTA is hidden');
-          assert(await page.locator('#result-empty').isVisible());
-        };
-        await staleHidden();
-        await submit();
-        for (const [id, expected] of [['calories', 2250], ['maintenance', 2250], ['protein', 112], ['carbs', 310], ['fat', 62], ['bmr', 1452]]) assert.equal(number(await page.locator('#' + id).innerText()), expected, `Default macro arithmetic: ${id}`);
-        for (const [selector, value, select] of [['#age', '31'], ['#height-cm', '175'], ['#weight-kg', '72.5'], ['#sex', 'male', true], ['#activity', '1.2', true], ['#goal', '-250', true]]) {
-          if (select) await page.locator(selector).selectOption(value); else await page.locator(selector).fill(value);
-          await staleHidden();
-          await submit();
-          assert(await page.locator('#result-content').isVisible(), 'Recalculation restores the result');
-        }
-        await page.locator('#us-button').click();
-        await staleHidden();
-        assert.equal(await page.locator('#us-button').getAttribute('aria-pressed'), 'true');
-        await submit();
-        assert(await page.locator('#result-content').isVisible());
-        await page.locator('#metric-button').click();
-        await staleHidden();
-        for (const [selector, value] of [['#age', ''], ['#age', '17'], ['#age', '101'], ['#age', '30.5'], ['#height-cm', ''], ['#height-cm', '119'], ['#height-cm', '231'], ['#weight-kg', ''], ['#weight-kg', '0'], ['#weight-kg', '301']]) {
-          await page.locator('#age').fill('30');
-          await page.locator('#height-cm').fill('170');
-          await page.locator('#weight-kg').fill('70');
-          await page.locator(selector).fill(value);
-          await submit();
-          await staleHidden();
-          assert((await page.locator('#form-error').innerText()).length > 0, `Invalid input rejected: ${selector}=${value}`);
-        }
-        await page.locator('#age').fill('30');
-        await page.locator('#sex').selectOption('female');
-        await page.locator('#activity').selectOption('1.55');
-        await page.locator('#goal').selectOption('0');
-        await page.locator('#us-button').click();
-        for (const [feet, inches, pounds] of [['5', '', '154'], ['', '0', '154'], ['5.5', '0', '154'], ['7', '11.9', '154'], ['5', '0', '']]) {
-          await page.locator('#height-ft').fill(feet);
-          await page.locator('#height-in').fill(inches);
-          await page.locator('#weight-lb').fill(pounds);
-          await submit();
-          await staleHidden();
-          assert((await page.locator('#form-error').innerText()).length > 0, `Invalid US values rejected: ${feet} ft, ${inches} in, ${pounds} lb`);
-        }
-        await page.locator('#height-ft').fill('5');
-        await page.locator('#height-in').fill('0');
-        await page.locator('#weight-lb').fill('154');
-        await submit();
-        assert(await page.locator('#result-content').isVisible(), 'Zero additional inches is valid');
-        assert.equal(number(await page.locator('#calories').innerText()), 2077);
-        assert.equal(number(await page.locator('#bmr').innerText()), 1340);
-        assert.equal(await page.locator('#form-error').innerText(), '');
-        assert.deepEqual(await page.locator('#result-content .install-link').evaluateAll(links => links.map(link => link.href)), macroHrefs, 'Body measurements and goals do not change store URLs');
-        await checkAttribution('tools-calorie-macro-calculator');
-        await screenshot(page.locator('.calculator-layout'), 'macro-us-zero-inches');
         assert.deepEqual(errors, [], 'No browser errors or failed local resources');
-        console.log(`PASS ${width}px: discovery directories, six product headers, math sticky CTA, DYL screenshots/previews, Habit check-in, macro arithmetic/validation and public-only attribution.`);
+        console.log(`PASS ${width}px: discovery directories, six product headers, math sticky CTA, DYL screenshots and public-only attribution.`);
       } catch (error) {
         if (qaDir) await page.screenshot({ path: resolve(qaDir, `discovery-failure-${width}.png`), fullPage: true }).catch(() => {});
         throw error;

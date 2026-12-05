@@ -12,7 +12,8 @@ const read = path => readFileSync(resolve(root, '.' + path, 'index.html'), 'utf8
 const graphs = html => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   .flatMap(match => { const data = JSON.parse(match[1]); return data['@graph'] || [data]; });
 
-for (const [topic, app] of Object.entries(apps)) {
+// Only apps with a browser tool have tool reading picks.
+for (const [topic, app] of Object.entries(apps).filter(([, app]) => app.tool)) {
   const picks = selectToolPicks(guides, topic);
   assert.equal(picks.length, 3);
   assert.equal(new Set(picks.map(g => g.slug)).size, 3);
@@ -54,7 +55,7 @@ for (const [path, heading] of [
 ]) assert(read(path).includes(`<h1>${heading}</h1>`));
 const service = read('/hire-flutter-developer/');
 assert(service.includes('not client projects or testimonials'));
-for (const path of ['/savings-goal-tracker/', '/did-you-lift/', '/nutrilens/', '/guides/compare-flutter-app-development-quotes/']) {
+for (const path of ['/savings-goal-tracker/', '/math-riddles/', '/did-you-lift/', '/nutrilens/', '/tools/app-brief-builder/']) {
   assert(service.includes(`href="${path}"`));
   assert(existsSync(resolve(root, '.' + path, 'index.html')));
 }

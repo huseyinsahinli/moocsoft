@@ -44,7 +44,6 @@ export const germanProducts = {
       ['Kalendereinträge ehrlich halten', '<p>Markiere die Handlung am Datum ihrer tatsächlichen Erledigung. Bei einer Nachtschicht können Dienstbeginn und Erledigung an unterschiedlichen Kalendertagen liegen. Ein vorab eingeplanter Pausentag ist kein versäumtes Vorhaben.</p>'],
       ['Fortschritt richtig lesen', '<p>Serien und Fortschrittsansichten beschreiben deine Aufzeichnung, nicht automatisch den Erfolg einer Routine. Prüfe bei einer Quote den Nenner: Vier erledigte Aktionen von fünf geplanten Gelegenheiten sind 80 %, nicht vier von sieben Tagen. Unser Schichtarbeits-Beispiel erklärt die Unterscheidung.</p>'],
       ['Lokale Aufzeichnungen und Premium', '<p>Die Gewohnheitsdaten liegen lokal auf deinem Gerät; die App benötigt dafür kein Konto und keinen Cloud-Abgleich. Auf iOS gehören unter anderem unbegrenzte Gewohnheiten, detaillierte Statistiken und Datei-Import/-Export zu Premium. Eine lokale Aufzeichnung ist keine Garantie, dass ohne eigene Sicherung verlorene Daten wiederhergestellt werden können.</p>'],
-      ['Wenn der Dienstplan regelmäßig wechselt', '<p>Lies den <a href="/de/guides/habit-tracker-schichtarbeit/">deutschen 7-Tage-Plan für Gewohnheiten bei Schichtarbeit</a>. Der beispielhafte Dienstplan ist eine manuelle Planungshilfe, kein automatischer Schichtimport und keine in die App integrierte Dienstplanfunktion.</p>'],
     ],
     faq: [
       ['Brauche ich ein Konto?', 'Die App benötigt kein Konto für deine Gewohnheitsaufzeichnungen. Diese Daten werden lokal auf deinem Gerät gespeichert.'],

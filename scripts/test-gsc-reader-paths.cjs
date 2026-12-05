@@ -6,7 +6,6 @@ const { resolve, relative, isAbsolute } = require('node:path');
 const base = (process.env.MOOCSOFT_TEST_URL || 'http://127.0.0.1:4206').replace(/\/$/, '');
 const siteRoot = resolve(__dirname, '..');
 const qa = process.env.MOOCSOFT_QA_DIR ? resolve(process.env.MOOCSOFT_QA_DIR) : null;
-const cigarettePath = '/guides/calculate-cigarette-cost-and-savings/';
 const classicPath = '/guides/52-week-savings-challenge/';
 const calculatorPath = '/tools/52-week-savings-calculator/';
 const worksheetPath = '/assets/worksheets/52-week-savings.html';
@@ -85,50 +84,6 @@ const money = text => Number(text.replace(/[^\d.-]/g, ''));
         if (javaScriptEnabled) assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
         assert(['', '?order=reverse'].includes(new URL(page.url()).search), 'No entered amounts in URLs');
       };
-
-      assert.equal((await page.goto(base + cigarettePath)).status(), 200);
-      assert.equal(await page.locator('h1').count(), 1);
-      assert.match(await page.title(), /^Cigarette Cost Calculator: How Much Smoking Costs a Year/);
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://moocsoft.net' + cigarettePath);
-      await fits();
-      await storeHeader('6747658536', null, 'guides-calculate-cigarette-cost-and-savings');
-      assert.equal(await page.locator('#cigarette-cost-calculator').count(), 1);
-      assert(await page.locator('#cigarette-cost-calculator').evaluate(node => {
-        const image = document.querySelector('.guide-visual');
-        return image && Boolean(node.compareDocumentPosition(image) & Node.DOCUMENT_POSITION_FOLLOWING);
-      }), 'The calculator appears before the optional original illustration');
-      assert.equal(await page.locator('.guide-hero-actions a[href="/tools/quit-smoking-savings-calculator/"]').count(), 0, 'The primary cost task is not competing with a quit-date hero link');
-      assert(await page.locator('.guide-article a[href="/tools/quit-smoking-savings-calculator/"]').count() > 0, 'Quit-date savings remains an explicit later task');
-      await jump('.guide-hero-actions', 'cigarette-cost-calculator');
-      if (javaScriptEnabled) {
-        const submit = () => page.locator('#cigarette-cost-form button[type="submit"]').click();
-        assert(await page.locator('#cigarette-cost-form').isVisible());
-        await submit();
-        for (const [id, expected] of [['day', 5], ['week', 35], ['month', 150], ['year', 1825]]) assert.equal(money(await page.locator('#cost-' + id).innerText()), expected);
-        await page.locator('#cost-pack-price').fill('9.99');
-        assert(await page.locator('#cigarette-cost-results').isHidden());
-        await page.locator('#cost-daily-use').fill('5');
-        await submit();
-        assert.equal(money(await page.locator('#cost-year').innerText()), 911.59, 'Year uses the unrounded daily amount');
-        await page.locator('#cost-pack-size').fill('0');
-        await submit();
-        assert(await page.locator('#cigarette-cost-results').isHidden());
-        assert((await page.locator('#cigarette-cost-error').innerText()).length > 0);
-        await page.locator('#cost-pack-size').fill('20');
-        await page.locator('#cost-daily-use').fill('0');
-        await submit();
-        assert.equal(money(await page.locator('#cost-year').innerText()), 0);
-        assert.match(await page.locator('[data-placement="cigarette-cost-result"]').getAttribute('href'), /id6747658536$/);
-      } else {
-        assert(await page.locator('#cigarette-cost-form').isHidden());
-        assert(await page.locator('#cigarette-cost-calculator noscript').isVisible());
-        assert.match(await page.locator('.guide-article').innerText(), /\$3,650/);
-      }
-      if (qa) {
-        await page.locator('#cigarette-cost-calculator').evaluate(node => scrollTo({ top: scrollY + node.getBoundingClientRect().top - document.querySelector('.site-header').getBoundingClientRect().height - 18, behavior: 'instant' }));
-        await page.screenshot({ path: resolve(qa, 'cigarette-reader-' + width + '-' + (javaScriptEnabled ? 'js' : 'no-js') + '.png') });
-      }
-      await collectLinks(); await fits(); await privacy();
 
       assert.equal((await page.goto(base + classicPath)).status(), 200);
       assert.match(await page.title(), /^52-Week Savings Challenge: Free Printable PDF & CSV/);
@@ -239,6 +194,6 @@ const money = text => Number(text.replace(/[^\d.-]/g, ''));
     for (const local of localPaths) assert.equal((await links.request.get(base + local)).status(), 200, local);
     await links.close();
     assert.deepEqual(failures, []);
-    console.log('PASS: three search-reader paths320/390/1280px with/without JavaScript, direct keyboard anchors, real store attribution, classic printable/CSV arithmetic, cost estimates, stale plans, presets/order/print and no added transport/storage.');
+    console.log('PASS: two search-reader paths at 320/390/1280px with/without JavaScript, direct keyboard anchors, real store attribution, classic printable/CSV arithmetic, stale plans, presets/order/print and no added transport/storage.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

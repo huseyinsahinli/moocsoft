@@ -23,15 +23,15 @@ async function eventually(check, message) {
 }
 
 (async () => {
-  const [{ guides }, { apps, site, published }, { guideMedia }, { guideCharts }, { editorialPhotos, editorialPhotosDe }, { germanGuides }] = await Promise.all([
-    load('index.mjs'), load('apps.mjs'), load('guide-media.mjs'), load('guide-charts.mjs'), load('editorial-media.mjs'), load('de-index.mjs'),
+  const [{ guides }, { apps, site, published }, { guideMedia }, { guideCharts }, { editorialPhotos, editorialPhotosDe }, { germanGuides }, { resolutionPhotos }] = await Promise.all([
+    load('index.mjs'), load('apps.mjs'), load('guide-media.mjs'), load('guide-charts.mjs'), load('editorial-media.mjs'), load('de-index.mjs'), load('resolution-photos.mjs'),
   ]);
   if (qaDir) {
     const distance = relative(root, qaDir);
     assert(distance && (distance.startsWith('..') || isAbsolute(distance)), 'Screenshots stay outside public files');
     mkdirSync(qaDir, { recursive: true });
   }
-  const visualFor = guide => guideMedia[guide.slug] || guideCharts[guide.slug] || editorialPhotos[guide.topic];
+  const visualFor = guide => guideMedia[guide.slug] || guideCharts[guide.slug] || resolutionPhotos[guide.slug]?.[0] || editorialPhotos[guide.topic];
   const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8');
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const failures = [];
@@ -61,8 +61,10 @@ async function eventually(check, message) {
     assert.equal(await page.locator('h1').count(), 1, route);
     assert.equal(await page.locator('html').getAttribute('lang'), german ? 'de' : 'en');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), site + route);
-    const figure = page.locator('.guide-article > figure.guide-visual');
-    assert.equal(await figure.count(), 1, 'One representative article visual: ' + route);
+    // Resolution-series guides carry a short photo series; the first figure is the representative visual.
+    const figures = page.locator('.guide-article > figure.guide-visual');
+    assert.equal(await figures.count(), german ? 1 : resolutionPhotos[guide.slug]?.length || 1, 'Representative article visuals: ' + route);
+    const figure = figures.first();
     const image = figure.locator('picture > img');
     assert.equal(await image.count(), 1);
     assert.equal(await image.getAttribute('src'), visual.src);

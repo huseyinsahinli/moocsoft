@@ -7,13 +7,10 @@ const { pathToFileURL } = require('node:url');
 const base = (process.env.MOOCSOFT_TEST_URL || 'http://127.0.0.1:4197').replace(/\/$/, '');
 const qaDir = process.env.MOOCSOFT_QA_DIR;
 const examples = [
-  'estimate-calories-from-food-photo', '52-week-savings-challenge',
-  'calculate-cigarette-cost-and-savings', 'workout-volume-explained',
-  'monthly-habit-tracker', 'missing-number-puzzles-with-answers',
-  'ai-calorie-scanner-accuracy', 'savings-tracker-irregular-income',
+  '52-week-savings-challenge', 'calculate-savings-goal-contributions',
+  'missing-number-puzzles-with-answers', 'savings-tracker-irregular-income',
   'repeating-pattern-puzzles-with-answers', 'count-rectangles-in-a-grid',
-  'round-robin-match-count',
-  'weekly-reset-checklist', 'mobile-app-mvp-checklist',
+  'round-robin-match-count', 'cafe-logic-grid-puzzle-with-answers',
 ];
 
 (async () => {
@@ -65,13 +62,12 @@ const examples = [
             return title.top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1 && title.top < innerHeight;
           });
         }
-        if (qaDir && ['calculate-cigarette-cost-and-savings', 'monthly-habit-tracker'].includes(slug)) {
+        if (qaDir && ['52-week-savings-challenge', 'missing-number-puzzles-with-answers'].includes(slug)) {
           await page.screenshot({ path: resolve(qaDir, `${slug}-navigation-${width}.png`) });
           const preview = page.locator('.guide-app-preview');
           await preview.scrollIntoViewIfNeeded();
           await preview.locator('img').evaluate(image => image.decode());
-          assert.equal(await preview.locator('img').evaluate(image => image.naturalWidth), 554);
-          assert.equal(await preview.locator('a[data-placement="guide-preview"]').count(), guide.topic === 'quitting' ? 1 : 2);
+          assert.equal(await preview.locator('a[data-placement="guide-preview"]').count(), 2);
           // Keep the whole card below the sticky header during the evidence capture.
           const cardHeight = await preview.evaluate(element => element.getBoundingClientRect().height);
           await page.setViewportSize({ width, height: Math.max(900, Math.ceil(cardHeight) + 300) });
@@ -82,22 +78,13 @@ const examples = [
       }
       for (const [path, answer, title] of [
         ['/tools/52-week-savings-calculator/', '$1,378', '52-Week Savings Calculator: Standard & Reverse Chart'],
-        ['/tools/workout-volume-rest-timer/', '1,500 kg', 'Workout Volume Calculator: Sets, Reps & Weight'],
       ]) {
         await page.goto(base + path);
         assert((await page.locator('.tool-quick-answer').innerText()).includes(answer));
         assert.equal(await page.title(), title, 'Rendered search title stays consistent after initialization');
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Tool answer fits at ${width}`);
-        if (path.includes('workout-volume')) {
-          await page.locator('#timer-toggle').click();
-          assert.match(await page.title(), /^01:30 · Rest Timer$/);
-          await page.locator('#timer-toggle').click();
-          assert.equal(await page.title(), title, 'Pausing restores the canonical page title');
-          await page.locator('#timer-reset').click();
-          assert.equal(await page.title(), title, 'Resetting restores the canonical page title');
-        }
       }
-      await page.goto(`${base}/guides/monthly-habit-tracker/`);
+      await page.goto(`${base}/guides/52-week-savings-challenge/`);
       await page.setViewportSize({ width: width === 390 ? 1280 : 390, height: 900 });
       assert.equal(await page.locator('.guide-toc-menu').evaluate(element => element.open), width === 390, 'Crossing the breakpoint updates the layout');
       await context.close();
@@ -106,17 +93,17 @@ const examples = [
       await noJs.route('https://fonts.googleapis.com/**', route => route.abort());
       await noJs.route('https://fonts.gstatic.com/**', route => route.abort());
       const plain = await noJs.newPage();
-      await plain.goto(`${base}/guides/calculate-cigarette-cost-and-savings/`);
+      await plain.goto(`${base}/guides/calculate-savings-goal-contributions/`);
       assert.equal(await plain.locator('.guide-toc-menu').getAttribute('open'), null);
       await plain.locator('.guide-toc-menu summary').click();
       assert.notEqual(await plain.locator('.guide-toc-menu').getAttribute('open'), null, 'Native menu works without JavaScript');
       assert(await plain.locator('.guide-toc-menu nav').isVisible());
       await plain.locator('.guide-toc-menu a[href="#step-1"]').click();
       assert.equal(new URL(plain.url()).hash, '#step-1');
-      assert.equal(await plain.locator('.guide-app-preview .install-link').count(), 1, 'iOS-only QuitBit stays iOS-only');
+      assert.equal(await plain.locator('.guide-app-preview .install-link').count(), 2, 'Frugal offers App Store and Google Play');
       await noJs.close();
     }
     assert.deepEqual(errors, []);
-    console.log(`Guide navigation passed: ${examples.length} guides across app and service topics, mobile/desktop layout, native no-JS links, curated next reads, real app previews and calculator quick answers.`);
+    console.log(`Guide navigation passed: ${examples.length} math and savings guides, mobile/desktop layout, native no-JS links, curated next reads, real app previews and calculator quick answers.`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -12,7 +12,7 @@ const text = path => readFileSync(resolve(root, '.' + path), 'utf8');
 const csv = path => text(path).trimEnd().split(/\r?\n/).map(line => line.split(','));
 const money = value => Math.round(Number(value) * 100);
 const worksheetGuideSlugs = new Set(['reverse-52-week-savings-challenge', '100-envelope-challenge', 'missing-number-puzzles-with-answers']);
-const expectedMediaSlugs = [...worksheetGuideSlugs, 'estimate-calories-from-food-photo', 'calories-vs-macros', 'workout-volume-explained', 'calculate-cigarette-cost-and-savings'];
+const expectedMediaSlugs = [...worksheetGuideSlugs];
 const webpDimensions = (buffer, path) => {
   assert.equal(buffer.toString('ascii', 0, 4), 'RIFF', `Invalid WebP RIFF header: ${path}`);
   assert.equal(buffer.toString('ascii', 8, 12), 'WEBP', `Invalid WebP format: ${path}`);
@@ -105,7 +105,7 @@ for (const link of questionSvg.matchAll(/(?:xlink:)?href="([^"]+)"/g)) {
   assert.equal(link[1], 'https://moocsoft.net' + worksheet.guidePath, 'SVG may link only to its corresponding public guide');
 }
 
-assert.deepEqual(Object.keys(guideMedia).sort(), expectedMediaSlugs.sort(), 'All seven selected guides have registered diagrams');
+assert.deepEqual(Object.keys(guideMedia).sort(), expectedMediaSlugs.sort(), 'All three worksheet guides have registered diagrams');
 let webpCount = 0;
 for (const [slug, visual] of Object.entries(guideMedia)) {
   const guide = guides.find(item => item.slug === slug);
@@ -134,5 +134,5 @@ for (const [slug, visual] of Object.entries(guideMedia)) {
     webpCount += 1;
   }
 }
-assert.equal(webpCount, 21);
-console.log('Search assets passed: 52 reverse rows, 100 scaled envelope rows, five verified puzzles, three printable pages, seven 1200×675 PNG diagrams and 21 smaller WebP variants.');
+assert.equal(webpCount, 9);
+console.log('Search assets passed: 52 reverse rows, 100 scaled envelope rows, five verified puzzles, three printable pages, three 1200×675 PNG diagrams and 9 smaller WebP variants.');

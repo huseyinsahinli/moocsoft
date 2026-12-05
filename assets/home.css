@@ -324,16 +324,8 @@ body.home {
 .home #guides .guide-topic-links a { min-height: 44px; display: inline-flex; align-items: center; border-color: var(--line-2); color: var(--muted); transition: color .2s ease, border-color .2s ease; }
 .home #guides .guide-topic-links a:hover { border-color: var(--ink); color: var(--ink); }
 
-/* ───────────── BLOG (section markup comes from content/etsy-blog.mjs) ───────────── */
-.home #etsy .paper-story-grid { margin-top: 0; }
-.home-paper-shop { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; margin-top: 16px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
-.home-paper-thumbs { display: flex; padding-left: 14px; }
-.home-paper-thumbs img { width: 70px; height: 52px; margin-left: -14px; border: 2px solid var(--card); border-radius: 10px; object-fit: cover; transition: transform .3s var(--ease); }
-.home-paper-shop:hover .home-paper-thumbs img:nth-child(1) { transform: rotate(-6deg); }
-.home-paper-shop:hover .home-paper-thumbs img:nth-child(3) { transform: rotate(6deg); }
-.home-paper-copy strong { display: block; font-weight: 500; }
-.home-paper-copy span { display: block; color: var(--muted); font-size: .86rem; }
-.home-paper-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* ───────────── BLOG (section markup comes from content/frugal-blog.mjs) ───────────── */
+.home #blog .paper-story-grid { margin-top: 0; }
 
 /* ───────────── HIRE + STUDIO ───────────── */
 .home-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -402,7 +394,6 @@ body.home {
 }
 @media (max-width: 760px) {
   .home-offers { grid-template-columns: 1fr; }
-  .home-paper-shop { grid-template-columns: 1fr; }
   .home .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .stat:nth-child(2) { border-right: 0; }
   .home .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
