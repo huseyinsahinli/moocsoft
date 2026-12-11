@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy – DIGFINITY: Mining Adventure – Moocsoft</title>
+  <meta name="description" content="How DIGFINITY: Mining Adventure handles your data: no account, progress kept on your device, and ads through Google AdMob.">
+  <meta name="theme-color" content="#090a0c">
+  <link rel="canonical" href="https://moocsoft.net/digfinity-privacy-policy/">
+  <link rel="alternate" hreflang="en" href="https://moocsoft.net/digfinity-privacy-policy/">
+  <link rel="alternate" hreflang="tr" href="https://moocsoft.net/digfinity-privacy-policy/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://moocsoft.net/digfinity-privacy-policy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Outfit:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0c;
+      --surface: #111214;
+      --text: #f2ede4;
+      --muted: #8a857c;
+      --accent: #c96a43;
+      --border: rgba(242, 237, 228, 0.06);
+      --border-strong: rgba(242, 237, 228, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -25vh;
+      left: -15vw;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(201, 106, 67, 0.10) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(9, 10, 12, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-badge,
+    .lang-switch {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .lang-switch {
+      color: var(--accent);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 6vw, 2.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-top: 34px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      list-style: none;
+      margin: 12px 0 18px;
+    }
+
+    li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 22px 0;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 24px 44px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+    }
+
+    @media (max-width: 400px) {
+      .nav-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="/" class="logo">moocsoft</a>
+    <div class="nav-right">
+      <a href="/digfinity-privacy-policy/tr/" class="lang-switch" lang="tr" hreflang="tr">Türkçe</a>
+      <div class="nav-badge">Privacy Policy</div>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Application: DIGFINITY: Mining Adventure · Last updated: December 11, 2026</p>
+
+    <p>DIGFINITY: Mining Adventure (“the game”) is published by <strong>EYH Studio</strong> and developed by Huseyin
+      Sahinli (Moocsoft). In this policy, “we” means the developer. The game is free to play. This policy explains what
+      data the game handles, why, and how you can remove it. If you do not agree with it, please do not use the game.</p>
+
+    <div class="callout">
+      <p><strong>The short version.</strong> You do not need an account, and we never ask for your name, email address
+        or any other personal information. Your progress and settings stay <strong>on your device</strong>: we run no
+        servers and receive none of your game data. The game shows ads through <strong>Google AdMob</strong>, and
+        Google's ad software collects some device data to show and measure ads and to prevent fraud. There are no
+        in-app purchases and no analytics service.</p>
+    </div>
+
+    <h2>1. Data stored on your device</h2>
+    <p>To let you carry on where you left off, the game saves the following in its private storage on your device:</p>
+    <ul>
+      <li><strong>Game progress:</strong> the changes you make to the mine, your position, coins, equipment, bag,
+        collection (fossils and the relic album), record depth, quests and tutorial progress.</li>
+      <li><strong>Daily features:</strong> the daily gift and its streak, and the market's daily deal.</li>
+      <li><strong>Game options:</strong> for example whether auto-sell is on.</li>
+      <li><strong>Rewards already paid:</strong> the reference numbers of finished rewarded videos, so that each reward
+        is paid exactly once.</li>
+      <li><strong>The time you last left the game:</strong> used to credit the auto-mining machine for the time you
+        were away (up to 4 hours).</li>
+      <li><strong>Settings:</strong> language, sound, vibration and reduce camera shake.</li>
+    </ul>
+    <p>None of this is sent to us. Depending on your device settings, your device's own backup (iCloud or Android
+      backup) may include it.</p>
+    <p>To delete your game data, use <strong>Settings → Reset progress</strong> in the game; your settings are kept.
+      Uninstalling the game removes everything, settings included.</p>
+
+    <h2>2. Advertising (Google AdMob)</h2>
+    <p>The game uses two Google components: the <strong>Google Mobile Ads SDK</strong> (Google AdMob), which shows
+      ads, and the <strong>User Messaging Platform SDK</strong>, which shows Google's consent message where it is
+      required.</p>
+    <ul>
+      <li><strong>Rewarded videos</strong> play only when you choose to start one. In return you get a short dig
+        boost, 30 seconds of turbo digging, coins, double the auto-mining machine's output from your time away, or a
+        rescue that brings your miner up without losing half the bag. You never have to watch one: the game can be
+        played fully without them.</li>
+      <li><strong>Full-screen (interstitial) ads</strong> appear only when you leave the market, only after you have
+        finished the tutorial and reached a depth of 100 m, never in the first 3 minutes of a session, at most once
+        every 4 minutes, and never within 90 seconds of a rewarded video.</li>
+    </ul>
+    <p>The ad SDK starts only after the consent step described below, and only when Google confirms that ads may be
+      requested. It then loads an ad in the background so that an offer is ready to show. <strong>This means the SDK
+        can collect the data below even if you never watch an ad.</strong> When your device is offline, no ads are
+      loaded.</p>
+    <p>According to Google's documentation, the Google Mobile Ads SDK automatically collects and shares the following
+      for advertising, analytics and fraud prevention:</p>
+    <ul>
+      <li><strong>IP address</strong>, which may be used to estimate the general location of the device;</li>
+      <li><strong>interactions</strong> with the game and with ads, such as app launches, taps, video views and the ads
+        you have seen;</li>
+      <li><strong>diagnostic information</strong>, such as crash logs, app launch time, hang rate and energy use;</li>
+      <li><strong>device identifiers</strong>: on Android, the advertising ID and the app set ID; on iOS, identifiers
+        limited to the app or the developer (the advertising identifier only if you allow tracking, which this game
+        does not ask for).</li>
+    </ul>
+    <p>Google states that this data is encrypted in transit. Google processes it under its own <a
+        href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>; see also <a
+        href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses
+        information from apps that use its services</a>.</p>
+    <p>We ask Google to show only ads suitable for general audiences with parental guidance: the maximum ad content
+      rating is set to <strong>PG</strong>.</p>
+
+    <h3>Your choices</h3>
+    <ul>
+      <li><strong>EEA, United Kingdom, Switzerland and other regions where Google shows a consent message:</strong>
+        before any ad is requested, the game shows Google's consent form. You can change your choice at any time under
+        <strong>Settings → Privacy → Ad privacy choices</strong>. This option appears whenever it applies to you.</li>
+      <li><strong>iOS:</strong> the game does not ask for App Tracking Transparency permission, so it cannot read your
+        device's advertising identifier (IDFA).</li>
+      <li><strong>Android:</strong> you can reset or delete your advertising ID in your device settings (usually
+        Settings → Privacy → Ads).</li>
+      <li><strong>Ad personalisation by Google:</strong> manage it at <a href="https://myadcenter.google.com/"
+          target="_blank" rel="noopener">My Ad Center</a>.</li>
+    </ul>
+
+    <h2>3. Analytics</h2>
+    <p>The game contains no analytics or crash-reporting service of its own and sends no usage statistics to us or to
+      anyone else. The only diagnostic data is what the Google ad SDK collects, as described above.</p>
+
+    <h2>4. Permissions</h2>
+    <ul>
+      <li><strong>Android:</strong> internet access and network state (to load ads); the advertising ID permission;
+        and the Android ad-services, wake-lock and foreground-service permissions that the Google ad SDK and the
+        libraries it uses add. The game does <strong>not</strong> use location, camera, microphone, contacts, photos
+        or files.</li>
+      <li><strong>iOS:</strong> the game shows no permission prompts.</li>
+    </ul>
+
+    <h2>5. Children</h2>
+    <p>The game is not directed at children under 13, and we do not knowingly collect personal information from
+      children. If you believe a child has given us personal information, contact us and we will help remove it.</p>
+
+    <h2>6. Retention and deletion</h2>
+    <p>We hold none of your data. Game data stays on your device until you reset your progress or uninstall the game;
+      settings stay until you uninstall it.
+      Data processed by Google is kept under Google's policy and can be managed with Google's controls linked above.
+    </p>
+
+    <h2>7. Your rights</h2>
+    <p>Depending on where you live, you have rights over your personal data, for example under the GDPR in the EEA and
+      the United Kingdom, Türkiye's Personal Data Protection Law (KVKK, Law No. 6698), and US state privacy laws.
+      Because we do not receive personal data ourselves, most requests concern data handled by Google. Write to us and
+      we will help you exercise your rights.</p>
+
+    <h2>8. Changes to this policy</h2>
+    <p>If the game's data practices change, we will update this page, and the date at the top, before the new version
+      is released.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions or requests: <a href="mailto:moocsoft@gmail.com">moocsoft@gmail.com</a>.</p>
+  </main>
+
+  <footer>
+    <a href="/">moocsoft</a> &middot; <a href="/digfinity-privacy-policy/tr/" lang="tr" hreflang="tr">Türkçe</a>
+    &middot; <a href="/contact/">Contact</a> &middot; &copy; 2026 Huseyin Sahinli
+  </footer>
+</body>
+
+</html>
